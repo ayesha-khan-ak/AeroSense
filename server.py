@@ -408,6 +408,7 @@ class State:
         self.sensor_track: list = []          # track from sensor detections
         self.t0 = time.monotonic()
         self.sim = None
+        self.sensor_enabled = {"radar": True, "lidar": True, "audio": True, "camera": True}
 
         # MMAUD feed (preferred) or legacy individual sensor files
         site = self.site["sensor_site"]
@@ -468,6 +469,9 @@ async def camera_loop():
 
     while True:
         for i, item in enumerate(playlist):
+            if not S.sensor_enabled.get("camera", True):
+                await asyncio.sleep(delay)
+                continue
             det = item["det"]
             S.camera = {
                 "drone": bool(det.get("drone")),
@@ -616,40 +620,49 @@ async def telemetry_loop():
         elapsed = now - S.t0
         mmaud_data = None
         sensor_dets = {}
+        se = S.sensor_enabled
 
         if now - last_sensor_push >= 0.2:   # run at 5 Hz (match MMAUD rate)
             last_sensor_push = now
 
             if S.mmaud.available:
                 mmaud_data = S.mmaud.at(elapsed)
-                msg["mmaud"] = mmaud_data
+                if se.get("radar", True) or se.get("lidar", True):
+                    msg["mmaud"] = mmaud_data
                 msg["mmaud_status"] = S.mmaud.status()
                 sensor_dets = {
                     "radar": {
-                        "sensor": "radar", "available": True,
-                        "message": f"MMAUD radar · window {mmaud_data['window_index']}/{mmaud_data['total_windows']}",
-                        "detections": S.mmaud.sensor_detections("radar", elapsed),
+                        "sensor": "radar", "available": se.get("radar", True),
+                        "message": f"MMAUD radar · window {mmaud_data['window_index']}/{mmaud_data['total_windows']}" if se.get("radar", True) else "Radar STOPPED",
+                        "detections": S.mmaud.sensor_detections("radar", elapsed) if se.get("radar", True) else [],
                     },
                     "lidar": {
-                        "sensor": "lidar", "available": True,
-                        "message": f"MMAUD avia+mid360 · window {mmaud_data['window_index']}/{mmaud_data['total_windows']}",
-                        "detections": (S.mmaud.sensor_detections("avia", elapsed) +
-                                       S.mmaud.sensor_detections("mid360", elapsed)),
+                        "sensor": "lidar", "available": se.get("lidar", True),
+                        "message": (f"MMAUD avia+mid360 · window {mmaud_data['window_index']}/{mmaud_data['total_windows']}" if se.get("lidar", True) else "LiDAR STOPPED"),
+                        "detections": ((S.mmaud.sensor_detections("avia", elapsed) +
+                                       S.mmaud.sensor_detections("mid360", elapsed)) if se.get("lidar", True) else []),
                     },
                     "audio": {
-                        "sensor": "audio", "available": False,
-                        "message": "Audio not in MMAUD feed", "detections": [],
+                        "sensor": "audio", "available": se.get("audio", True) and False,
+                        "message": ("Audio not in MMAUD feed" if se.get("audio", True) else "Audio STOPPED"),
+                        "detections": [],
                     },
                 }
                 msg["sensors"] = sensor_dets
             else:
-                sensor_dets = {name: {**r.status(), "detections": r.at(elapsed)}
-                               for name, r in S.sensors.items()}
+                sensor_dets = {}
+                for name, r in S.sensors.items():
+                    if se.get(name, True):
+                        sensor_dets[name] = {**r.status(), "detections": r.at(elapsed)}
+                    else:
+                        sensor_dets[name] = {"sensor": name, "available": False,
+                                             "message": f"{name.title()} STOPPED", "detections": []}
                 msg["sensors"] = sensor_dets
 
         # ---- Sensor geofence: check sensor-detected positions against zones ----
         sensor_geofence = None
-        best_pos = _best_sensor_position(mmaud_data, sensor_dets)
+        any_pos_sensor = se.get("radar", True) or se.get("lidar", True)
+        best_pos = _best_sensor_position(mmaud_data, sensor_dets) if any_pos_sensor else None
         if best_pos:
             s_lat, s_lon, s_alt = best_pos
             # Sensor detections don't have speed/climb/heading — use 0
@@ -870,6 +883,47 @@ async def api_operator_action(request: Request):
     return {"ok": True}
 
 
+# ---------- sensor control API ----------
+
+VALID_SENSORS = ("radar", "lidar", "audio", "camera")
+
+
+@app.get("/api/sensors/status")
+def api_sensors_status():
+    return {"sensors": dict(S.sensor_enabled)}
+
+
+@app.post("/api/sensors/toggle")
+async def api_sensors_toggle(request: Request):
+    body = await request.json()
+    sensor = str(body.get("sensor", ""))
+    if sensor not in VALID_SENSORS:
+        return JSONResponse({"error": f"unknown sensor {sensor!r}"}, status_code=400)
+    enabled = bool(body.get("enabled", not S.sensor_enabled.get(sensor, True)))
+    S.sensor_enabled[sensor] = enabled
+    ev = S.events.add(
+        {"kind": "SENSOR_CONTROL", "level": 0,
+         "message": f"Sensor {sensor} {'started' if enabled else 'stopped'} by operator"},
+        source="operator")
+    S.hub.broadcast({"type": "event", "event": ev})
+    S.hub.broadcast({"type": "sensor_state", "states": dict(S.sensor_enabled)})
+    return {"ok": True, "sensor": sensor, "enabled": enabled}
+
+
+def _handle_sensor_toggle(sensor: str, enabled: bool | None):
+    if sensor not in VALID_SENSORS:
+        return
+    if enabled is None:
+        enabled = not S.sensor_enabled.get(sensor, True)
+    S.sensor_enabled[sensor] = enabled
+    ev = S.events.add(
+        {"kind": "SENSOR_CONTROL", "level": 0,
+         "message": f"Sensor {sensor} {'started' if enabled else 'stopped'} by operator"},
+        source="operator")
+    S.hub.broadcast({"type": "event", "event": ev})
+    S.hub.broadcast({"type": "sensor_state", "states": dict(S.sensor_enabled)})
+
+
 # ---------- WebSocket: everything live ----------
 
 @app.websocket("/ws")
@@ -882,6 +936,7 @@ async def stream(websocket: WebSocket):
         "sensor_track": S.sensor_track[-200:],
         "events": S.events.recent(100),
         "mmaud_available": S.mmaud.available,
+        "sensor_states": dict(S.sensor_enabled),
     }))
     S.hub.clients.add(q)
     print(f"Dashboard connected ({len(S.hub.clients)} total).")
@@ -892,7 +947,18 @@ async def stream(websocket: WebSocket):
 
     async def reader():
         while True:
-            await websocket.receive_text()     # keep-alive / future commands
+            raw = await websocket.receive_text()
+            try:
+                cmd = json.loads(raw)
+            except (json.JSONDecodeError, TypeError):
+                continue
+            if cmd.get("type") == "sensor_toggle":
+                sensor = str(cmd.get("sensor", ""))
+                enabled = cmd.get("enabled")
+                if isinstance(enabled, bool):
+                    _handle_sensor_toggle(sensor, enabled)
+                else:
+                    _handle_sensor_toggle(sensor, None)
 
     tasks = [asyncio.create_task(writer()), asyncio.create_task(reader())]
     try:

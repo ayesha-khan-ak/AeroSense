@@ -76,12 +76,25 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 .small-tag.warn { color: var(--amber); border-color: #5a4210; }
 .small-tag.bad { color: var(--red); border-color: #5a1e24; }
 
-#videoWrap { width: 100%; height: 380px; background: #020508; border: 1px solid #152230; border-radius: 6px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#videoWrap { width: 100%; height: 380px; background: #020508; border: 2px solid #152230; border-radius: 6px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s; }
+#videoWrap.geo-advisory { border-color: #ffa502; box-shadow: inset 0 0 20px rgba(255,165,2,0.15), 0 0 8px rgba(255,165,2,0.2); }
+#videoWrap.geo-warning  { border-color: #ff7f50; box-shadow: inset 0 0 25px rgba(255,127,80,0.2), 0 0 10px rgba(255,127,80,0.25); }
+#videoWrap.geo-breach   { border-color: #ff4757; box-shadow: inset 0 0 30px rgba(255,71,87,0.25), 0 0 14px rgba(255,71,87,0.3); animation: geoPulse 1.2s ease-in-out infinite; }
+#videoWrap.geo-critical { border-color: #c039ff; box-shadow: inset 0 0 35px rgba(192,57,255,0.3), 0 0 18px rgba(192,57,255,0.35); animation: geoPulse 0.8s ease-in-out infinite; }
+@keyframes geoPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.85; } }
 #frame { display: none; width: 100%; height: 100%; object-fit: contain; }
 #placeholder { max-width: 280px; text-align: center; padding: 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 #box { position: absolute; border: 2px solid var(--red); display: none; pointer-events: none; box-shadow: 0 0 12px rgba(255, 71, 87, 0.6); }
 #boxLabel { position: absolute; left: -2px; top: -16px; white-space: nowrap; background: var(--red); color: white; padding: 1px 5px; font-size: 8px; line-height: 12px; font-weight: 800; }
 #droneTypeOverlay { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.7); border: 1px solid var(--teal); border-radius: 5px; padding: 4px 8px; font-size: 10px; font-weight: 700; color: var(--teal); display: none; z-index: 2; }
+#geoOverlay { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); border-radius: 6px; padding: 6px 10px; z-index: 3; min-width: 140px; border: 1px solid #162636; backdrop-filter: blur(6px); pointer-events: none; transition: border-color 0.3s; }
+#geoOverlayLevel { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--green); display: flex; align-items: center; gap: 6px; }
+#geoOverlayTtb { font-size: 10px; font-weight: 700; color: var(--amber); }
+#geoOverlayZone { font-size: 9px; color: #788d9f; margin-top: 2px; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#geoOverlayAction { font-size: 8px; color: #607d94; margin-top: 2px; }
+#geoOverlayDistance { font-size: 9px; color: #607d94; margin-top: 1px; }
+#geoOverlayConfirmed { font-size: 9px; font-weight: 700; color: var(--green); margin-top: 2px; display: none; }
+#geoOverlayBorder { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); z-index: 3; border-radius: 6px 6px 0 0; transition: background 0.3s, height 0.3s, box-shadow 0.3s; }
 .frame-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; margin-top: 6px; font-family: monospace; }
 
 .map-box { position: relative; width: 100%; height: 380px; border: 1px solid #152230; border-radius: 6px; overflow: hidden; background: #06101a; }
@@ -120,6 +133,19 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 .radar-sweep-line { transform-origin: 100px 100px; animation: sweep360 3.5s linear infinite; }
 @keyframes sweep360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .sensor-note { font-size: 9px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+.sensor-toggle { position: relative; width: 32px; height: 16px; flex-shrink: 0; cursor: pointer; }
+.sensor-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.sensor-toggle .slider { position: absolute; inset: 0; background: #2a3a4a; border-radius: 8px; transition: background .2s; }
+.sensor-toggle .slider::before { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; background: #607d94; border-radius: 50%; transition: transform .2s, background .2s; }
+.sensor-toggle input:checked + .slider { background: #0a3a4a; }
+.sensor-toggle input:checked + .slider::before { transform: translateX(16px); background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+.master-sensor-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; background: var(--panel2); border: 1px solid #162636; border-radius: 6px; }
+.master-sensor-row .master-label { font-size: 10px; font-weight: 800; color: var(--teal); letter-spacing: .5px; }
+.master-sensor-btns { display: flex; gap: 6px; }
+.master-btn { padding: 3px 10px; border: 1px solid #1e3a52; border-radius: 4px; background: #0d1e2e; color: #cfd8e3; font-size: 9px; font-weight: 700; cursor: pointer; letter-spacing: .3px; }
+.master-btn:hover { background: #152a3e; border-color: var(--teal); }
+.master-btn.stop { border-color: #ff4757; color: #ff4757; }
+.master-btn.stop:hover { background: #2a0f14; }
 .spectro-visual { height: 70px; background: var(--panel2); border: 1px solid #162636; border-radius: 6px; overflow: hidden; position: relative; }
 .spectro-svg { width: 100%; height: 100%; display: block; }
 .lidar-reading { height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: var(--panel2); border: 1px solid #162636; border-radius: 6px; }
@@ -280,6 +306,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           <section class="card">
             <div class="card-head">
               <div class="card-title">Primary Camera Feed</div>
+              <label class="sensor-toggle" title="Toggle camera"><input type="checkbox" checked id="toggleCamera" onchange="toggleSensor('camera',this.checked)"><span class="slider"></span></label>
               <span class="small-tag" id="feedTag">CONNECTING</span>
             </div>
             <div id="videoWrap">
@@ -287,6 +314,14 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
               <img id="frame" alt="Live camera detection frame">
               <div id="box"><div id="boxLabel">DRONE DETECTED</div></div>
               <div id="droneTypeOverlay"></div>
+              <div id="geoOverlayBorder"></div>
+              <div id="geoOverlay">
+                <div id="geoOverlayLevel">CLEAR <span id="geoOverlayTtb"></span></div>
+                <div id="geoOverlayZone">No zone breach</div>
+                <div id="geoOverlayDistance"></div>
+                <div id="geoOverlayAction"></div>
+                <div id="geoOverlayConfirmed">CAMERA CONFIRMED</div>
+              </div>
             </div>
             <div class="frame-meta">
               <span id="frameInfo">Waiting for stream</span>
@@ -354,6 +389,13 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
       </div>
 
       <aside class="right-col">
+        <div class="master-sensor-row">
+          <span class="master-label">SENSOR CONTROL</span>
+          <div class="master-sensor-btns">
+            <button class="master-btn" onclick="toggleAllSensors(true)">START ALL</button>
+            <button class="master-btn stop" onclick="toggleAllSensors(false)">STOP ALL</button>
+          </div>
+        </div>
         <section class="card sensor-card geofence-card" id="geofencePanel">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">⌖</span> 3D Geo-fence · Zones</div>
@@ -366,6 +408,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
         <section class="card sensor-card">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">◉</span> Radar · MMAUD</div>
+            <label class="sensor-toggle" title="Toggle radar"><input type="checkbox" checked id="toggleRadar" onchange="toggleSensor('radar',this.checked)"><span class="slider"></span></label>
             <span class="small-tag" id="radarTag">NO MODEL OUTPUT</span>
           </div>
           <div class="radar-visual">
@@ -403,6 +446,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
         <section class="card sensor-card">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">↕</span> LiDAR · Avia + Mid360</div>
+            <label class="sensor-toggle" title="Toggle LiDAR"><input type="checkbox" checked id="toggleLidar" onchange="toggleSensor('lidar',this.checked)"><span class="slider"></span></label>
             <span class="small-tag" id="lidarTag">NO MODEL OUTPUT</span>
           </div>
           <div class="lidar-reading">
@@ -427,6 +471,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
         <section class="card sensor-card">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">▥</span> Audio · Acoustic Classifier</div>
+            <label class="sensor-toggle" title="Toggle audio"><input type="checkbox" checked id="toggleAudio" onchange="toggleSensor('audio',this.checked)"><span class="slider"></span></label>
             <span class="small-tag" id="audioTag">NO MODEL OUTPUT</span>
           </div>
           <div class="spectro-visual">
@@ -737,6 +782,7 @@ let ws = null, liveMap = null, planMap = null, follow = false;
 const ST = {
   site: null, zones: [], mission: null, tel: null, geofence: null, sensors: {},
   mmaud: null, mmaudAvailable: false, sensorGeofence: null, sensorTrack: [],
+  sensorStates: { radar: true, lidar: true, audio: true, camera: true },
   track: [], alt: [], sensorAlt: [], lastFrame: null, framesSeen: 0, droneCount: 0, latestConf: 0,
   prevCamDrone: null, eventCount: 0, breaches: 0, maxLevel: 0, lastLevel: 0, allEvents: [],
 };
@@ -997,6 +1043,7 @@ function connectServer() {
       case "event": onEvent(msg.event, true); break;
       case "zones": ST.zones = msg.zones; if (!PL.zonesDirty) loadPlannerZones(); renderZoneList(); break;
       case "mission": ST.mission = msg.mission; if (!PL.missionDirty) loadPlannerMission(); break;
+      case "sensor_state": updateSensorToggles(msg.states); break;
       case "error": setStatus(msg.message); addLog(msg.message, "warn"); break;
     }
   };
@@ -1023,6 +1070,27 @@ function onHello(msg) {
   (msg.events || []).slice().reverse().forEach(e => onEvent(e, false));
   addLog(`Site: ${ST.site.site_name} · ${ST.zones.length} geo-fence zones · mission ${ST.mission.file || ""}`);
   if (ST.mmaudAvailable) addLog("MMAUD feed loaded — radar/LiDAR data active.");
+  if (msg.sensor_states) updateSensorToggles(msg.sensor_states);
+}
+
+// ====================================================== sensor toggles ==
+function toggleSensor(name, enabled) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({ type: "sensor_toggle", sensor: name, enabled: enabled }));
+  }
+  ST.sensorStates[name] = enabled;
+}
+function toggleAllSensors(enabled) {
+  ["radar", "lidar", "audio", "camera"].forEach(s => toggleSensor(s, enabled));
+}
+function updateSensorToggles(states) {
+  if (!states) return;
+  ST.sensorStates = Object.assign(ST.sensorStates, states);
+  const map = { camera: "toggleCamera", radar: "toggleRadar", lidar: "toggleLidar", audio: "toggleAudio" };
+  for (const [sensor, id] of Object.entries(map)) {
+    const cb = $(id);
+    if (cb) cb.checked = !!states[sensor];
+  }
 }
 
 // ====================================================== camera feed ==
@@ -1215,8 +1283,85 @@ function onTelemetry(m) {
   if (effLvl < 3 && ST.lastLevel >= 3) $("alertBanner").classList.remove("show");
   ST.lastLevel = effLvl;
 
-  renderZoneList(); renderRadar(); renderLidarAudio(); renderMmaud(); renderAltChart(); renderFusion(); renderTargets(); renderC2Extra(); renderAnalyticsExtra(); renderEnv3d(); renderSensorCorrelation();
+  renderZoneList(); renderRadar(); renderLidarAudio(); renderMmaud(); renderAltChart(); renderFusion(); renderTargets(); renderC2Extra(); renderAnalyticsExtra(); renderEnv3d(); renderSensorCorrelation(); updateGeoOverlay();
   liveMap && liveMap.requestRender();
+}
+
+function updateGeoOverlay() {
+  const g = ST.geofence;
+  const sg = ST.sensorGeofence;
+  const effLvl = Math.max(g ? g.level : 0, sg ? sg.level : 0);
+  const col = LEVEL_COLORS[effLvl];
+
+  $("geoOverlayLevel").firstChild.textContent = LEVEL_NAMES[effLvl] + " ";
+  $("geoOverlayLevel").style.color = col;
+  $("geoOverlayBorder").style.background = col;
+
+  // Video wrap border glow — aligns geofence state with the feed visually
+  const vw = $("videoWrap");
+  vw.classList.remove("geo-advisory", "geo-warning", "geo-breach", "geo-critical");
+  if (effLvl >= 4) vw.classList.add("geo-critical");
+  else if (effLvl >= 3) vw.classList.add("geo-breach");
+  else if (effLvl >= 2) vw.classList.add("geo-warning");
+  else if (effLvl >= 1) vw.classList.add("geo-advisory");
+
+  // Overlay border matches threat level
+  $("geoOverlay").style.borderColor = effLvl > 0 ? col : "#162636";
+
+  const ttb = g && g.time_to_breach_s;
+  const ttbEl = $("geoOverlayTtb");
+  if (ttb != null && ttb > 0) {
+    ttbEl.textContent = `${ttb.toFixed(0)}s to breach`;
+    ttbEl.style.display = "inline";
+  } else {
+    ttbEl.textContent = "";
+    ttbEl.style.display = "none";
+  }
+
+  const bestGeo = g || sg;
+  const allZones = [];
+  const closestZone = { dist: Infinity, closing: 0, name: "" };
+  if (bestGeo && bestGeo.zones) {
+    bestGeo.zones.forEach(z => {
+      if (z.inside) allZones.push(z.name);
+      if (z.distance_m != null && z.distance_m < closestZone.dist && (z.kind === "restricted" || z.kind === "critical")) {
+        closestZone.dist = z.distance_m;
+        closestZone.closing = z.closing_mps || 0;
+        closestZone.name = z.name;
+      }
+    });
+  }
+  $("geoOverlayZone").textContent = allZones.length ? allZones.join(", ") : (effLvl > 0 ? "Approaching zone" : "No zone breach");
+
+  // Distance to nearest protected zone
+  const distEl = $("geoOverlayDistance");
+  if (closestZone.dist < Infinity && !allZones.length) {
+    let distText = `${closestZone.dist.toFixed(0)}m to ${closestZone.name}`;
+    if (closestZone.closing > 0.3) distText += ` · ${closestZone.closing.toFixed(1)} m/s closing`;
+    distEl.textContent = distText;
+    distEl.style.display = "block";
+  } else {
+    distEl.style.display = "none";
+  }
+
+  $("geoOverlayAction").textContent = bestGeo ? (bestGeo.recommended_action || "").slice(0, 60) : "";
+
+  // Camera-confirmed badge
+  const confirmed = !!(bestGeo && bestGeo.camera_confirmed);
+  const confEl = $("geoOverlayConfirmed");
+  confEl.style.display = confirmed && effLvl >= 1 ? "block" : "none";
+
+  const border = $("geoOverlayBorder");
+  if (effLvl >= 3) {
+    border.style.height = "5px";
+    border.style.boxShadow = "0 0 12px " + col;
+  } else if (effLvl >= 1) {
+    border.style.height = "4px";
+    border.style.boxShadow = "0 0 6px " + col;
+  } else {
+    border.style.height = "3px";
+    border.style.boxShadow = "none";
+  }
 }
 
 function renderZoneList() {
