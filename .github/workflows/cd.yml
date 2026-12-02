@@ -54,8 +54,9 @@ jobs:
             sensor_adapters.py qgc_plan.py sim_drone.py \
             generate_sensor_data.py convert_mmaud_feed.py \
             requirements.txt \
+            test_dashboard.html \
             data/ \
-            dashboard/ \
+            tests/ \
             tools/
 
       - name: Upload release artifact
