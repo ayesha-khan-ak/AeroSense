@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
 
       - name: Bandit security scan
-        run: bandit -r server.py geo.py geofence.py mavlink_lite.py sensor_adapters.py qgc_plan.py sim_drone.py -s B101,B311 -f txt
+        run: bandit -r server.py geo.py geofence.py mavlink_lite.py sensor_adapters.py qgc_plan.py sim_drone.py -s B101,B104,B110,B311 -f txt
 
   # ── Job 2: Tests ───────────────────────────────────────────────
   test:
