@@ -10,29 +10,101 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Python checks and automated tests
+  # ── Job 1: Lint & Static Analysis ──────────────────────────────
+  lint:
+    name: Lint & static analysis
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository (without LFS videos/weights)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
+
+      - name: Install linting tools
+        run: pip install ruff bandit
+
+      - name: Ruff lint check
+        run: ruff check . --output-format=github
+        continue-on-error: true
+
+      - name: Ruff format check
+        run: ruff format --check .
+        continue-on-error: true
+
+      - name: Bandit security scan
+        run: bandit -r server.py geo.py geofence.py mavlink_lite.py sensor_adapters.py qgc_plan.py sim_drone.py -s B101 -f txt
+
+  # ── Job 2: Tests ───────────────────────────────────────────────
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install backend dependencies
-        run: python -m pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov httpx pymavlink
 
-      - name: Install test tools (httpx for FastAPI TestClient, pymavlink for protocol cross-check)
-        run: python -m pip install pytest httpx pymavlink
+      - name: Check Python syntax (all .py files)
+        run: python -m compileall -q server.py geo.py geofence.py mavlink_lite.py qgc_plan.py sim_drone.py sensor_adapters.py convert_mmaud_feed.py generate_sensor_data.py tools/
 
-      - name: Check Python syntax
-        run: python -m compileall -q server.py make_detections.py make_test_frames.py geo.py geofence.py mavlink_lite.py qgc_plan.py sim_drone.py sensor_adapters.py tools
+      - name: Run tests with coverage
+        run: python -m pytest -v --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml
 
-      - name: Run automated tests
-        run: python -m pytest -v
+      - name: Upload coverage report
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+
+  # ── Job 3: Build validation ────────────────────────────────────
+  build:
+    name: Build validation
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify server can import without errors
+        run: python -c "import server; print('server.py imports OK')"
+
+      - name: Verify all modules import cleanly
+        run: |
+          python -c "import geo; print('geo.py OK')"
+          python -c "import geofence; print('geofence.py OK')"
+          python -c "import mavlink_lite; print('mavlink_lite.py OK')"
+          python -c "import sensor_adapters; print('sensor_adapters.py OK')"
+          python -c "import qgc_plan; print('qgc_plan.py OK')"
+
+      - name: Validate data files are well-formed JSON
+        run: |
+          python -c "
+          import json, pathlib
+          for f in pathlib.Path('data').rglob('*.json'):
+              json.loads(f.read_text())
+              print(f'  {f} OK')
+          "
