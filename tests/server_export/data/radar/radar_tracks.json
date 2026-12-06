@@ -1,0 +1,4157 @@
+{
+ "sensor": "radar",
+ "coordinate_frame": "sensor_xyz",
+ "note": "Leica frame of MMAUD V1 (metres, z up, sensor rig at about the origin)",
+ "detections": [
+  {
+   "t": 0.0,
+   "x": -0.656,
+   "y": -1.095,
+   "z": 18.435,
+   "confidence": 0.596,
+   "track_id": 1,
+   "label": "Mavic3",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 0.2,
+   "x": -0.668,
+   "y": -1.194,
+   "z": 18.433,
+   "confidence": 0.567,
+   "track_id": 1,
+   "label": "Mavic3",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 0.4,
+   "x": -0.682,
+   "y": -1.301,
+   "z": 18.43,
+   "confidence": 0.466,
+   "track_id": 1,
+   "label": "Mavic3",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 0.6,
+   "x": -0.691,
+   "y": -1.371,
+   "z": 18.425,
+   "confidence": 0.495,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 0.8,
+   "x": -0.692,
+   "y": -1.387,
+   "z": 18.422,
+   "confidence": 0.563,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 1.0,
+   "x": -0.692,
+   "y": -1.382,
+   "z": 18.418,
+   "confidence": 0.677,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 1.2,
+   "x": -0.693,
+   "y": -1.376,
+   "z": 18.413,
+   "confidence": 0.776,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 1.4,
+   "x": -0.687,
+   "y": -1.37,
+   "z": 18.403,
+   "confidence": 0.814,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 1.6,
+   "x": -0.675,
+   "y": -1.369,
+   "z": 18.393,
+   "confidence": 0.825,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 1.8,
+   "x": -0.665,
+   "y": -1.371,
+   "z": 18.391,
+   "confidence": 0.819,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 2.0,
+   "x": -0.673,
+   "y": -1.379,
+   "z": 18.382,
+   "confidence": 0.784,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 2.2,
+   "x": -0.694,
+   "y": -1.39,
+   "z": 18.358,
+   "confidence": 0.725,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 2.4,
+   "x": -0.702,
+   "y": -1.398,
+   "z": 18.339,
+   "confidence": 0.637,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 2.6,
+   "x": -0.699,
+   "y": -1.403,
+   "z": 18.332,
+   "confidence": 0.539,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 2.8,
+   "x": -0.695,
+   "y": -1.403,
+   "z": 18.337,
+   "confidence": 0.448,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 3.0,
+   "x": -0.697,
+   "y": -1.401,
+   "z": 18.343,
+   "confidence": 0.395,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 3.2,
+   "x": -0.701,
+   "y": -1.405,
+   "z": 18.337,
+   "confidence": 0.395,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 3.4,
+   "x": -0.71,
+   "y": -1.414,
+   "z": 18.32,
+   "confidence": 0.443,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 3.6,
+   "x": -0.72,
+   "y": -1.426,
+   "z": 18.302,
+   "confidence": 0.489,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 3.8,
+   "x": -0.727,
+   "y": -1.428,
+   "z": 18.296,
+   "confidence": 0.423,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 4.0,
+   "x": -0.734,
+   "y": -1.429,
+   "z": 18.293,
+   "confidence": 0.479,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 4.2,
+   "x": -0.742,
+   "y": -1.43,
+   "z": 18.289,
+   "confidence": 0.572,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 4.4,
+   "x": -0.745,
+   "y": -1.43,
+   "z": 18.288,
+   "confidence": 0.687,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 4.6,
+   "x": -0.745,
+   "y": -1.43,
+   "z": 18.288,
+   "confidence": 0.808,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 4.8,
+   "x": -0.745,
+   "y": -1.43,
+   "z": 18.288,
+   "confidence": 0.808,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 5.0,
+   "x": -0.742,
+   "y": -1.419,
+   "z": 18.264,
+   "confidence": 0.776,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 5.2,
+   "x": -0.74,
+   "y": -1.407,
+   "z": 18.244,
+   "confidence": 0.717,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 5.4,
+   "x": -0.739,
+   "y": -1.398,
+   "z": 18.231,
+   "confidence": 0.633,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 5.6,
+   "x": -0.736,
+   "y": -1.395,
+   "z": 18.22,
+   "confidence": 0.531,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 5.8,
+   "x": -0.726,
+   "y": -1.388,
+   "z": 18.197,
+   "confidence": 0.419,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 6.0,
+   "x": -0.711,
+   "y": -1.384,
+   "z": 18.172,
+   "confidence": 0.535,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 6.2,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.509,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 6.4,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.455,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 6.6,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.504,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 6.8,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.616,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 7.0,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.728,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 7.2,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.728,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 7.4,
+   "x": -0.705,
+   "y": -1.378,
+   "z": 18.159,
+   "confidence": 0.728,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 7.6,
+   "x": -0.705,
+   "y": -1.377,
+   "z": 18.154,
+   "confidence": 0.724,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 7.8,
+   "x": -0.71,
+   "y": -1.377,
+   "z": 18.144,
+   "confidence": 0.706,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 8.0,
+   "x": -0.714,
+   "y": -1.376,
+   "z": 18.137,
+   "confidence": 0.674,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 8.2,
+   "x": -0.716,
+   "y": -1.376,
+   "z": 18.136,
+   "confidence": 0.639,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 8.4,
+   "x": -0.716,
+   "y": -1.376,
+   "z": 18.136,
+   "confidence": 0.605,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 8.6,
+   "x": -0.716,
+   "y": -1.377,
+   "z": 18.138,
+   "confidence": 0.577,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 8.8,
+   "x": -0.714,
+   "y": -1.38,
+   "z": 18.142,
+   "confidence": 0.57,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 9.0,
+   "x": -0.717,
+   "y": -1.38,
+   "z": 18.143,
+   "confidence": 0.582,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 9.2,
+   "x": -0.726,
+   "y": -1.374,
+   "z": 18.144,
+   "confidence": 0.598,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 9.4,
+   "x": -0.736,
+   "y": -1.369,
+   "z": 18.148,
+   "confidence": 0.625,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 9.6,
+   "x": -0.738,
+   "y": -1.382,
+   "z": 18.157,
+   "confidence": 0.663,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 9.8,
+   "x": -0.749,
+   "y": -1.419,
+   "z": 18.159,
+   "confidence": 0.695,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 10.0,
+   "x": -0.764,
+   "y": -1.454,
+   "z": 18.163,
+   "confidence": 0.723,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 10.2,
+   "x": -0.773,
+   "y": -1.485,
+   "z": 18.169,
+   "confidence": 0.727,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 10.4,
+   "x": -0.777,
+   "y": -1.508,
+   "z": 18.175,
+   "confidence": 0.726,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 10.6,
+   "x": -0.776,
+   "y": -1.512,
+   "z": 18.175,
+   "confidence": 0.707,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 10.8,
+   "x": -0.774,
+   "y": -1.499,
+   "z": 18.172,
+   "confidence": 0.715,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 11.0,
+   "x": -0.771,
+   "y": -1.485,
+   "z": 18.169,
+   "confidence": 0.722,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 11.2,
+   "x": -0.773,
+   "y": -1.487,
+   "z": 18.171,
+   "confidence": 0.751,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 11.4,
+   "x": -0.776,
+   "y": -1.491,
+   "z": 18.173,
+   "confidence": 0.775,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 11.6,
+   "x": -0.78,
+   "y": -1.503,
+   "z": 18.178,
+   "confidence": 0.806,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 11.8,
+   "x": -0.781,
+   "y": -1.511,
+   "z": 18.179,
+   "confidence": 0.809,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 12.0,
+   "x": -0.785,
+   "y": -1.52,
+   "z": 18.177,
+   "confidence": 0.813,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 12.2,
+   "x": -0.788,
+   "y": -1.527,
+   "z": 18.175,
+   "confidence": 0.816,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 12.4,
+   "x": -0.789,
+   "y": -1.532,
+   "z": 18.175,
+   "confidence": 0.817,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 12.6,
+   "x": -0.791,
+   "y": -1.535,
+   "z": 18.177,
+   "confidence": 0.817,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 12.8,
+   "x": -0.796,
+   "y": -1.549,
+   "z": 18.177,
+   "confidence": 0.817,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 13.0,
+   "x": -0.81,
+   "y": -1.583,
+   "z": 18.18,
+   "confidence": 0.818,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 13.2,
+   "x": -0.821,
+   "y": -1.63,
+   "z": 18.185,
+   "confidence": 0.819,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 13.4,
+   "x": -0.836,
+   "y": -1.69,
+   "z": 18.197,
+   "confidence": 0.821,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 13.6,
+   "x": -0.838,
+   "y": -1.73,
+   "z": 18.207,
+   "confidence": 0.821,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 44.6,
+   "x": 0.913,
+   "y": -1.239,
+   "z": 15.986,
+   "confidence": 0.52,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 44.8,
+   "x": 0.927,
+   "y": -1.23,
+   "z": 15.913,
+   "confidence": 0.447,
+   "track_id": 1,
+   "label": "Mavic2",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 45.0,
+   "x": 0.947,
+   "y": -1.218,
+   "z": 15.834,
+   "confidence": 0.415,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 45.2,
+   "x": 0.992,
+   "y": -1.191,
+   "z": 15.733,
+   "confidence": 0.51,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 45.8,
+   "x": 1.537,
+   "y": 0.094,
+   "z": 14.911,
+   "confidence": 0.576,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 46.0,
+   "x": 1.585,
+   "y": 0.178,
+   "z": 14.779,
+   "confidence": 0.451,
+   "track_id": 1,
+   "label": "Avata",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 46.2,
+   "x": 1.651,
+   "y": 0.294,
+   "z": 14.661,
+   "confidence": 0.3,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 46.4,
+   "x": 1.745,
+   "y": 0.49,
+   "z": 14.52,
+   "confidence": 0.426,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 46.6,
+   "x": 1.847,
+   "y": 0.746,
+   "z": 14.343,
+   "confidence": 0.455,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 46.8,
+   "x": 1.954,
+   "y": 0.997,
+   "z": 14.171,
+   "confidence": 0.617,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 47.0,
+   "x": 2.062,
+   "y": 1.186,
+   "z": 14.022,
+   "confidence": 0.685,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 47.2,
+   "x": 2.155,
+   "y": 1.333,
+   "z": 13.892,
+   "confidence": 0.647,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 47.4,
+   "x": 2.223,
+   "y": 1.431,
+   "z": 13.792,
+   "confidence": 0.505,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 47.6,
+   "x": 2.288,
+   "y": 1.535,
+   "z": 13.642,
+   "confidence": 0.392,
+   "track_id": 1,
+   "label": "M300",
+   "drone_true": "Avata"
+  },
+  {
+   "t": 61.2,
+   "x": -0.401,
+   "y": -1.054,
+   "z": 18.779,
+   "confidence": 0.638,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 61.4,
+   "x": -0.396,
+   "y": -1.052,
+   "z": 18.769,
+   "confidence": 0.606,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 61.6,
+   "x": -0.395,
+   "y": -1.054,
+   "z": 18.761,
+   "confidence": 0.613,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 61.8,
+   "x": -0.394,
+   "y": -1.06,
+   "z": 18.758,
+   "confidence": 0.595,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 62.0,
+   "x": -0.393,
+   "y": -1.067,
+   "z": 18.759,
+   "confidence": 0.612,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 62.2,
+   "x": -0.398,
+   "y": -1.098,
+   "z": 18.763,
+   "confidence": 0.621,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 62.4,
+   "x": -0.401,
+   "y": -1.118,
+   "z": 18.767,
+   "confidence": 0.626,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 62.6,
+   "x": -0.4,
+   "y": -1.119,
+   "z": 18.767,
+   "confidence": 0.622,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 62.8,
+   "x": -0.396,
+   "y": -1.108,
+   "z": 18.765,
+   "confidence": 0.668,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 63.0,
+   "x": -0.386,
+   "y": -1.088,
+   "z": 18.753,
+   "confidence": 0.695,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 63.2,
+   "x": -0.378,
+   "y": -1.064,
+   "z": 18.736,
+   "confidence": 0.712,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 63.4,
+   "x": -0.383,
+   "y": -1.061,
+   "z": 18.725,
+   "confidence": 0.725,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 63.6,
+   "x": -0.391,
+   "y": -1.095,
+   "z": 18.725,
+   "confidence": 0.751,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 63.8,
+   "x": -0.394,
+   "y": -1.135,
+   "z": 18.728,
+   "confidence": 0.741,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 64.0,
+   "x": -0.397,
+   "y": -1.157,
+   "z": 18.729,
+   "confidence": 0.71,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 64.2,
+   "x": -0.401,
+   "y": -1.178,
+   "z": 18.731,
+   "confidence": 0.69,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 64.4,
+   "x": -0.405,
+   "y": -1.196,
+   "z": 18.735,
+   "confidence": 0.688,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 64.6,
+   "x": -0.41,
+   "y": -1.229,
+   "z": 18.749,
+   "confidence": 0.666,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 64.8,
+   "x": -0.542,
+   "y": -1.422,
+   "z": 18.776,
+   "confidence": 0.603,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 65.0,
+   "x": -0.679,
+   "y": -1.591,
+   "z": 18.78,
+   "confidence": 0.492,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 65.2,
+   "x": -0.861,
+   "y": -1.811,
+   "z": 18.784,
+   "confidence": 0.389,
+   "track_id": 2,
+   "label": "Pham4",
+   "drone_true": "M300"
+  },
+  {
+   "t": 65.4,
+   "x": -1.012,
+   "y": -1.905,
+   "z": 18.792,
+   "confidence": 0.36,
+   "track_id": 2,
+   "label": "Pham4",
+   "drone_true": "M300"
+  },
+  {
+   "t": 65.6,
+   "x": -1.199,
+   "y": -2.021,
+   "z": 18.794,
+   "confidence": 0.462,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 65.8,
+   "x": -1.294,
+   "y": -2.079,
+   "z": 18.796,
+   "confidence": 0.553,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 66.0,
+   "x": -1.294,
+   "y": -2.079,
+   "z": 18.796,
+   "confidence": 0.61,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 66.2,
+   "x": -1.294,
+   "y": -2.079,
+   "z": 18.796,
+   "confidence": 0.656,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 66.4,
+   "x": -1.31,
+   "y": -2.075,
+   "z": 18.797,
+   "confidence": 0.625,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 66.6,
+   "x": -1.361,
+   "y": -2.063,
+   "z": 18.797,
+   "confidence": 0.604,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 66.8,
+   "x": -1.315,
+   "y": -2.049,
+   "z": 18.8,
+   "confidence": 0.623,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 67.0,
+   "x": -1.142,
+   "y": -2.063,
+   "z": 18.805,
+   "confidence": 0.625,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 67.2,
+   "x": -0.972,
+   "y": -2.083,
+   "z": 18.809,
+   "confidence": 0.595,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 67.4,
+   "x": -1.021,
+   "y": -2.074,
+   "z": 18.805,
+   "confidence": 0.611,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 67.6,
+   "x": -1.029,
+   "y": -2.07,
+   "z": 18.806,
+   "confidence": 0.622,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 67.8,
+   "x": -0.966,
+   "y": -2.057,
+   "z": 18.809,
+   "confidence": 0.617,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 68.0,
+   "x": -0.902,
+   "y": -2.039,
+   "z": 18.816,
+   "confidence": 0.628,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 68.2,
+   "x": -0.643,
+   "y": -2.095,
+   "z": 18.833,
+   "confidence": 0.632,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 68.4,
+   "x": -0.176,
+   "y": -2.207,
+   "z": 18.862,
+   "confidence": 0.577,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 68.6,
+   "x": 0.147,
+   "y": -2.28,
+   "z": 18.882,
+   "confidence": 0.523,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 68.8,
+   "x": 0.453,
+   "y": -2.347,
+   "z": 18.903,
+   "confidence": 0.514,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 69.0,
+   "x": 0.453,
+   "y": -2.347,
+   "z": 18.903,
+   "confidence": 0.507,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 69.2,
+   "x": 0.383,
+   "y": -2.322,
+   "z": 18.9,
+   "confidence": 0.525,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 69.4,
+   "x": 0.196,
+   "y": -2.264,
+   "z": 18.896,
+   "confidence": 0.551,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 69.6,
+   "x": -0.018,
+   "y": -2.224,
+   "z": 18.892,
+   "confidence": 0.573,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 69.8,
+   "x": -0.099,
+   "y": -2.233,
+   "z": 18.892,
+   "confidence": 0.555,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 70.0,
+   "x": -0.162,
+   "y": -2.25,
+   "z": 18.895,
+   "confidence": 0.542,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 70.2,
+   "x": -0.166,
+   "y": -2.256,
+   "z": 18.898,
+   "confidence": 0.54,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 70.4,
+   "x": -0.158,
+   "y": -2.254,
+   "z": 18.901,
+   "confidence": 0.531,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 70.6,
+   "x": -0.158,
+   "y": -2.254,
+   "z": 18.901,
+   "confidence": 0.539,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 70.8,
+   "x": -0.158,
+   "y": -2.254,
+   "z": 18.901,
+   "confidence": 0.544,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 71.0,
+   "x": -0.158,
+   "y": -2.254,
+   "z": 18.901,
+   "confidence": 0.539,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 71.2,
+   "x": -0.158,
+   "y": -2.254,
+   "z": 18.901,
+   "confidence": 0.533,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 71.4,
+   "x": -0.177,
+   "y": -2.248,
+   "z": 18.9,
+   "confidence": 0.54,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 71.6,
+   "x": -0.271,
+   "y": -2.224,
+   "z": 18.896,
+   "confidence": 0.547,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 71.8,
+   "x": -0.382,
+   "y": -2.196,
+   "z": 18.89,
+   "confidence": 0.546,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 72.0,
+   "x": -0.473,
+   "y": -2.174,
+   "z": 18.885,
+   "confidence": 0.512,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 72.2,
+   "x": -0.494,
+   "y": -2.169,
+   "z": 18.883,
+   "confidence": 0.48,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 72.4,
+   "x": -0.494,
+   "y": -2.169,
+   "z": 18.883,
+   "confidence": 0.446,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 72.6,
+   "x": -0.494,
+   "y": -2.169,
+   "z": 18.883,
+   "confidence": 0.4,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 72.8,
+   "x": -0.514,
+   "y": -2.188,
+   "z": 18.879,
+   "confidence": 0.356,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 73.0,
+   "x": -0.554,
+   "y": -2.231,
+   "z": 18.877,
+   "confidence": 0.347,
+   "track_id": 2,
+   "label": "Mavic3",
+   "drone_true": "M300"
+  },
+  {
+   "t": 73.2,
+   "x": -0.593,
+   "y": -2.281,
+   "z": 18.878,
+   "confidence": 0.337,
+   "track_id": 2,
+   "label": "Mavic2",
+   "drone_true": "M300"
+  },
+  {
+   "t": 73.4,
+   "x": -0.635,
+   "y": -2.32,
+   "z": 18.884,
+   "confidence": 0.359,
+   "track_id": 2,
+   "label": "Mavic2",
+   "drone_true": "M300"
+  },
+  {
+   "t": 74.6,
+   "x": 0.163,
+   "y": -0.808,
+   "z": 18.717,
+   "confidence": 0.734,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 74.8,
+   "x": 0.173,
+   "y": -0.756,
+   "z": 18.676,
+   "confidence": 0.773,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 75.0,
+   "x": 0.195,
+   "y": -0.716,
+   "z": 18.662,
+   "confidence": 0.762,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 75.2,
+   "x": 0.206,
+   "y": -0.685,
+   "z": 18.661,
+   "confidence": 0.748,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 75.4,
+   "x": 0.228,
+   "y": -0.6,
+   "z": 18.662,
+   "confidence": 0.731,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 75.6,
+   "x": 0.269,
+   "y": -0.451,
+   "z": 18.638,
+   "confidence": 0.632,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 75.8,
+   "x": 0.393,
+   "y": -0.201,
+   "z": 18.577,
+   "confidence": 0.473,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 76.0,
+   "x": 0.473,
+   "y": -0.09,
+   "z": 18.553,
+   "confidence": 0.351,
+   "track_id": 2,
+   "label": "Avata",
+   "drone_true": "M300"
+  },
+  {
+   "t": 76.2,
+   "x": 0.552,
+   "y": 0.008,
+   "z": 18.541,
+   "confidence": 0.348,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 76.4,
+   "x": 0.601,
+   "y": 0.117,
+   "z": 18.52,
+   "confidence": 0.482,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 76.6,
+   "x": 0.631,
+   "y": 0.314,
+   "z": 18.456,
+   "confidence": 0.64,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 76.8,
+   "x": 0.654,
+   "y": 0.432,
+   "z": 18.409,
+   "confidence": 0.657,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 77.0,
+   "x": 0.718,
+   "y": 0.526,
+   "z": 18.38,
+   "confidence": 0.789,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 77.2,
+   "x": 0.763,
+   "y": 0.554,
+   "z": 18.375,
+   "confidence": 0.849,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 77.4,
+   "x": 0.766,
+   "y": 0.56,
+   "z": 18.378,
+   "confidence": 0.901,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 77.6,
+   "x": 0.752,
+   "y": 0.601,
+   "z": 18.37,
+   "confidence": 0.925,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 77.8,
+   "x": 0.781,
+   "y": 0.703,
+   "z": 18.341,
+   "confidence": 0.947,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 78.0,
+   "x": 0.778,
+   "y": 0.674,
+   "z": 18.338,
+   "confidence": 0.954,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 78.2,
+   "x": 0.755,
+   "y": 0.595,
+   "z": 18.351,
+   "confidence": 0.964,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 78.4,
+   "x": 0.809,
+   "y": 0.709,
+   "z": 18.322,
+   "confidence": 0.971,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 78.6,
+   "x": 0.889,
+   "y": 0.896,
+   "z": 18.275,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 78.8,
+   "x": 1.033,
+   "y": 1.346,
+   "z": 18.122,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 79.0,
+   "x": 1.022,
+   "y": 1.3,
+   "z": 18.134,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 79.2,
+   "x": 0.995,
+   "y": 1.199,
+   "z": 18.153,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 79.4,
+   "x": 1.019,
+   "y": 1.28,
+   "z": 18.105,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 79.6,
+   "x": 1.022,
+   "y": 1.303,
+   "z": 18.094,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 79.8,
+   "x": 1.003,
+   "y": 1.19,
+   "z": 18.156,
+   "confidence": 0.967,
+   "track_id": 2,
+   "label": "M300",
+   "drone_true": "M300"
+  },
+  {
+   "t": 80.0,
+   "x": 1.084,
+   "y": 1.226,
+   "z": 18.191,
+   "confidence": 0.328,
+   "track_id": 2,
+   "label": "Pham4",
+   "drone_true": "M300"
+  },
+  {
+   "t": 80.2,
+   "x": 1.141,
+   "y": 1.337,
+   "z": 18.187,
+   "confidence": 0.328,
+   "track_id": 2,
+   "label": "Pham4",
+   "drone_true": "M300"
+  },
+  {
+   "t": 80.4,
+   "x": 1.214,
+   "y": 1.437,
+   "z": 18.149,
+   "confidence": 0.328,
+   "track_id": 2,
+   "label": "Pham4",
+   "drone_true": "M300"
+  },
+  {
+   "t": 87.2,
+   "x": -6.593,
+   "y": 4.249,
+   "z": 6.928,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 87.4,
+   "x": -6.591,
+   "y": 4.253,
+   "z": 6.928,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 87.6,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 87.8,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 88.0,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 88.2,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 88.4,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 88.6,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 88.8,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 89.0,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 89.2,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 89.4,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 89.6,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 89.8,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 90.0,
+   "x": -6.589,
+   "y": 4.256,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 90.2,
+   "x": -6.589,
+   "y": 4.257,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 90.4,
+   "x": -6.587,
+   "y": 4.26,
+   "z": 6.927,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 90.6,
+   "x": -6.584,
+   "y": 4.267,
+   "z": 6.926,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 90.8,
+   "x": -6.582,
+   "y": 4.271,
+   "z": 6.926,
+   "confidence": 0.0,
+   "track_id": 2,
+   "label": "drone",
+   "drone_true": "M300"
+  },
+  {
+   "t": 104.6,
+   "x": 0.229,
+   "y": 1.994,
+   "z": 17.388,
+   "confidence": 0.73,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 104.8,
+   "x": 0.217,
+   "y": 1.961,
+   "z": 17.388,
+   "confidence": 0.636,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 105.0,
+   "x": 0.18,
+   "y": 1.868,
+   "z": 17.391,
+   "confidence": 0.563,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 105.2,
+   "x": 0.128,
+   "y": 1.764,
+   "z": 17.386,
+   "confidence": 0.497,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 105.4,
+   "x": 0.053,
+   "y": 1.628,
+   "z": 17.373,
+   "confidence": 0.436,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 105.6,
+   "x": -0.016,
+   "y": 1.477,
+   "z": 17.358,
+   "confidence": 0.374,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 105.8,
+   "x": -0.072,
+   "y": 1.341,
+   "z": 17.352,
+   "confidence": 0.461,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 106.0,
+   "x": -0.117,
+   "y": 1.235,
+   "z": 17.352,
+   "confidence": 0.514,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 106.2,
+   "x": -0.157,
+   "y": 1.15,
+   "z": 17.353,
+   "confidence": 0.57,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 106.4,
+   "x": -0.18,
+   "y": 1.099,
+   "z": 17.353,
+   "confidence": 0.58,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 106.6,
+   "x": -0.184,
+   "y": 1.087,
+   "z": 17.354,
+   "confidence": 0.612,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 106.8,
+   "x": -0.189,
+   "y": 1.075,
+   "z": 17.353,
+   "confidence": 0.623,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 107.0,
+   "x": -0.209,
+   "y": 1.028,
+   "z": 17.35,
+   "confidence": 0.628,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 107.2,
+   "x": -0.236,
+   "y": 0.968,
+   "z": 17.344,
+   "confidence": 0.614,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 107.4,
+   "x": -0.258,
+   "y": 0.923,
+   "z": 17.339,
+   "confidence": 0.606,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 107.6,
+   "x": -0.274,
+   "y": 0.895,
+   "z": 17.335,
+   "confidence": 0.594,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 107.8,
+   "x": -0.288,
+   "y": 0.869,
+   "z": 17.332,
+   "confidence": 0.58,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 108.0,
+   "x": -0.31,
+   "y": 0.821,
+   "z": 17.33,
+   "confidence": 0.57,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 108.2,
+   "x": -0.339,
+   "y": 0.757,
+   "z": 17.33,
+   "confidence": 0.549,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 108.4,
+   "x": -0.372,
+   "y": 0.685,
+   "z": 17.327,
+   "confidence": 0.535,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 108.6,
+   "x": -0.404,
+   "y": 0.617,
+   "z": 17.322,
+   "confidence": 0.533,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 108.8,
+   "x": -0.443,
+   "y": 0.524,
+   "z": 17.313,
+   "confidence": 0.541,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 109.0,
+   "x": -0.481,
+   "y": 0.44,
+   "z": 17.307,
+   "confidence": 0.505,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 109.2,
+   "x": -0.509,
+   "y": 0.384,
+   "z": 17.303,
+   "confidence": 0.466,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 109.4,
+   "x": -0.529,
+   "y": 0.342,
+   "z": 17.299,
+   "confidence": 0.405,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 109.6,
+   "x": -0.534,
+   "y": 0.334,
+   "z": 17.297,
+   "confidence": 0.366,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 109.8,
+   "x": -0.535,
+   "y": 0.341,
+   "z": 17.296,
+   "confidence": 0.492,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 110.0,
+   "x": -0.536,
+   "y": 0.347,
+   "z": 17.298,
+   "confidence": 0.567,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 110.2,
+   "x": -0.537,
+   "y": 0.349,
+   "z": 17.3,
+   "confidence": 0.618,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 110.4,
+   "x": -0.538,
+   "y": 0.353,
+   "z": 17.303,
+   "confidence": 0.621,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 110.6,
+   "x": -0.536,
+   "y": 0.365,
+   "z": 17.305,
+   "confidence": 0.617,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 110.8,
+   "x": -0.531,
+   "y": 0.379,
+   "z": 17.306,
+   "confidence": 0.601,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 111.0,
+   "x": -0.522,
+   "y": 0.393,
+   "z": 17.31,
+   "confidence": 0.537,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 111.2,
+   "x": -0.514,
+   "y": 0.405,
+   "z": 17.317,
+   "confidence": 0.464,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 111.4,
+   "x": -0.507,
+   "y": 0.415,
+   "z": 17.322,
+   "confidence": 0.393,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 111.6,
+   "x": -0.508,
+   "y": 0.421,
+   "z": 17.322,
+   "confidence": 0.309,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 111.8,
+   "x": -0.51,
+   "y": 0.426,
+   "z": 17.329,
+   "confidence": 0.371,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 112.0,
+   "x": -0.51,
+   "y": 0.429,
+   "z": 17.336,
+   "confidence": 0.427,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 112.2,
+   "x": -0.51,
+   "y": 0.43,
+   "z": 17.339,
+   "confidence": 0.469,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 112.4,
+   "x": -0.51,
+   "y": 0.432,
+   "z": 17.346,
+   "confidence": 0.488,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 112.6,
+   "x": -0.51,
+   "y": 0.432,
+   "z": 17.357,
+   "confidence": 0.463,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 112.8,
+   "x": -0.511,
+   "y": 0.428,
+   "z": 17.364,
+   "confidence": 0.379,
+   "track_id": 3,
+   "label": "M300",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 113.0,
+   "x": -0.512,
+   "y": 0.422,
+   "z": 17.367,
+   "confidence": 0.362,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 113.2,
+   "x": -0.514,
+   "y": 0.415,
+   "z": 17.375,
+   "confidence": 0.464,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 113.4,
+   "x": -0.513,
+   "y": 0.406,
+   "z": 17.385,
+   "confidence": 0.562,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 113.6,
+   "x": -0.509,
+   "y": 0.39,
+   "z": 17.397,
+   "confidence": 0.64,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 113.8,
+   "x": -0.501,
+   "y": 0.363,
+   "z": 17.414,
+   "confidence": 0.615,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 114.0,
+   "x": -0.498,
+   "y": 0.352,
+   "z": 17.423,
+   "confidence": 0.578,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 114.2,
+   "x": -0.498,
+   "y": 0.351,
+   "z": 17.423,
+   "confidence": 0.534,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 114.4,
+   "x": -0.495,
+   "y": 0.35,
+   "z": 17.429,
+   "confidence": 0.485,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 114.6,
+   "x": -0.49,
+   "y": 0.348,
+   "z": 17.438,
+   "confidence": 0.431,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 114.8,
+   "x": -0.481,
+   "y": 0.336,
+   "z": 17.45,
+   "confidence": 0.384,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 115.0,
+   "x": -0.47,
+   "y": 0.322,
+   "z": 17.453,
+   "confidence": 0.337,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 115.2,
+   "x": -0.45,
+   "y": 0.341,
+   "z": 17.456,
+   "confidence": 0.332,
+   "track_id": 3,
+   "label": "Mavic2",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 115.4,
+   "x": -0.405,
+   "y": 0.425,
+   "z": 17.47,
+   "confidence": 0.318,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 115.6,
+   "x": -0.36,
+   "y": 0.522,
+   "z": 17.48,
+   "confidence": 0.297,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 115.8,
+   "x": -0.315,
+   "y": 0.616,
+   "z": 17.489,
+   "confidence": 0.288,
+   "track_id": 3,
+   "label": "Pham4",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 116.0,
+   "x": -0.298,
+   "y": 0.651,
+   "z": 17.492,
+   "confidence": 0.368,
+   "track_id": 3,
+   "label": "Pham4",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 116.2,
+   "x": -0.326,
+   "y": 0.592,
+   "z": 17.485,
+   "confidence": 0.437,
+   "track_id": 3,
+   "label": "Pham4",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 116.4,
+   "x": -0.364,
+   "y": 0.512,
+   "z": 17.474,
+   "confidence": 0.439,
+   "track_id": 3,
+   "label": "Pham4",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 116.6,
+   "x": -0.374,
+   "y": 0.49,
+   "z": 17.472,
+   "confidence": 0.407,
+   "track_id": 3,
+   "label": "Pham4",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 116.8,
+   "x": -0.37,
+   "y": 0.493,
+   "z": 17.473,
+   "confidence": 0.409,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 117.0,
+   "x": -0.37,
+   "y": 0.494,
+   "z": 17.474,
+   "confidence": 0.416,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 117.2,
+   "x": -0.37,
+   "y": 0.496,
+   "z": 17.476,
+   "confidence": 0.404,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 117.4,
+   "x": -0.37,
+   "y": 0.499,
+   "z": 17.479,
+   "confidence": 0.389,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 117.6,
+   "x": -0.367,
+   "y": 0.504,
+   "z": 17.48,
+   "confidence": 0.392,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 117.8,
+   "x": -0.36,
+   "y": 0.513,
+   "z": 17.482,
+   "confidence": 0.394,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 118.0,
+   "x": -0.343,
+   "y": 0.535,
+   "z": 17.486,
+   "confidence": 0.392,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 118.2,
+   "x": -0.324,
+   "y": 0.566,
+   "z": 17.492,
+   "confidence": 0.387,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 118.4,
+   "x": -0.294,
+   "y": 0.625,
+   "z": 17.501,
+   "confidence": 0.387,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 118.6,
+   "x": -0.262,
+   "y": 0.709,
+   "z": 17.51,
+   "confidence": 0.39,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 118.8,
+   "x": -0.211,
+   "y": 0.824,
+   "z": 17.52,
+   "confidence": 0.395,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 119.0,
+   "x": -0.145,
+   "y": 0.965,
+   "z": 17.529,
+   "confidence": 0.361,
+   "track_id": 3,
+   "label": "Mavic3",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 119.2,
+   "x": -0.097,
+   "y": 1.099,
+   "z": 17.536,
+   "confidence": 0.372,
+   "track_id": 3,
+   "label": "Avata",
+   "drone_true": "Mavic2"
+  },
+  {
+   "t": 139.4,
+   "x": 0.025,
+   "y": -0.424,
+   "z": 19.125,
+   "confidence": 0.556,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 139.6,
+   "x": -0.012,
+   "y": -0.321,
+   "z": 19.127,
+   "confidence": 0.577,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 139.8,
+   "x": -0.043,
+   "y": -0.26,
+   "z": 19.129,
+   "confidence": 0.573,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 140.0,
+   "x": -0.051,
+   "y": -0.194,
+   "z": 19.131,
+   "confidence": 0.546,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 140.2,
+   "x": -0.041,
+   "y": -0.145,
+   "z": 19.131,
+   "confidence": 0.524,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 140.4,
+   "x": -0.038,
+   "y": -0.129,
+   "z": 19.133,
+   "confidence": 0.502,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 140.6,
+   "x": -0.036,
+   "y": -0.104,
+   "z": 19.13,
+   "confidence": 0.472,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 140.8,
+   "x": -0.034,
+   "y": -0.063,
+   "z": 19.126,
+   "confidence": 0.446,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 141.0,
+   "x": -0.032,
+   "y": -0.003,
+   "z": 19.121,
+   "confidence": 0.439,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 141.2,
+   "x": -0.034,
+   "y": 0.03,
+   "z": 19.119,
+   "confidence": 0.428,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 141.4,
+   "x": -0.04,
+   "y": 0.07,
+   "z": 19.115,
+   "confidence": 0.448,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 141.6,
+   "x": -0.058,
+   "y": 0.092,
+   "z": 19.11,
+   "confidence": 0.428,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 141.8,
+   "x": -0.087,
+   "y": 0.088,
+   "z": 19.103,
+   "confidence": 0.405,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 142.0,
+   "x": -0.122,
+   "y": 0.064,
+   "z": 19.095,
+   "confidence": 0.43,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 142.2,
+   "x": -0.156,
+   "y": 0.029,
+   "z": 19.086,
+   "confidence": 0.448,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 142.4,
+   "x": -0.191,
+   "y": -0.018,
+   "z": 19.076,
+   "confidence": 0.489,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 142.6,
+   "x": -0.234,
+   "y": -0.091,
+   "z": 19.064,
+   "confidence": 0.482,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 142.8,
+   "x": -0.277,
+   "y": -0.165,
+   "z": 19.054,
+   "confidence": 0.471,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 143.0,
+   "x": -0.292,
+   "y": -0.186,
+   "z": 19.052,
+   "confidence": 0.454,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 143.2,
+   "x": -0.287,
+   "y": -0.171,
+   "z": 19.053,
+   "confidence": 0.431,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 143.4,
+   "x": -0.298,
+   "y": -0.199,
+   "z": 19.051,
+   "confidence": 0.422,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 143.6,
+   "x": -0.317,
+   "y": -0.242,
+   "z": 19.046,
+   "confidence": 0.398,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 143.8,
+   "x": -0.328,
+   "y": -0.267,
+   "z": 19.044,
+   "confidence": 0.439,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 144.0,
+   "x": -0.335,
+   "y": -0.283,
+   "z": 19.044,
+   "confidence": 0.48,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 144.2,
+   "x": -0.358,
+   "y": -0.332,
+   "z": 19.041,
+   "confidence": 0.532,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 144.4,
+   "x": -0.4,
+   "y": -0.418,
+   "z": 19.038,
+   "confidence": 0.572,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 144.6,
+   "x": -0.448,
+   "y": -0.512,
+   "z": 19.032,
+   "confidence": 0.552,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 144.8,
+   "x": -0.5,
+   "y": -0.604,
+   "z": 19.025,
+   "confidence": 0.531,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 145.0,
+   "x": -0.542,
+   "y": -0.679,
+   "z": 19.018,
+   "confidence": 0.487,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 145.2,
+   "x": -0.576,
+   "y": -0.747,
+   "z": 19.012,
+   "confidence": 0.43,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 145.4,
+   "x": -0.59,
+   "y": -0.795,
+   "z": 19.004,
+   "confidence": 0.369,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 145.6,
+   "x": -0.555,
+   "y": -0.755,
+   "z": 18.994,
+   "confidence": 0.364,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 145.8,
+   "x": -0.465,
+   "y": -0.62,
+   "z": 18.983,
+   "confidence": 0.366,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 146.0,
+   "x": -0.357,
+   "y": -0.447,
+   "z": 18.972,
+   "confidence": 0.421,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 146.2,
+   "x": -0.259,
+   "y": -0.287,
+   "z": 18.961,
+   "confidence": 0.491,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 146.4,
+   "x": -0.181,
+   "y": -0.157,
+   "z": 18.955,
+   "confidence": 0.555,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 146.6,
+   "x": -0.139,
+   "y": -0.085,
+   "z": 18.953,
+   "confidence": 0.58,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 146.8,
+   "x": -0.098,
+   "y": -0.013,
+   "z": 18.953,
+   "confidence": 0.609,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 147.0,
+   "x": -0.044,
+   "y": 0.073,
+   "z": 18.948,
+   "confidence": 0.605,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 147.2,
+   "x": 0.027,
+   "y": 0.188,
+   "z": 18.939,
+   "confidence": 0.585,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 147.4,
+   "x": 0.087,
+   "y": 0.291,
+   "z": 18.929,
+   "confidence": 0.587,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 147.6,
+   "x": 0.113,
+   "y": 0.34,
+   "z": 18.925,
+   "confidence": 0.563,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 147.8,
+   "x": 0.094,
+   "y": 0.309,
+   "z": 18.929,
+   "confidence": 0.536,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 148.0,
+   "x": 0.085,
+   "y": 0.291,
+   "z": 18.93,
+   "confidence": 0.508,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 148.2,
+   "x": 0.109,
+   "y": 0.33,
+   "z": 18.926,
+   "confidence": 0.439,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 148.4,
+   "x": 0.135,
+   "y": 0.369,
+   "z": 18.924,
+   "confidence": 0.428,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 148.6,
+   "x": 0.146,
+   "y": 0.383,
+   "z": 18.926,
+   "confidence": 0.433,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 148.8,
+   "x": 0.151,
+   "y": 0.393,
+   "z": 18.924,
+   "confidence": 0.432,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 149.0,
+   "x": 0.184,
+   "y": 0.45,
+   "z": 18.912,
+   "confidence": 0.432,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 149.2,
+   "x": 0.239,
+   "y": 0.545,
+   "z": 18.899,
+   "confidence": 0.451,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 149.4,
+   "x": 0.283,
+   "y": 0.617,
+   "z": 18.901,
+   "confidence": 0.422,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 149.6,
+   "x": 0.356,
+   "y": 0.742,
+   "z": 18.903,
+   "confidence": 0.41,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 149.8,
+   "x": 0.43,
+   "y": 0.867,
+   "z": 18.893,
+   "confidence": 0.39,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 150.0,
+   "x": 0.502,
+   "y": 0.987,
+   "z": 18.881,
+   "confidence": 0.382,
+   "track_id": 4,
+   "label": "Pham4",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 150.2,
+   "x": 0.583,
+   "y": 1.12,
+   "z": 18.868,
+   "confidence": 0.406,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 150.4,
+   "x": 0.638,
+   "y": 1.221,
+   "z": 18.859,
+   "confidence": 0.382,
+   "track_id": 4,
+   "label": "Mavic3",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 150.6,
+   "x": 0.678,
+   "y": 1.32,
+   "z": 18.848,
+   "confidence": 0.396,
+   "track_id": 4,
+   "label": "Avata",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 150.8,
+   "x": 0.703,
+   "y": 1.389,
+   "z": 18.837,
+   "confidence": 0.486,
+   "track_id": 4,
+   "label": "Avata",
+   "drone_true": "Mavic3"
+  },
+  {
+   "t": 172.6,
+   "x": 0.738,
+   "y": 0.323,
+   "z": 18.75,
+   "confidence": 0.442,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 172.8,
+   "x": 0.762,
+   "y": 0.305,
+   "z": 18.741,
+   "confidence": 0.431,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 173.0,
+   "x": 0.788,
+   "y": 0.286,
+   "z": 18.732,
+   "confidence": 0.381,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 173.2,
+   "x": 0.824,
+   "y": 0.264,
+   "z": 18.728,
+   "confidence": 0.367,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 173.4,
+   "x": 0.884,
+   "y": 0.232,
+   "z": 18.73,
+   "confidence": 0.395,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 173.6,
+   "x": 0.933,
+   "y": 0.204,
+   "z": 18.728,
+   "confidence": 0.38,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 173.8,
+   "x": 0.955,
+   "y": 0.182,
+   "z": 18.715,
+   "confidence": 0.408,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 174.0,
+   "x": 0.951,
+   "y": 0.174,
+   "z": 18.702,
+   "confidence": 0.403,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 174.2,
+   "x": 0.935,
+   "y": 0.178,
+   "z": 18.699,
+   "confidence": 0.431,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 174.4,
+   "x": 0.891,
+   "y": 0.2,
+   "z": 18.695,
+   "confidence": 0.43,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 174.6,
+   "x": 0.821,
+   "y": 0.241,
+   "z": 18.687,
+   "confidence": 0.457,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 174.8,
+   "x": 0.737,
+   "y": 0.29,
+   "z": 18.676,
+   "confidence": 0.504,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 175.0,
+   "x": 0.601,
+   "y": 0.365,
+   "z": 18.657,
+   "confidence": 0.499,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 175.2,
+   "x": 0.468,
+   "y": 0.442,
+   "z": 18.645,
+   "confidence": 0.492,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 175.4,
+   "x": 0.384,
+   "y": 0.494,
+   "z": 18.644,
+   "confidence": 0.499,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 175.6,
+   "x": 0.334,
+   "y": 0.526,
+   "z": 18.64,
+   "confidence": 0.523,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 175.8,
+   "x": 0.267,
+   "y": 0.567,
+   "z": 18.631,
+   "confidence": 0.544,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 176.0,
+   "x": 0.193,
+   "y": 0.615,
+   "z": 18.626,
+   "confidence": 0.534,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 176.2,
+   "x": 0.137,
+   "y": 0.656,
+   "z": 18.626,
+   "confidence": 0.571,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 176.4,
+   "x": 0.097,
+   "y": 0.687,
+   "z": 18.624,
+   "confidence": 0.565,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 176.6,
+   "x": 0.076,
+   "y": 0.705,
+   "z": 18.623,
+   "confidence": 0.514,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 176.8,
+   "x": 0.077,
+   "y": 0.711,
+   "z": 18.623,
+   "confidence": 0.457,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 177.0,
+   "x": 0.083,
+   "y": 0.714,
+   "z": 18.622,
+   "confidence": 0.45,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 177.2,
+   "x": 0.086,
+   "y": 0.717,
+   "z": 18.62,
+   "confidence": 0.448,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 177.4,
+   "x": 0.092,
+   "y": 0.72,
+   "z": 18.618,
+   "confidence": 0.388,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 177.6,
+   "x": 0.114,
+   "y": 0.712,
+   "z": 18.615,
+   "confidence": 0.428,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 177.8,
+   "x": 0.149,
+   "y": 0.696,
+   "z": 18.612,
+   "confidence": 0.401,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 178.0,
+   "x": 0.19,
+   "y": 0.673,
+   "z": 18.611,
+   "confidence": 0.427,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 178.2,
+   "x": 0.243,
+   "y": 0.636,
+   "z": 18.609,
+   "confidence": 0.512,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 178.4,
+   "x": 0.306,
+   "y": 0.585,
+   "z": 18.608,
+   "confidence": 0.509,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 178.6,
+   "x": 0.391,
+   "y": 0.512,
+   "z": 18.607,
+   "confidence": 0.586,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 178.8,
+   "x": 0.471,
+   "y": 0.44,
+   "z": 18.605,
+   "confidence": 0.495,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 179.0,
+   "x": 0.539,
+   "y": 0.371,
+   "z": 18.602,
+   "confidence": 0.468,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 179.2,
+   "x": 0.593,
+   "y": 0.307,
+   "z": 18.599,
+   "confidence": 0.419,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 179.4,
+   "x": 0.661,
+   "y": 0.222,
+   "z": 18.596,
+   "confidence": 0.433,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 179.6,
+   "x": 0.736,
+   "y": 0.131,
+   "z": 18.591,
+   "confidence": 0.473,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 179.8,
+   "x": 0.819,
+   "y": 0.006,
+   "z": 18.582,
+   "confidence": 0.463,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 180.0,
+   "x": 0.876,
+   "y": -0.117,
+   "z": 18.57,
+   "confidence": 0.455,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 180.2,
+   "x": 0.922,
+   "y": -0.226,
+   "z": 18.56,
+   "confidence": 0.435,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 180.4,
+   "x": 0.965,
+   "y": -0.324,
+   "z": 18.553,
+   "confidence": 0.424,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 180.6,
+   "x": 1.001,
+   "y": -0.421,
+   "z": 18.547,
+   "confidence": 0.373,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 180.8,
+   "x": 1.027,
+   "y": -0.481,
+   "z": 18.542,
+   "confidence": 0.347,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 181.0,
+   "x": 1.052,
+   "y": -0.534,
+   "z": 18.54,
+   "confidence": 0.356,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 181.2,
+   "x": 1.058,
+   "y": -0.596,
+   "z": 18.535,
+   "confidence": 0.449,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 181.4,
+   "x": 1.052,
+   "y": -0.664,
+   "z": 18.527,
+   "confidence": 0.502,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 181.6,
+   "x": 1.036,
+   "y": -0.722,
+   "z": 18.523,
+   "confidence": 0.456,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 181.8,
+   "x": 1.006,
+   "y": -0.782,
+   "z": 18.519,
+   "confidence": 0.455,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 182.0,
+   "x": 0.967,
+   "y": -0.832,
+   "z": 18.508,
+   "confidence": 0.424,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 182.2,
+   "x": 0.914,
+   "y": -0.88,
+   "z": 18.493,
+   "confidence": 0.376,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 182.4,
+   "x": 0.862,
+   "y": -0.903,
+   "z": 18.479,
+   "confidence": 0.355,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 182.6,
+   "x": 0.811,
+   "y": -0.916,
+   "z": 18.467,
+   "confidence": 0.343,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 182.8,
+   "x": 0.762,
+   "y": -0.918,
+   "z": 18.456,
+   "confidence": 0.328,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 183.0,
+   "x": 0.714,
+   "y": -0.908,
+   "z": 18.443,
+   "confidence": 0.303,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 183.2,
+   "x": 0.685,
+   "y": -0.886,
+   "z": 18.436,
+   "confidence": 0.307,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 183.4,
+   "x": 0.667,
+   "y": -0.848,
+   "z": 18.431,
+   "confidence": 0.392,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 183.6,
+   "x": 0.655,
+   "y": -0.804,
+   "z": 18.429,
+   "confidence": 0.44,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 183.8,
+   "x": 0.656,
+   "y": -0.755,
+   "z": 18.426,
+   "confidence": 0.451,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 184.0,
+   "x": 0.666,
+   "y": -0.709,
+   "z": 18.422,
+   "confidence": 0.433,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 184.2,
+   "x": 0.677,
+   "y": -0.661,
+   "z": 18.421,
+   "confidence": 0.377,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 184.4,
+   "x": 0.691,
+   "y": -0.619,
+   "z": 18.424,
+   "confidence": 0.289,
+   "track_id": 5,
+   "label": "Mavic2",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 184.6,
+   "x": 0.712,
+   "y": -0.561,
+   "z": 18.426,
+   "confidence": 0.323,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 184.8,
+   "x": 0.734,
+   "y": -0.493,
+   "z": 18.428,
+   "confidence": 0.376,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 185.0,
+   "x": 0.758,
+   "y": -0.408,
+   "z": 18.427,
+   "confidence": 0.425,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 185.2,
+   "x": 0.786,
+   "y": -0.314,
+   "z": 18.424,
+   "confidence": 0.464,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 185.4,
+   "x": 0.829,
+   "y": -0.195,
+   "z": 18.428,
+   "confidence": 0.477,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 185.6,
+   "x": 0.871,
+   "y": -0.077,
+   "z": 18.439,
+   "confidence": 0.496,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 185.8,
+   "x": 0.915,
+   "y": 0.05,
+   "z": 18.451,
+   "confidence": 0.529,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 186.0,
+   "x": 0.95,
+   "y": 0.141,
+   "z": 18.458,
+   "confidence": 0.517,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 186.2,
+   "x": 0.989,
+   "y": 0.236,
+   "z": 18.467,
+   "confidence": 0.495,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 186.4,
+   "x": 1.031,
+   "y": 0.336,
+   "z": 18.476,
+   "confidence": 0.476,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 186.6,
+   "x": 1.071,
+   "y": 0.442,
+   "z": 18.483,
+   "confidence": 0.431,
+   "track_id": 5,
+   "label": "Pham4",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 186.8,
+   "x": 1.096,
+   "y": 0.513,
+   "z": 18.486,
+   "confidence": 0.443,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 187.0,
+   "x": 1.124,
+   "y": 0.586,
+   "z": 18.488,
+   "confidence": 0.463,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 187.2,
+   "x": 1.153,
+   "y": 0.654,
+   "z": 18.493,
+   "confidence": 0.454,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 187.4,
+   "x": 1.193,
+   "y": 0.747,
+   "z": 18.501,
+   "confidence": 0.459,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 187.6,
+   "x": 1.23,
+   "y": 0.84,
+   "z": 18.508,
+   "confidence": 0.465,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 187.8,
+   "x": 1.27,
+   "y": 0.942,
+   "z": 18.515,
+   "confidence": 0.481,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 188.0,
+   "x": 1.301,
+   "y": 1.022,
+   "z": 18.519,
+   "confidence": 0.477,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 188.2,
+   "x": 1.33,
+   "y": 1.107,
+   "z": 18.525,
+   "confidence": 0.526,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 188.4,
+   "x": 1.359,
+   "y": 1.187,
+   "z": 18.531,
+   "confidence": 0.582,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 188.6,
+   "x": 1.393,
+   "y": 1.275,
+   "z": 18.538,
+   "confidence": 0.597,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 188.8,
+   "x": 1.429,
+   "y": 1.366,
+   "z": 18.546,
+   "confidence": 0.608,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 189.0,
+   "x": 1.468,
+   "y": 1.483,
+   "z": 18.557,
+   "confidence": 0.617,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 189.2,
+   "x": 1.512,
+   "y": 1.601,
+   "z": 18.563,
+   "confidence": 0.621,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 189.4,
+   "x": 1.559,
+   "y": 1.724,
+   "z": 18.568,
+   "confidence": 0.581,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 189.6,
+   "x": 1.598,
+   "y": 1.833,
+   "z": 18.57,
+   "confidence": 0.54,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 189.8,
+   "x": 1.629,
+   "y": 1.962,
+   "z": 18.57,
+   "confidence": 0.492,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 190.0,
+   "x": 1.653,
+   "y": 2.102,
+   "z": 18.568,
+   "confidence": 0.425,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  },
+  {
+   "t": 190.2,
+   "x": 1.668,
+   "y": 2.252,
+   "z": 18.57,
+   "confidence": 0.425,
+   "track_id": 5,
+   "label": "Mavic3",
+   "drone_true": "Pham4"
+  }
+ ]
+}
