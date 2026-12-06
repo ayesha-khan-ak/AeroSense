@@ -28,50 +28,7 @@ An adaptive reliability-based fusion layer combines the per-sensor predictions s
 
 ## System Architecture
 
-```text
-+-------------------------------------------------------------------------+
-|                                 SENSORS                                 |
-|   Camera (RGB)  |  4-Mic Acoustic Array  |  LiDAR (Avia+Mid360) | Radar |
-+--------+--------------------+---------------------+-----------------+---+
-         |                    |                     |                 |
-         v                    v                     v                 v
-+-------------------------------------------------------------------------+
-|                            PER-SENSOR MODELS                            |
-|  YOLOv5m (2D+Type) | ResNet18 + GCC-PHAT | DBSCAN+PointNet+KF | PointNet|
-+--------+--------------------+---------------------+-----------------+---+
-         |                    |                     |                 |
-         +--------------------+----------+----------+-----------------+
-                                         |
-                                         v
-+-------------------------------------------------------------------------+
-|                        ADAPTIVE LATE FUSION LAYER                       |
-|  * 3D Position: Multi-sensor Kalman filter (inverse-variance weighting  |
-|    from validation error + Mahalanobis gating to reject outliers)       |
-|  * Drone Type: Bayesian fusion (confusion-matrix likelihoods + online   |
-|    reliability weighting that down-weights disagreeing sensors)         |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                          GEO-FENCE & ALERTS                             |
-|  * Track confirmation: LiDAR or Camera saw the drone in 3 of last 5     |
-|    ticks before raising alerts                                          |
-|  * Fused 3D position checked against geo-fence zones                    |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                         WEB DASHBOARD (FastAPI)                         |
-|  Per-sensor detections · Fused 3D position & type · Sensor trust levels |
-|  Geo-fence zones · Alerts · Event log                                   |
-+-------------------------------------------------------------------------+
-```
-
-![System Architecture](diagrams/system_architecture.png)
-
-| Live Simulation Pipeline | Data Flow Diagram (Level 1) |
-|---|---|
-| ![Live Simulation Pipeline](diagrams/LiveSimulationPipeline.png) | ![DFD Level 1](diagrams/dfd_level1.png) |
+![System Architecture](diagrams/architecture.jpg)
 
 ---
 
@@ -242,10 +199,8 @@ python -m pytest -v
 
 ## Future Work
 
-- Trajectory-level multi-target tracking.
-- Command-and-control module integration.
-- Live CPU inference optimization.
-- Real-world live hardware validation.
+- **Iteration 3:** Implement 3D tracking, command-and-control module, and testing with 2 hardware sensors.
+- **Iteration 4:** Overall end-to-end system testing and research paper writing.
 
 ---
 
