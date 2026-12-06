@@ -1,224 +1,236 @@
-# AeroSense — Multi-Modal Drone Detection & Airspace Protection (FAST-NUCES Islamabad)
+# AeroSense: Multimodal AI Environment Perception and Drone Monitoring System
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Ultralytics YOLO](https://img.shields.io/badge/YOLO-Detection-00FFFF.svg?style=flat)](https://github.com/ultralytics/ultralytics)
-[![MAVLink](https://img.shields.io/badge/MAVLink-v2-orange.svg?style=flat)](https://mavlink.io)
-[![QGroundControl](https://img.shields.io/badge/QGroundControl-.plan_compatible-blue.svg?style=flat)](https://docs.qgroundcontrol.com)
+An anti-drone monitoring system that detects drones, identifies their type, and tracks their 3D position by fusing camera, acoustic, LiDAR, and mmWave radar models, with 3D geo-fence alerts on a web dashboard.
 
-AeroSense is a final-year project that detects drones with **camera, radar, LiDAR and audio**
-and protects a site — the **FAST-NUCES Islamabad campus (H-11/4)** — with a **3D geo-fence**.
-It is a software-only, decision-support system: it detects, classifies, alerts and logs. It does
-**not** jam or intercept drones.
+---
 
-## Mission: protect FAST campus airspace
+## Overview
 
-| Zone | Type | Altitude band (AGL) | Meaning |
-|---|---|---|---|
-| Campus Buffer | monitoring | 0 – 200 m | approach area, observation only |
-| FAST Campus Restricted Airspace | restricted | 0 – 120 m | entering = **BREACH** |
-| Academic Block No-Fly Core | critical | 0 – 60 m | entering = **CRITICAL** |
+**AeroSense** is a Final Year Project (**FAST-NUCES Islamabad**) for multimodal drone perception and airspace monitoring. It combines four complementary sensor modalities—an RGB camera, a 4-microphone acoustic array, LiDAR (Livox Avia + Mid360), and 77 GHz mmWave radar—where each sensor runs its own dedicated AI model.
 
-A drone over the campus at 300 m is an *over-flight* (ADVISORY); the same drone descending below
-120 m is a *BREACH*. This is 3D geo-fencing: polygon **and** altitude band.
+An adaptive reliability-based fusion layer combines the per-sensor predictions so the system continues operating even when individual sensors drop out or degrade. The fused 3D position is checked against configurable geo-fence zones, and confirmed alerts are displayed in real time on a FastAPI-powered web dashboard.
 
-**Threat levels:** `CLEAR → ADVISORY → WARNING → BREACH → CRITICAL`
+---
 
-* **ADVISORY:** the drone is inside the buffer, or flying over a zone above its ceiling.
-* **WARNING:** the drone is approaching restricted airspace (it will reach it within 60 m or 20 s
-  at its current altitude), or it is descending towards a zone's ceiling.
-* **BREACH / CRITICAL:** the drone is inside a zone's polygon **and** within its altitude band.
+## Features
 
-Zone entry needs 2 consecutive samples (hysteresis), so GPS jitter on a boundary doesn't cause
-alert spam. When YOLO sees the drone at the same time, the alert is marked **camera-confirmed**.
+- **Iteration 1 (Initial Pipeline & Dashboard):**
+  - Camera-based drone detection using **YOLO11s** (**mAP@50: 87.21%**, **Precision: 93.60%**, **Recall: 82.16%**).
+  - **FastAPI** backend with WebSocket streaming and an interactive **HTML/JS** operator dashboard.
+- **Iteration 2 (Multimodal Training, Fusion & Replay):**
+  - Fresh model training and evaluation across all **4 sensor modalities** (Camera, Acoustic, LiDAR, Radar).
+  - Reproduction of published MMAUD / AV-FDTI baselines and comparison against our improved methods.
+  - **Adaptive reliability-based late fusion** for 3D position tracking and drone-type classification.
+  - **Geo-fencing and confirmed-track alerts** integrated into the backend.
+  - **Server replay demo** streaming real held-out flights to the dashboard.
 
-## Architecture
+---
 
-```mermaid
-flowchart LR
-    subgraph Sources
-        SIM["sim_drone.py<br/>virtual drone flying a QGC .plan"]
-        QGC["QGroundControl<br/>(optional, any PC)"]
-        CAM["Camera frames + YOLO<br/>detections JSON"]
-        RLA["Radar / LiDAR / Audio<br/>model outputs (JSON contract)"]
-    end
-    SIM -- "MAVLink v2 / UDP 14445" --> SRV
-    SIM -. "UDP 14550" .-> QGC
-    QGC -. "MAVLink forwarding → UDP 14445" .-> SRV
-    CAM --> SRV
-    RLA --> SRV
-    subgraph SRV["server.py (FastAPI)"]
-        ML["MAVLink listener"] --> GF["3D geo-fence + threat level"]
-        GF --> DB[("SQLite events")]
-    end
-    SRV -- "WebSocket /ws" --> UI["Dashboard<br/>campus map · camera · sensors · alerts"]
-    UI -- "REST: zones, mission, .plan export" --> SRV
+## System Architecture
+
+```text
++-------------------------------------------------------------------------+
+|                                 SENSORS                                 |
+|   Camera (RGB)  |  4-Mic Acoustic Array  |  LiDAR (Avia+Mid360) | Radar |
++--------+--------------------+---------------------+-----------------+---+
+         |                    |                     |                 |
+         v                    v                     v                 v
++-------------------------------------------------------------------------+
+|                            PER-SENSOR MODELS                            |
+|  YOLOv5m (2D+Type) | ResNet18 + GCC-PHAT | DBSCAN+PointNet+KF | PointNet|
++--------+--------------------+---------------------+-----------------+---+
+         |                    |                     |                 |
+         +--------------------+----------+----------+-----------------+
+                                         |
+                                         v
++-------------------------------------------------------------------------+
+|                        ADAPTIVE LATE FUSION LAYER                       |
+|  * 3D Position: Multi-sensor Kalman filter (inverse-variance weighting  |
+|    from validation error + Mahalanobis gating to reject outliers)       |
+|  * Drone Type: Bayesian fusion (confusion-matrix likelihoods + online   |
+|    reliability weighting that down-weights disagreeing sensors)         |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+|                          GEO-FENCE & ALERTS                             |
+|  * Track confirmation: LiDAR or Camera saw the drone in 3 of last 5     |
+|    ticks before raising alerts                                          |
+|  * Fused 3D position checked against geo-fence zones                    |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+|                         WEB DASHBOARD (FastAPI)                         |
+|  Per-sensor detections · Fused 3D position & type · Sensor trust levels |
+|  Geo-fence zones · Alerts · Event log                                   |
++-------------------------------------------------------------------------+
 ```
 
-## Quick start (no extra installs)
+---
 
-```bash
-pip install -r requirements.txt          # fastapi + uvicorn[standard] (+ ultralytics for detection)
-python server.py --sim                   # server + built-in virtual drone over FAST campus
-```
+## Dataset
 
-Open **http://127.0.0.1:8000/dashboard** and log in with `admin@gmail.com` / `12345678`.
-Within about 90 seconds the intruder descends into campus airspace and the levels go
-ADVISORY → WARNING → BREACH → CRITICAL. One loop of the mission takes about 5.5 minutes.
+- **Dataset:** **MMAUD V1** (rooftop recordings)
+- **Drone Classes (5 DJI drones):** `Avata`, `M300`, `Mavic 2`, `Mavic 3`, `Phantom 4`
+- **Synchronization:** All sensors are synchronized at **5 Hz** (**5,212 windows** of **0.2 s** each).
+- **Ground Truth:** 3D positions from a **Leica tracker**.
+- **Evaluation Protocol:** Strict contiguous test split — the **last 20% of every flight**, never seen during training.
 
-If you run the virtual drone as a separate process (closer to how a real drone works):
+---
 
-```bash
-python server.py                         # terminal 1 — waits for MAVLink on UDP 14445
-python sim_drone.py                      # terminal 2 — the "drone"
-```
+## Key Results (Strict Test Split)
 
-Other laptops on the same Wi-Fi can open `http://<server-laptop-IP>:8000/dashboard`.
-
-## QGroundControl integration (without installing it on our laptops)
-
-QGroundControl (QGC) is a ground-control station. It talks to drones using **MAVLink** and saves
-missions and geofences as **`.plan`** JSON files. AeroSense speaks both, so QGC is optional:
-
-| What | How AeroSense handles it |
+| Sensor / Method | Key Result |
 |---|---|
-| Telemetry protocol | `mavlink_lite.py` encodes/decodes MAVLink v2 (HEARTBEAT, GLOBAL_POSITION_INT, ATTITUDE, VFR_HUD, GPS_RAW_INT, SYS_STATUS). CRC_EXTRA values are verified against common.xml in the tests and cross-checked with pymavlink in CI |
-| Missions | the dashboard planner reads/writes QGC `.plan` files. **Download .plan** gives a file that opens in QGC (Plan → Open). **Import .plan** loads a mission drawn in QGC |
-| Geofence | restricted/critical zones are exported as QGC exclusion polygons in `geoFence.polygons` |
-| Live data through QGC | on a PC with QGC: `python sim_drone.py --target <QGC_PC_IP>:14550`. QGC shows the drone. In QGC → Application Settings → MAVLink → **Enable MAVLink forwarding**, host `<server_IP>:14445`. QGC then forwards the telemetry to our server |
-| Real drone / PX4 SITL | same as above: drone → QGC → forwarding → server. No code changes |
+| **Camera** (`YOLOv5m`) | **mAP@0.5: 89.1** (paper: 84.85) on the official MMAUD 2D test split; **96.3%** drone-type accuracy with temporal voting |
+| **Acoustic** (`ResNet18 + log-mel + GCC-PHAT`) | **78.3%** drone-type accuracy (paper's VorasNet near chance) |
+| **LiDAR** (`DBSCAN + PointNet + Kalman tracker`) | **97.3%** within 1 m, **median error 0.35 m** (CL-Det: 74.9%, UnLiDAR: 73.7%) |
+| **Radar** | **24.5%** within 1 m (supporting sensor) |
+| **Fusion (All 4 Sensors)** | **97.7%** within 1 m, **median error 0.35 m**, **100%** drone-type accuracy |
 
-The server ignores heartbeats from ground stations (MAV_TYPE_GCS), so QGC's own heartbeat
-is not mistaken for a drone.
+### Sensor Dropout Robustness
 
-## Dashboard
+| Condition | Result |
+|---|---|
+| **Camera off** | Drone-type accuracy: **91.1%** |
+| **Audio off** | Drone-type accuracy: **82.6%** |
+| **LiDAR off** | Position hit rate (within 1 m) drops to **1.2%** *(LiDAR is the primary 3D position sensor)* |
 
-* **Overview:** the camera feed with YOLO boxes; a live campus map (satellite imagery when online,
-  vector-only when offline) showing the zones, flight path, drone heading, a track coloured by threat
-  level, and the camera field of view from the sensor mast; a threat assessment card; MAVLink
-  telemetry; altitude vs zone ceilings; a radar plan-position indicator; LiDAR range; the audio
-  classifier; and the event log.
-* **Mission & Geo-fence Planner:** drag zone vertices onto the real campus boundary, add vertices,
-  draw new zones, set altitude bands, add waypoints, and export/import QGC `.plan` files.
-  The virtual drone reloads a saved mission automatically.
-* **Sensor Fusion, Tracked Targets, Alerts (SQLite), Command & Control, Analytics.**
+### Result Figures
 
-> **First thing to do:** the campus polygon is an approximate ~15-acre square around the campus
-> centre (33.65645 N, 73.01641 E). Open the Planner on a laptop with internet, switch to
-> satellite view, drag the vertices onto the real boundary and press **Save zones**.
+![Cross-Modal Comparison](results/cross_modal_comparison/cross_modal_comparison.png)
 
-## Plugging in radar, LiDAR and audio models
+| Fixed vs. Adaptive Fusion | Sensor Dropout Robustness |
+|---|---|
+| ![Fixed vs Adaptive Fusion](results/fusion/figures/fusion_fixed_vs_adaptive.png) | ![Fusion Robustness Confusion](results/fusion/figures/fusion_robustness_confusion.png) |
 
-Each model writes one JSON file. The server replays it on the same clock and puts the detections
-on the map:
+---
 
+## Demo
+
+The FastAPI server replays **1,039 time-synchronized ticks** (~3.5 minutes) of held-out flights to the web dashboard, matching the offline evaluation results exactly. The dashboard displays:
+
+- Per-sensor detections (Camera, Acoustic, LiDAR, Radar)
+- Fused 3D position and predicted drone type
+- Online sensor trust / reliability levels
+- Geo-fence zones and confirmed alerts
+
+> `[ADD SCREENSHOT: Dashboard overview showing live map, camera feed, and sensor panels]`
+>
+> `[ADD SCREENSHOT / GIF: Geo-fence alert and sensor trust levels during flight replay]`
+
+---
+
+## Repository Structure
+
+```text
+AeroSense/
+├── server.py                  # FastAPI backend, WebSocket stream, geo-fence & replay API
+├── sim_drone.py               # Simulated drone telemetry sender (MAVLink over UDP)
+├── geofence.py                # Geo-fence zones, threat evaluation, and alert logic
+├── geo.py                     # Coordinate conversions and polygon geometry
+├── mavlink_lite.py            # Lightweight MAVLink v2 codec
+├── qgc_plan.py                # QGroundControl .plan import/export
+├── sensor_adapters.py         # Sensor feed replay adapters
+├── test_dashboard.html        # Operator web dashboard (HTML/CSS/JS)
+├── static/                    # Frontend map/UI assets
+├── tools/                     # Data conversion and demo utilities
+├── training/                  # Final AeroSense v3 training & export notebooks
+│   ├── lidar/                 # AeroSense_v3_1_LiDAR.ipynb
+│   ├── radar/                 # AeroSense_v3_2_Radar.ipynb
+│   ├── camera/                # AeroSense_v3_3_Camera.ipynb, mmaud_yolo_detect_classify.ipynb
+│   ├── acoustic/              # AeroSense_v3_4_Acoustic.ipynb
+│   ├── fusion/                # AeroSense_v3_5_Fusion_final.ipynb
+│   └── server/                # AeroSense_v3_6_Server_Export.ipynb
+├── results/                   # Evaluation metrics, predictions, figures, and exported models
+│   ├── lidar/
+│   ├── radar/
+│   ├── camera/
+│   ├── acoustic/
+│   ├── fusion/
+│   ├── cross_modal_comparison/
+│   └── server_export/
+├── tests/                     # Unit/API tests and synchronized server_export/data/
+├── requirements.txt           # Python dependencies
+└── pyproject.toml             # Project configuration
 ```
-data/radar/radar_tracks.json      data/lidar/lidar_tracks.json      data/audio/audio_detections.json
-```
 
-```json
-{ "sensor": "lidar", "coordinate_frame": "sensor_xyz",
-  "detections": [ {"t": 0.0, "x": 41.2, "y": -3.5, "z": 18.0, "confidence": 0.93, "track_id": 1} ] }
-```
+---
 
-`coordinate_frame` can be:
+## Installation & How to Run
 
-* `sensor_xyz`: x forward, y left, z up — the MMAUD/ROS convention. The sensor's compass heading
-  is set in `data/site_config.json`.
-* `polar`: range / azimuth / elevation.
-* `enu`
-* `wgs84`
-* `none`: for audio, e.g. `{"t":..,"drone":true,"confidence":..}`.
-
-To convert a model's CSV output:
+### 1. Install Dependencies
 
 ```bash
-python tools/convert_sensor_output.py lidar_preds.csv --sensor lidar --frame sensor_xyz
-python tools/convert_sensor_output.py radar.csv --sensor radar --frame polar --col t=timestamp --col confidence=score
+git clone https://github.com/ayesha-khan-ak/AeroSense.git
+cd AeroSense
+pip install -r requirements.txt
 ```
 
-A missing or broken file never crashes the server. That panel just shows `NO MODEL OUTPUT`.
-
-## Camera pipeline (unchanged contract)
-
-`make_detections.py` runs the YOLO weights over the frames and writes the per-frame contract
-(`{"frame.jpg": {"drone": true, "confidence": 0.74, "box": [x, y, w, h]}}`). `server.py` replays
-it at `PLAYBACK_FPS`.
-
-To choose a different clip:
+### 2. Run the Server & Dashboard
 
 ```bash
-python server.py --sim --frames data/test_frames/Mavic_3 --detections data/Mavic_3_detections.json
+python server.py --sim
 ```
 
-## API
+Then open `http://127.0.0.1:8000/dashboard` in your browser.
 
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/dashboard` | GET | operator dashboard |
-| `/ws` | WS | `hello`, `frame`, `telemetry` (5 Hz, includes geofence + sensors), `event`, `zones`, `mission` |
-| `/api/telemetry` | GET | latest MAVLink state + geofence status |
-| `/api/zones` | GET / PUT | geofence zones (stored as GeoJSON in `data/geofence/`) |
-| `/api/mission` | GET / PUT | mission (QGC `.plan` or `{waypoints:[…]}`) |
-| `/api/export/plan` | GET | download the QGC `.plan` (mission + geofence) |
-| `/api/events` | GET | event history from SQLite |
-| `/api/operator-action` | POST | log an operator action (audit trail) |
-| `/`, `/health`, `/info`, `/frame/{i}`, `/detection/{i}` | GET | as before |
+> `[RUN COMMANDS: Add any additional commands for running the 1,039-tick held-out flight replay if different from --sim]`
 
-## Tests
+### 3. Run Tests
 
 ```bash
-pip install pytest httpx pymavlink       # httpx/pymavlink only needed for 2 optional test files
 python -m pytest -v
 ```
 
-The tests cover:
+---
 
-* geodesy accuracy and point-in-polygon, including concave polygons
-* zone validation and the GeoJSON round-trip
-* every threat level, hysteresis, and approach warnings with time-to-breach
-* MAVLink CRC/CRC_EXTRA, stream parsing, corruption resync, MAVLink v1, and a pymavlink cross-check
-* the full intruder scenario reaching all 5 levels through the codec
-* real UDP output from the virtual drone
-* sensor adapters
-* the server API and WebSocket
+## Tech Stack
 
-## Repository structure
+- **Language:** Python
+- **Deep Learning & Computer Vision:** PyTorch, Ultralytics YOLO
+- **Machine Learning & Signal Processing:** scikit-learn
+- **Backend & API:** FastAPI
+- **Frontend:** HTML / CSS / JavaScript
 
-```text
-server.py              FastAPI server: camera replay, MAVLink listener, geofence, APIs, WebSocket
-sim_drone.py           virtual drone (MAVLink over UDP) flying a QGC .plan
-mavlink_lite.py        dependency-free MAVLink v2 codec
-geofence.py            3D zones, threat classification, events
-geo.py                 WGS84 / ENU / polar conversions, polygon maths
-qgc_plan.py            QGroundControl .plan read/write
-sensor_adapters.py     radar / LiDAR / audio replay contract
-test_dashboard.html    operator dashboard
-static/aeromap.js      lightweight offline-capable map engine (canvas, Web Mercator)
-data/site_config.json  campus centre, sensor mast position, sensor settings
-data/geofence/         fast_campus_zones.json (GeoJSON)
-data/missions/         fast_intruder_demo.plan (QGroundControl format)
-tools/                 build_campus_demo.py, convert_sensor_output.py
-make_detections.py     YOLO inference → detections JSON
-tests/                 pytest suite (run in GitHub Actions)
-```
+---
 
-## Honest scope notes (for the report / viva)
+## Limitations
 
-* **Data replay, not physics simulation.** Camera frames and model outputs are recorded data
-  replayed on a timeline. The intruder's position comes from a virtual drone that sends standard
-  MAVLink. A real drone or PX4 SITL can replace it without code changes.
-* The camera clips were **not filmed at FAST**. They demonstrate the detector. The map position
-  comes from MAVLink (and, when added, radar/LiDAR).
-* The campus boundary and ground elevation (~510 m MSL) are **approximate** until corrected in
-  the Planner.
-* "Response" means alerting, recommending and logging (decision support). Interception and jamming
-  are out of scope.
+- **Single-drone tracking only:** Current pipeline tracks one drone at a time.
+- **Operating range:** Tested within **3–27 m** range.
+- **LiDAR class confusion:** LiDAR confuses **Mavic 2** with **Mavic 3**.
+- **Camera YOLO split caveat:** The YOLO model was trained on frames from the same flights, so its camera drone-type accuracy may be optimistic.
+- **Acoustic 3D localization:** Acoustic 3D position estimation does not generalize on the strict test split.
+- **Offline evaluation:** Tested on recorded MMAUD V1 data rather than live deployed hardware.
+
+---
+
+## Future Work
+
+- Trajectory-level multi-target tracking.
+- Command-and-control module integration.
+- Live CPU inference optimization.
+- Real-world live hardware validation.
+
+---
 
 ## Team
 
-* **Member 1:** camera frames + YOLO weights.
-* **Member 2:** server, MAVLink and geofence.
-* **Member 3:** radar/LiDAR models → JSON contract, and the dashboard.
+- **Team Members:** Ayesha Khan, Wajeeha Mehmood, Zainab Naeem
+- **Supervisor:** Dr. Atif
+- **Institution:** FAST-NUCES Islamabad
 
-*AeroSense — Final Year Project, FAST-NUCES Islamabad.*
+---
+
+## Acknowledgements
+
+- **MMAUD Dataset** authors for the multimodal rooftop anti-drone dataset and Leica ground-truth trajectories.
+- **AV-FDTI** authors for the baseline implementations and feature preprocessing references.
+
+---
+
+## License
+
+`[ADD LICENSE — e.g., MIT License or Academic Project License]`
