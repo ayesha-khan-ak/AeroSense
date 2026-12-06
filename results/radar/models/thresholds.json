@@ -1,0 +1,6 @@
+{
+ "seq/radar": 0.49999999999999994,
+ "seq/radar_acc": 0.44999999999999996,
+ "temporal/radar": 0.35,
+ "temporal/radar_acc": 0.2
+}
