@@ -1,0 +1,37 @@
+sensor,metric,benchmark,published,ours,our_report
+Acoustic,vorasnet_1s: 3D error er (m),MMAUD Table IV,2.64,6.263730137360285,seq/val
+Acoustic,vorasnet_2s: 3D error er (m),MMAUD Table IV,2.64,6.75591225869759,seq/val
+Acoustic,ast_1s: 3D error er (m),MMAUD Table IV,3.43,5.974369077970533,seq/val
+Acoustic,ast_2s: 3D error er (m),MMAUD Table IV,3.43,6.666061188539193,seq/val
+Acoustic,OURS: 3D error er (m),MMAUD Table IV (best),2.64,4.505078560043572,seq/val
+Acoustic,OURS: 3D error er (m),MMAUD Table IV (best),2.64,5.753422471526527,seq/test
+Acoustic,OURS: 3D error er (m),MMAUD Table IV (best),2.64,11.735858749991937,temporal/test
+Acoustic,OURS: drone-type accuracy,DroneChase / VorasNet (reported in AV-DTEC),0.806,0.8108597285067873,seq/val
+Acoustic,OURS: drone-type accuracy,DroneChase / VorasNet (reported in AV-DTEC),0.806,0.7628494138863842,seq/test
+Acoustic,OURS: drone-type accuracy,DroneChase / VorasNet (reported in AV-DTEC),0.806,0.7834456207892204,temporal/test
+Camera,resnet50: 3D error er (m),MMAUD Table IV,0.55,4.831381585502088,seq/val
+Camera,resnet101: 3D error er (m),MMAUD Table IV,0.54,5.506424376994256,seq/val
+Camera,vgg16: 3D error er (m),MMAUD Table IV,0.55,5.40754451024292,seq/val
+Camera,vgg19: 3D error er (m),MMAUD Table IV,0.57,5.5710789220497094,seq/val
+Camera,darknet53: 3D error er (m),MMAUD Table IV,0.54,6.369574857425405,seq/val
+Camera,OURS: 3D error er (m),MMAUD Table IV (best),0.54,4.8327559306147485,seq/val
+Camera,OURS: 3D error er (m),MMAUD Table IV (best),0.54,4.476943420164184,seq/test
+Camera,OURS: 3D error er (m),MMAUD Table IV (best),0.54,10.319481692585457,temporal/test
+LiDAR,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.7212317666126418,seq/val
+LiDAR,OURS: median 3D error (m),not in MMAUD paper,,0.2061603058498694,seq/val
+LiDAR,OURS: hit rate (< 1 m),not in MMAUD paper,,0.9692307692307692,seq/val
+LiDAR,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.5966666666666667,seq/test
+LiDAR,OURS: median 3D error (m),not in MMAUD paper,,0.20333727221084408,seq/test
+LiDAR,OURS: hit rate (< 1 m),not in MMAUD paper,,0.9287646528403968,seq/test
+LiDAR,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.7929226736566186,temporal/test
+LiDAR,OURS: median 3D error (m),not in MMAUD paper,,0.3456601981472436,temporal/test
+LiDAR,OURS: hit rate (< 1 m),not in MMAUD paper,,0.973051010587103,temporal/test
+Radar,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.675392670157068,seq/val
+Radar,OURS: median 3D error (m),not in MMAUD paper,,0.5658594484294647,seq/val
+Radar,OURS: hit rate (< 1 m),not in MMAUD paper,,0.19728506787330316,seq/val
+Radar,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.2796934865900383,seq/test
+Radar,OURS: median 3D error (m),not in MMAUD paper,,0.4940525499922894,seq/test
+Radar,OURS: hit rate (< 1 m),not in MMAUD paper,,0.24346257889990983,seq/test
+Radar,OURS: drone-type accuracy,UG2+ 2024 winner (LiDAR+radar),0.8136,0.5537848605577689,temporal/test
+Radar,OURS: median 3D error (m),not in MMAUD paper,,0.7697000738485829,temporal/test
+Radar,OURS: hit rate (< 1 m),not in MMAUD paper,,0.24542829643888353,temporal/test
