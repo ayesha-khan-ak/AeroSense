@@ -67,6 +67,12 @@ An adaptive reliability-based fusion layer combines the per-sensor predictions s
 +-------------------------------------------------------------------------+
 ```
 
+![System Architecture](diagrams/system_architecture.png)
+
+| Live Simulation Pipeline | Data Flow Diagram (Level 1) |
+|---|---|
+| ![Live Simulation Pipeline](diagrams/LiveSimulationPipeline.png) | ![DFD Level 1](diagrams/dfd_level1.png) |
+
 ---
 
 ## Dataset
@@ -116,9 +122,15 @@ The FastAPI server replays **1,039 time-synchronized ticks** (~3.5 minutes) of h
 - Online sensor trust / reliability levels
 - Geo-fence zones and confirmed alerts
 
-> `[ADD SCREENSHOT: Dashboard overview showing live map, camera feed, and sensor panels]`
->
-> `[ADD SCREENSHOT / GIF: Geo-fence alert and sensor trust levels during flight replay]`
+| Dashboard View 1 | Dashboard View 2 |
+|---|---|
+| ![Dashboard View 1](diagrams/frontend1.jpeg) | ![Dashboard View 2](diagrams/frontend2.jpeg) |
+
+| Dashboard View 3 | Dashboard View 4 |
+|---|---|
+| ![Dashboard View 3](diagrams/frontend3.jpeg) | ![Dashboard View 4](diagrams/frontend4.jpeg) |
+
+![Dashboard View 5](diagrams/frontend5.jpeg)
 
 ---
 
@@ -151,6 +163,7 @@ AeroSense/
 │   ├── fusion/
 │   ├── cross_modal_comparison/
 │   └── server_export/
+├── diagrams/                  # System architecture, pipeline, DFD, and dashboard screenshots
 ├── tests/                     # Unit/API tests and synchronized server_export/data/
 ├── requirements.txt           # Python dependencies
 └── pyproject.toml             # Project configuration
@@ -170,13 +183,33 @@ pip install -r requirements.txt
 
 ### 2. Run the Server & Dashboard
 
+Start the FastAPI server with the built-in simulated drone:
+
 ```bash
 python server.py --sim
 ```
 
-Then open `http://127.0.0.1:8000/dashboard` in your browser.
+Or run the server and virtual drone as separate processes:
 
-> `[RUN COMMANDS: Add any additional commands for running the 1,039-tick held-out flight replay if different from --sim]`
+```bash
+# Terminal 1 — FastAPI server (waits for MAVLink on UDP 14445)
+python server.py
+
+# Terminal 2 — Virtual drone flying a QGroundControl .plan mission
+python sim_drone.py
+```
+
+Optional flags:
+
+```bash
+# Custom port or replay frame rate
+python server.py --sim --port 8000 --fps 5
+
+# Fly a specific mission once or override cruise speed
+python sim_drone.py --once --speed 12
+```
+
+Then open `http://127.0.0.1:8000/dashboard` in your browser.
 
 ### 3. Run Tests
 
@@ -228,9 +261,3 @@ python -m pytest -v
 
 - **MMAUD Dataset** authors for the multimodal rooftop anti-drone dataset and Leica ground-truth trajectories.
 - **AV-FDTI** authors for the baseline implementations and feature preprocessing references.
-
----
-
-## License
-
-`[ADD LICENSE — e.g., MIT License or Academic Project License]`
