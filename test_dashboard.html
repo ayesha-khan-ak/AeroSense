@@ -488,20 +488,20 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           <div class="sensor-note" id="audioNote">Audio not in MMAUD feed. Waiting for data/audio/audio_detections.json</div>
         </section>
 
-        <!-- MMAUD Fusion panel -->
+        <!-- Bayesian Fusion panel -->
         <section class="card sensor-card" id="mmaudFusionPanel" style="display:none">
           <div class="sensor-heading">
-            <div class="sensor-name"><span class="sensor-icon">◉</span> MMAUD Fusion</div>
+            <div class="sensor-name"><span class="sensor-icon">◉</span> Bayesian Sensor Fusion</div>
             <span class="small-tag" id="fusionTag">—</span>
           </div>
           <div id="fusionContent">
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px">Placeholder fusion (average of sensors)</div>
+            <div style="font-size:10px;color:var(--teal);margin-bottom:4px" id="fusionMethodLabel">Bayesian confusion-matrix fusion</div>
             <div style="display:flex;gap:10px;align-items:center">
               <span id="fusionDetected" style="font-size:13px;font-weight:800">—</span>
               <span id="fusionSize" class="mmaud-size" style="display:none"></span>
             </div>
             <div class="mmaud-probs" id="fusionProbs"></div>
-            <div class="sensor-note" style="margin-top:6px;color:var(--amber)">⚠ Placeholder fusion = simple average. Real fusion (Kalman filter) planned.</div>
+            <div id="fusionSensorBreakdown" style="margin-top:6px;font-size:10px;line-height:1.6"></div>
           </div>
         </section>
 
@@ -615,15 +615,15 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
         </div>
       </div>
       <div class="card">
-        <div class="card-head"><div class="card-title">Fusion Pipeline</div></div>
+        <div class="card-head"><div class="card-title">Bayesian Fusion Pipeline</div></div>
         <div style="font-size:11px;line-height:1.7;padding:8px;color:var(--text)">
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">1.</b> <b>Position fusion</b> — MAVLink GPS + radar xyz + LiDAR xyz → lat/lon via sensor mast transform</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">2.</b> <b>3D Geo-fence</b> — polygon + altitude band check at 5 Hz on both MAVLink and sensor positions</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">3.</b> <b>Camera confirm</b> — YOLO detection validates radar/LiDAR when target in FoV</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">4.</b> <b>MMAUD classify</b> — radar + avia + mid360 class probabilities → weighted average fusion</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">5.</b> <b>Audio flag</b> — acoustic signature raises secondary detection flag</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">6.</b> <b>Threat assessment</b> — max(MAVLink geofence, sensor geofence) → fused threat level</div>
-          <div style="color:var(--amber);font-size:10px">⚠ Current fusion = simple average. Kalman filter track-level fusion planned for v2.</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">1.</b> <b>Sensor detection</b> — LiDAR (avia + mid360), Radar, Camera (YOLO), and Audio produce independent detections with per-class confidence</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">2.</b> <b>Confusion-matrix likelihood</b> — each sensor's prediction is mapped through its trained 5×5 confusion matrix P to produce per-class likelihoods</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">3.</b> <b>Bayesian product</b> — likelihoods are multiplied across all contributing sensors (uniform prior), producing a joint posterior over 5 drone classes</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">4.</b> <b>Temporal smoothing</b> — exponential decay (λ=0.8) smooths the posterior across frames to reduce flicker</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">5.</b> <b>Inverse-variance position</b> — sensor positions fused using 1/σ² weighting from validated sigma values per sensor</div>
+          <div style="margin-bottom:6px"><b style="color:var(--teal)">6.</b> <b>Threat assessment</b> — fused position → 3D geofence check → max(MAVLink, sensor) threat level</div>
+          <div style="color:var(--green);font-size:10px">All fusion parameters (confusion matrices, sigma, λ, thresholds) from real MMAUD validation data.</div>
         </div>
       </div>
     </div>
@@ -1528,30 +1528,38 @@ function renderMmaud() {
     $("lidarProbs").innerHTML = "";
   }
 
-  // Fusion panel
-  const fusion = mm.fusion;
+  // Bayesian Fusion panel (uses server-side fusion result)
+  const fus = ST.fusion;
   $("mmaudFusionPanel").style.display = "block";
-  if (fusion && fusion.detected) {
+  if (fus && fus.detected) {
     $("fusionDetected").textContent = "DRONE DETECTED";
     $("fusionDetected").style.color = "var(--red)";
-    $("fusionTag").textContent = "DETECTED"; $("fusionTag").className = "small-tag bad";
-    // Show size
-    const sizeEl = $("fusionSize");
-    if (fusion.size) {
-      sizeEl.textContent = fusion.size.toUpperCase();
-      sizeEl.className = `mmaud-size ${fusion.size}`;
-      sizeEl.style.display = "inline-block";
-    } else {
-      sizeEl.style.display = "none";
+    $("fusionTag").textContent = `${fus.sensor_count} SENSORS`; $("fusionTag").className = "small-tag bad";
+    $("fusionMethodLabel").textContent = `${(fus.fusion_method || "bayesian").replace(/_/g, " ")} · λ=${fus.temporal_lambda || 0.8}`;
+    $("fusionSize").style.display = "none";
+    // Show Bayesian class posterior as probability bars
+    if (fus.class_posterior) {
+      renderProbBars("fusionProbs", fus.class_posterior);
     }
-    // Show fusion class probs (top 2)
-    renderProbBars("fusionProbs", fusion.class_probs);
+    // Show per-sensor breakdown
+    let bhtml = "";
+    if (fus.sensor_details) {
+      bhtml += `<div style="color:var(--teal);font-weight:700;margin-bottom:3px">Per-sensor contributions:</div>`;
+      for (const [sName, sd] of Object.entries(fus.sensor_details)) {
+        const acc = sd.val_acc != null ? ` · val_acc=${(sd.val_acc*100).toFixed(1)}%` : "";
+        bhtml += `<div style="color:var(--text)"><span style="color:var(--green)">●</span> <b>${sName}</b>: predicted <b style="color:#fff">${sd.predicted || "?"}</b> (${(sd.confidence*100).toFixed(0)}%) · σ=${sd.sigma}${acc}</div>`;
+      }
+    }
+    bhtml += `<div style="color:var(--muted);margin-top:3px">Contributing: ${fus.contributing_sensors.join(" + ")}</div>`;
+    $("fusionSensorBreakdown").innerHTML = bhtml;
   } else {
     $("fusionDetected").textContent = "NO DETECTION";
     $("fusionDetected").style.color = "var(--muted)";
     $("fusionTag").textContent = "CLEAR"; $("fusionTag").className = "small-tag";
     $("fusionSize").style.display = "none";
     $("fusionProbs").innerHTML = "";
+    $("fusionSensorBreakdown").innerHTML = "";
+    $("fusionMethodLabel").textContent = "Bayesian confusion-matrix fusion";
   }
 }
 
@@ -1608,12 +1616,11 @@ function renderFusion() {
         mm.avia && mm.avia.detected ? (mm.avia.top_types || []).map(t => `${t.type} ${t.prob}%`).join(", ") || "detected" : "—") +
       row("MID360 (LiDAR 360°)", `MMAUD${dtLabel}`, mm.mid360 && mm.mid360.detected ? `DETECTED${mScore}` : "SCANNING", !!(mm.mid360 && mm.mid360.detected),
         mm.mid360 && mm.mid360.detected ? (mm.mid360.top_types || []).map(t => `${t.type} ${t.prob}%`).join(", ") || "detected" : "—") +
-      row("MMAUD FUSION", "placeholder", mm.fusion && mm.fusion.detected ? "DETECTED" : "CLEAR", !!(mm.fusion && mm.fusion.detected),
-        mm.fusion && mm.fusion.detected ? `${mm.fusion.size || "?"} · ${mm.fusion.top_types.map(t => `${t.type} ${t.prob}%`).join(", ")}` : "—") +
+      (function() { const au = s.audio; return au ? row("AUDIO (Acoustic)", au.available ? "real data" : "—", au.available ? `ACTIVE · ${au.detections ? au.detections.length : 0} det(s)` : "NO DATA", au.available, au.message || "—") : row("AUDIO", "—", "NO DATA", false, "—"); })() +
       (ST.fusion && ST.fusion.detected ?
-        row("MULTI-SENSOR FUSION", `${ST.fusion.sensor_count} sensors`, "TRACKING", true,
-          `${ST.fusion.drone_type || "?"} ${(ST.fusion.confidence * 100).toFixed(0)}% · [${ST.fusion.contributing_sensors.join("+")}]`) :
-        row("MULTI-SENSOR FUSION", "engine", "NO TARGET", false, "—"));
+        row("BAYESIAN FUSION", `${ST.fusion.sensor_count} sensors · ${(ST.fusion.fusion_method || "").replace(/_/g," ")}`, "TRACKING", true,
+          `<b>${ST.fusion.drone_type || "?"}</b> ${(ST.fusion.confidence * 100).toFixed(1)}% · [${ST.fusion.contributing_sensors.join("+")}]`) :
+        row("BAYESIAN FUSION", "confusion matrix engine", "NO TARGET", false, "—"));
   } else {
     // Legacy mode
     const sens = n => s[n] ? row(n.toUpperCase(), `data/${n}/…json`, s[n].available ? "REPLAYING" : "NO MODEL OUTPUT", s[n].available, esc(s[n].message)) : "";
@@ -1699,29 +1706,43 @@ function renderSensorCorrelation() {
     if (mm.radar && mm.radar.detected && mm.radar.top_types) sensors.push({ name: "Radar", types: mm.radar.top_types, probs: mm.radar.class_probs, score: mm.radar.score });
     if (mm.avia && mm.avia.detected && mm.avia.top_types) sensors.push({ name: "Avia LiDAR", types: mm.avia.top_types, probs: mm.avia.class_probs, score: mm.avia.score });
     if (mm.mid360 && mm.mid360.detected && mm.mid360.top_types) sensors.push({ name: "Mid360 LiDAR", types: mm.mid360.top_types, probs: mm.mid360.class_probs, score: mm.mid360.score });
-    if (mm.fusion && mm.fusion.detected && mm.fusion.top_types) sensors.push({ name: "Fusion", types: mm.fusion.top_types, probs: mm.fusion.class_probs });
+    // Audio from sensor data
+    const audioSens = ST.sensors && ST.sensors.audio;
+    if (audioSens && audioSens.available && audioSens.detections && audioSens.detections.length) {
+      const ad = audioSens.detections[0];
+      if (ad.label) sensors.push({ name: "Audio", types: [{type: ad.label, prob: Math.round((ad.confidence||0)*100)}], probs: {}, score: ad.confidence });
+    }
+    // Bayesian fusion posterior
+    const fus2 = ST.fusion;
+    if (fus2 && fus2.detected && fus2.class_posterior) {
+      const sorted = Object.entries(fus2.class_posterior).sort((a,b) => b[1]-a[1]);
+      const topTypes = sorted.map(([k,v]) => ({type: k, prob: Math.round(v*100)}));
+      sensors.push({ name: "Bayesian Fusion", types: topTypes, probs: fus2.class_posterior, isFused: true });
+    }
 
     const cameraToMm = { Avata: "Avata", M300: "M300", Mavic_2: "Mavic2", Mavic_3: "Mavic3", Phantom_4: "Pham4" };
     const expectedMm = cameraToMm[camType] || camType;
     const droneTrue = mm.drone_true || expectedMm;
 
     let html = `<div style="margin-bottom:8px"><b style="color:var(--teal)">Camera feed:</b> <span style="color:#fff;font-weight:700">${esc(camType)}</span> <span style="color:var(--muted)">· MMAUD ground truth: <b style="color:var(--green)">${esc(droneTrue)}</b> · win ${mm.window_index != null ? mm.window_index : "?"}/${mm.total_windows || "?"}</span></div>`;
-    let matchCount = 0;
+    let matchCount = 0, totalSensors = 0;
     sensors.forEach(s => {
       const topType = s.types[0];
       const isMatch = topType && topType.type === expectedMm;
-      if (isMatch) matchCount++;
+      if (!s.isFused && isMatch) matchCount++;
+      if (!s.isFused) totalSensors++;
       const matchCol = isMatch ? "var(--green)" : "var(--red)";
       const matchIcon = isMatch ? "✔" : "✘";
-      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-        <span style="width:100px;color:var(--muted)">${s.name}:</span>
+      const fusedStyle = s.isFused ? "font-weight:800;border-top:1px solid rgba(0,242,254,0.2);padding-top:4px;margin-top:4px;" : "";
+      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;${fusedStyle}">
+        <span style="width:100px;color:${s.isFused ? "var(--teal)" : "var(--muted)"}">${s.name}:</span>
         <span style="color:${matchCol};font-weight:700">${matchIcon} ${topType ? topType.type : "—"} ${topType ? topType.prob + "%" : ""}</span>
         ${s.types.length > 1 ? `<span style="color:var(--muted);font-size:10px">(2nd: ${s.types[1].type} ${s.types[1].prob}%)</span>` : ""}
       </div>`;
     });
-    if (sensors.length) {
-      const accuracy = Math.round(matchCount / sensors.length * 100);
-      html += `<div style="margin-top:8px;padding:6px 10px;background:rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.1);border:1px solid rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.3);border-radius:4px;font-weight:700;color:${accuracy > 60 ? "var(--green)" : "var(--red)"}">Classification agreement: ${matchCount}/${sensors.length} sensors match camera (${accuracy}%)</div>`;
+    if (totalSensors) {
+      const accuracy = Math.round(matchCount / totalSensors * 100);
+      html += `<div style="margin-top:8px;padding:6px 10px;background:rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.1);border:1px solid rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.3);border-radius:4px;font-weight:700;color:${accuracy > 60 ? "var(--green)" : "var(--red)"}">Classification agreement: ${matchCount}/${totalSensors} sensors match ground truth (${accuracy}%)</div>`;
       corrTag.textContent = `${accuracy}% MATCH`;
       corrTag.className = "small-tag " + (accuracy > 60 ? "ok" : "warn");
     }
@@ -1741,10 +1762,10 @@ function renderSensorCorrelation() {
     if (mm.mid360 && mm.mid360.detected && mm.mid360.position && mm.mid360.position.lat) positions.push({ name: "Mid360", ...mm.mid360.position });
     if (mm.fusion && mm.fusion.detected && mm.fusion.position && mm.fusion.position.lat) positions.push({ name: "MMAUD Fusion", ...mm.fusion.position });
 
-    // Add server-side fusion engine result (weighted multi-sensor fusion)
+    // Add Bayesian inverse-variance fusion position
     const fus = ST.fusion;
     if (fus && fus.detected && fus.position) {
-      positions.push({ name: "Fused (weighted)", ...fus.position, isFused: true });
+      positions.push({ name: "Bayesian (1/σ² fused)", ...fus.position, isFused: true });
     }
 
     if (positions.length >= 2) {
@@ -1769,14 +1790,24 @@ function renderSensorCorrelation() {
       html = `<div style="color:var(--muted)">No sensor positions available in current window.</div>`;
     }
 
-    // Show fusion engine summary
+    // Bayesian fusion engine summary
     if (fus && fus.detected) {
-      html += `<div style="margin-top:8px;padding:6px 10px;background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.2);border-radius:4px">`;
-      html += `<div style="font-weight:800;color:var(--teal);margin-bottom:4px">Multi-Sensor Fusion Engine</div>`;
-      html += `<div style="font-size:10px">Track #${fus.track_id} · <b style="color:#fff">${fus.drone_type || "unknown"}</b> · ${(fus.confidence * 100).toFixed(0)}% confidence</div>`;
-      html += `<div style="font-size:10px;color:var(--muted)">Contributing: ${fus.contributing_sensors.join(", ")}</div>`;
-      if (fus.class_votes && Object.keys(fus.class_votes).length > 0) {
-        html += `<div style="font-size:9px;color:var(--muted);margin-top:2px">Votes: ${Object.entries(fus.class_votes).map(([k,v]) => `${k}:${(v*100).toFixed(0)}%`).join(" · ")}</div>`;
+      html += `<div style="margin-top:8px;padding:8px 10px;background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.2);border-radius:4px">`;
+      html += `<div style="font-weight:800;color:var(--teal);margin-bottom:4px">Bayesian Confusion-Matrix Fusion</div>`;
+      html += `<div style="font-size:11px">Track #${fus.track_id} · <b style="color:#fff;font-size:12px">${fus.drone_type || "unknown"}</b> · ${(fus.confidence * 100).toFixed(1)}% posterior confidence</div>`;
+      html += `<div style="font-size:10px;color:var(--muted)">Method: ${(fus.fusion_method||"").replace(/_/g," ")} · λ=${fus.temporal_lambda||0.8}</div>`;
+      // Per-sensor contribution breakdown
+      if (fus.sensor_details) {
+        html += `<div style="margin-top:6px;font-size:10px">`;
+        for (const [sName, sd] of Object.entries(fus.sensor_details)) {
+          const accStr = sd.val_acc != null ? ` · validated ${(sd.val_acc*100).toFixed(1)}%` : "";
+          html += `<div style="margin-bottom:2px"><span style="color:var(--green)">■</span> <b>${sName}</b>: → <span style="color:#fff">${sd.predicted||"?"}</span> (${(sd.confidence*100).toFixed(0)}%) · σ=${sd.sigma}m${accStr}</div>`;
+        }
+        html += `</div>`;
+      }
+      // Posterior distribution
+      if (fus.class_posterior) {
+        html += `<div style="margin-top:6px;font-size:9px;color:var(--muted)">Posterior: ${Object.entries(fus.class_posterior).map(([k,v]) => `${k}: ${(v*100).toFixed(1)}%`).join(" · ")}</div>`;
       }
       html += `</div>`;
     }
