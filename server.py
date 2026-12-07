@@ -445,13 +445,28 @@ class MMAUDFeedReplay:
 
 # ======================================================== fusion engine ====
 
+FUSION_CONFIG_FILE = HERE / "models" / "fusion_config.json"
+CALIBRATION_FILE = HERE / "models" / "calibration_v3.json"
+LIDAR_THRESH_FILE = HERE / "models" / "lidar_thresholds.json"
+RADAR_THRESH_FILE = HERE / "models" / "radar_thresholds.json"
+
+
+def _load_json(path):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return None
+
+
 class FusionEngine:
-    """Multi-sensor fusion: associates detections from all sensors,
-    computes weighted position, tracks which sensors contributed.
-    Generates detection events when state changes."""
+    """Bayesian multi-sensor fusion using real confusion matrices from
+    fusion_config.json.  Each sensor's classification is modelled by its
+    trained confusion matrix P (rows = true class, cols = predicted class).
+    Fusion multiplies the likelihood rows across sensors and applies
+    temporal smoothing (exponential decay with lambda)."""
 
     MMAUD_TO_CAMERA = {"Avata": "Avata", "M300": "M300", "Mavic2": "Mavic_2",
                        "Mavic3": "Mavic_3", "Pham4": "Phantom_4"}
+    CAMERA_TO_MMAUD = {v: k for k, v in MMAUD_TO_CAMERA.items()}
 
     def __init__(self):
         self.track_id = 1
@@ -459,71 +474,192 @@ class FusionEngine:
         self.last_drone_type = ""
         self.was_detected = False
         self.last_fused = None
+        self.fused_class_probs = None   # temporal-smoothed posterior
 
-    def fuse(self, mmaud_data, camera_state, sensor_enabled):
-        """Fuse all available sensor data into a single detection result.
-        Returns dict with detection info or None if nothing detected."""
+        cfg = _load_json(FUSION_CONFIG_FILE) or {}
+        self.classes = cfg.get("classes", ["Avata", "M300", "Mavic2", "Mavic3", "Pham4"])
+        self.n_cls = len(self.classes)
+        self.protocol = cfg.get("deployment_protocol", "temporal")
+
+        proto_cfg = cfg.get(self.protocol, cfg.get("temporal", {}))
+        self.stats = proto_cfg.get("stats", {})
+        variant = proto_cfg.get("deployed", proto_cfg.get("fixed", {}))
+        self.lam = variant.get("lam", 0.8)
+        self.weights = variant.get("w", {"lidar": 1.0, "radar": 1.0, "camera": 1.0, "audio": 1.0})
+        self.rel_floor = cfg.get("rel_floor", 0.2)
+
+        cal = _load_json(CALIBRATION_FILE) or {}
+        self.calibration = cal.get("per_drone", {})
+        self.cal_pooled = cal.get("pooled", {})
+
+        lt = _load_json(LIDAR_THRESH_FILE) or {}
+        rt = _load_json(RADAR_THRESH_FILE) or {}
+        self.lidar_thresh = lt.get(f"{self.protocol}/avia", 0.65)
+        self.radar_thresh = rt.get(f"{self.protocol}/radar", 0.35)
+
+        print(f"[fusion] Bayesian engine: protocol={self.protocol}, classes={self.classes}, "
+              f"lam={self.lam}, sensors={list(self.stats.keys())}")
+
+    def _confusion_row(self, sensor: str, predicted_label: str):
+        """Return the confusion-matrix row P[j, :] for the predicted class j."""
+        st = self.stats.get(sensor, {})
+        P = st.get("P", [])
+        if not P:
+            return None
+        try:
+            j = self.classes.index(predicted_label)
+        except ValueError:
+            return None
+        if j < len(P):
+            return P[j]
+        return None
+
+    def _sensor_sigma(self, sensor: str):
+        st = self.stats.get(sensor, {})
+        return st.get("sigma", 5.0)
+
+    def fuse(self, mmaud_data, camera_state, sensor_enabled, audio_dets=None):
+        """Bayesian fusion across all 4 sensors.  Returns dict or None."""
         contributors = []
         positions = []
-        weights = []
-        class_votes = {}
+        inv_var_weights = []
+        sensor_details = {}
 
-        if mmaud_data:
-            if sensor_enabled.get("radar", True):
-                r = mmaud_data.get("radar", {})
-                if r.get("detected"):
-                    contributors.append("radar")
-                    if r.get("position"):
-                        positions.append(r["position"])
-                        weights.append(0.7)
-                    for dtype, prob in r.get("class_probs", {}).items():
-                        class_votes[dtype] = class_votes.get(dtype, 0) + prob * 0.5
+        # uniform prior
+        posterior = [1.0 / self.n_cls] * self.n_cls
 
-            if sensor_enabled.get("lidar", True):
-                for lkey in ("avia", "mid360"):
-                    s = mmaud_data.get(lkey, {})
-                    if s.get("detected"):
-                        contributors.append(f"lidar_{lkey}")
-                        w = 1.0 if lkey == "avia" else 0.9
-                        if s.get("position"):
-                            positions.append(s["position"])
-                            weights.append(w)
+        def _multiply_likelihood(row, weight=1.0):
+            nonlocal posterior
+            for i in range(self.n_cls):
+                lk = max(row[i], 1e-12)
+                posterior[i] *= (lk ** weight)
 
+        # ---- LIDAR ----
+        if mmaud_data and sensor_enabled.get("lidar", True):
+            for lkey in ("avia", "mid360"):
+                s = mmaud_data.get(lkey, {})
+                if s.get("detected") and s.get("score", 0) >= self.lidar_thresh:
+                    contributors.append(f"lidar_{lkey}")
+                    if s.get("position"):
+                        positions.append(s["position"])
+                        sigma = self._sensor_sigma("lidar")
+                        inv_var_weights.append(1.0 / (sigma ** 2))
+                    label = max(s.get("class_probs", {}), key=s.get("class_probs", {}).get, default=None)
+                    if label:
+                        row = self._confusion_row("lidar", label)
+                        if row:
+                            _multiply_likelihood(row, self.weights.get("lidar", 1.0))
+                        sensor_details[f"lidar_{lkey}"] = {
+                            "detected": True,
+                            "predicted": label,
+                            "confidence": round(s.get("score", 0), 3),
+                            "class_probs": {k: round(v, 3) for k, v in s.get("class_probs", {}).items()},
+                            "sigma": round(self._sensor_sigma("lidar"), 3),
+                            "val_acc": round(self.stats.get("lidar", {}).get("val_type_acc", 0), 3),
+                        }
+
+        # ---- RADAR ----
+        if mmaud_data and sensor_enabled.get("radar", True):
+            r = mmaud_data.get("radar", {})
+            if r.get("detected") and r.get("score", 0) >= self.radar_thresh:
+                contributors.append("radar")
+                if r.get("position"):
+                    positions.append(r["position"])
+                    sigma = self._sensor_sigma("radar")
+                    inv_var_weights.append(1.0 / (sigma ** 2))
+                label = max(r.get("class_probs", {}), key=r.get("class_probs", {}).get, default=None)
+                if label:
+                    row = self._confusion_row("radar", label)
+                    if row:
+                        _multiply_likelihood(row, self.weights.get("radar", 1.0))
+                    sensor_details["radar"] = {
+                        "detected": True,
+                        "predicted": label,
+                        "confidence": round(r.get("score", 0), 3),
+                        "class_probs": {k: round(v, 3) for k, v in r.get("class_probs", {}).items()},
+                        "sigma": round(self._sensor_sigma("radar"), 3),
+                        "val_acc": round(self.stats.get("radar", {}).get("val_type_acc", 0), 3),
+                    }
+
+        # ---- CAMERA ----
         if sensor_enabled.get("camera", True) and camera_state.get("drone"):
             contributors.append("camera")
             conf = camera_state.get("confidence", 0)
-            drone_type = camera_state.get("drone_type", "")
-            if drone_type:
-                mm_name = {v: k for k, v in self.MMAUD_TO_CAMERA.items()}.get(drone_type, drone_type)
-                class_votes[mm_name] = class_votes.get(mm_name, 0) + conf * 0.8
+            cam_type = camera_state.get("drone_type", "")
+            mm_name = self.CAMERA_TO_MMAUD.get(cam_type, cam_type)
+            if mm_name and mm_name in self.classes:
+                row = self._confusion_row("camera", mm_name)
+                if row:
+                    _multiply_likelihood(row, self.weights.get("camera", 1.0))
+            sensor_details["camera"] = {
+                "detected": True,
+                "predicted": mm_name or cam_type,
+                "confidence": round(conf, 3),
+                "sigma": round(self._sensor_sigma("camera"), 3),
+                "val_acc": round(self.stats.get("camera", {}).get("val_type_acc", 0), 3),
+            }
 
+        # ---- AUDIO ----
+        if sensor_enabled.get("audio", True) and audio_dets:
+            best = max(audio_dets, key=lambda d: d.get("confidence", 0))
+            if best.get("drone", True) and best.get("confidence", 0) > 0.3:
+                contributors.append("audio")
+                label = best.get("label", "")
+                if label and label in self.classes:
+                    row = self._confusion_row("audio", label)
+                    if row:
+                        _multiply_likelihood(row, self.weights.get("audio", 1.0))
+                sensor_details["audio"] = {
+                    "detected": True,
+                    "predicted": label,
+                    "confidence": round(best.get("confidence", 0), 3),
+                    "sigma": round(self._sensor_sigma("audio"), 3),
+                    "val_acc": round(self.stats.get("audio", {}).get("val_type_acc", 0), 3),
+                }
+
+        # ---- no detections ----
         if not contributors:
-            result = None
             if self.was_detected:
                 self.was_detected = False
                 self.last_fused = None
+                self.fused_class_probs = None
                 return {"detected": False, "event": "TRACK_LOST",
                         "drone_type": self.last_drone_type, "track_id": self.track_id}
             self.last_fused = None
             return None
 
+        # ---- normalise posterior ----
+        total = sum(posterior)
+        if total > 0:
+            posterior = [p / total for p in posterior]
+
+        # temporal smoothing: P_t = lam * P_{t-1} + (1 - lam) * P_meas
+        if self.fused_class_probs is not None:
+            posterior = [
+                self.lam * prev + (1.0 - self.lam) * curr
+                for prev, curr in zip(self.fused_class_probs, posterior)
+            ]
+            total = sum(posterior)
+            if total > 0:
+                posterior = [p / total for p in posterior]
+        self.fused_class_probs = posterior
+
+        # best class
+        best_idx = max(range(self.n_cls), key=lambda i: posterior[i])
+        drone_type_mm = self.classes[best_idx]
+        confidence = round(posterior[best_idx], 4)
+        drone_type = self.MMAUD_TO_CAMERA.get(drone_type_mm, drone_type_mm)
+
+        # ---- inverse-variance position fusion ----
         fused_pos = None
-        if positions:
-            total_w = sum(weights[:len(positions)])
+        if positions and inv_var_weights:
+            total_w = sum(inv_var_weights[:len(positions)])
             if total_w > 0:
                 fused_pos = {
-                    "lat": round(sum(p["lat"] * w for p, w in zip(positions, weights)) / total_w, 7),
-                    "lon": round(sum(p["lon"] * w for p, w in zip(positions, weights)) / total_w, 7),
-                    "alt": round(sum(p.get("alt", 0) * w for p, w in zip(positions, weights)) / total_w, 1),
+                    "lat": round(sum(p["lat"] * w for p, w in zip(positions, inv_var_weights)) / total_w, 7),
+                    "lon": round(sum(p["lon"] * w for p, w in zip(positions, inv_var_weights)) / total_w, 7),
+                    "alt": round(sum(p.get("alt", 0) * w for p, w in zip(positions, inv_var_weights)) / total_w, 1),
                 }
-
-        drone_type = ""
-        confidence = 0.0
-        if class_votes:
-            drone_type = max(class_votes, key=class_votes.get)
-            total_v = sum(class_votes.values())
-            confidence = round(class_votes[drone_type] / total_v, 3) if total_v > 0 else 0
-            drone_type = self.MMAUD_TO_CAMERA.get(drone_type, drone_type)
 
         self.detection_count += 1
         event = None
@@ -534,15 +670,21 @@ class FusionEngine:
             event = "TYPE_CHANGE"
         self.last_drone_type = drone_type
 
+        class_posterior = {self.classes[i]: round(posterior[i], 4) for i in range(self.n_cls)}
+
         result = {
             "detected": True,
             "track_id": self.track_id,
             "drone_type": drone_type,
+            "drone_type_mmaud": drone_type_mm,
             "confidence": confidence,
             "position": fused_pos,
             "contributing_sensors": contributors,
             "sensor_count": len(contributors),
-            "class_votes": {k: round(v, 3) for k, v in sorted(class_votes.items(), key=lambda x: -x[1])},
+            "class_posterior": {k: v for k, v in sorted(class_posterior.items(), key=lambda x: -x[1])},
+            "sensor_details": sensor_details,
+            "fusion_method": f"bayesian_confusion_matrix_{self.protocol}",
+            "temporal_lambda": self.lam,
             "event": event,
         }
         self.last_fused = result
@@ -1003,6 +1145,11 @@ async def telemetry_loop():
                     if se.get("radar", True) or se.get("lidar", True):
                         msg["mmaud"] = mmaud_data
                     msg["mmaud_status"] = S.mmaud.status()
+                    # Audio from legacy SensorReplay (real audio_detections.json)
+                    audio_replay = S.sensors.get("audio")
+                    audio_available = se.get("audio", True) and audio_replay and audio_replay.available
+                    audio_dets_list = audio_replay.at(elapsed) if audio_available else []
+
                     sensor_dets = {
                         "radar": {
                             "sensor": "radar", "available": se.get("radar", True),
@@ -1016,9 +1163,10 @@ async def telemetry_loop():
                                            S.mmaud.sensor_detections("mid360", mmaud_data)) if se.get("lidar", True) else []),
                         },
                         "audio": {
-                            "sensor": "audio", "available": False,
-                            "message": "Audio not in MMAUD feed",
-                            "detections": [],
+                            "sensor": "audio", "available": audio_available,
+                            "message": (f"Audio · {len(audio_dets_list)} det(s) · {audio_replay.status()['count']} total"
+                                        if audio_available else ("Audio STOPPED" if not se.get("audio", True) else "No audio data")),
+                            "detections": audio_dets_list,
                         },
                     }
                     msg["sensors"] = sensor_dets
@@ -1033,7 +1181,9 @@ async def telemetry_loop():
                 msg["sensors"] = sensor_dets
 
         # ---- Multi-sensor fusion ----
-        fusion_result = S.fusion.fuse(mmaud_data, S.camera, se)
+        audio_replay = S.sensors.get("audio")
+        audio_for_fusion = audio_replay.at(elapsed) if (se.get("audio", True) and audio_replay and audio_replay.available) else []
+        fusion_result = S.fusion.fuse(mmaud_data, S.camera, se, audio_dets=audio_for_fusion)
         if fusion_result:
             msg["fusion"] = fusion_result
             ev_type = fusion_result.get("event")
