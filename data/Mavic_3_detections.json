@@ -1,1417 +1,1577 @@
 {
-  "frame_0000.jpg": {
-    "drone": true,
-    "confidence": 0.65,
-    "box": [
-      620,
-      508,
-      12,
-      12
-    ]
-  },
-  "frame_0001.jpg": {
-    "drone": true,
-    "confidence": 0.617,
-    "box": [
-      619,
-      512,
-      14,
-      14
-    ]
-  },
-  "frame_0002.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      619,
-      518,
-      14,
-      13
-    ]
-  },
-  "frame_0003.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      620,
-      522,
-      12,
-      12
-    ]
-  },
-  "frame_0004.jpg": {
-    "drone": true,
-    "confidence": 0.603,
-    "box": [
-      617,
-      525,
-      19,
-      17
-    ]
-  },
-  "frame_0005.jpg": {
-    "drone": true,
-    "confidence": 0.62,
-    "box": [
-      620,
-      529,
-      14,
-      14
-    ]
-  },
-  "frame_0006.jpg": {
-    "drone": true,
-    "confidence": 0.629,
-    "box": [
-      618,
-      531,
-      17,
-      16
-    ]
-  },
-  "frame_0007.jpg": {
-    "drone": true,
-    "confidence": 0.589,
-    "box": [
-      620,
-      535,
-      14,
-      14
-    ]
-  },
-  "frame_0008.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      620,
-      538,
-      15,
-      14
-    ]
-  },
-  "frame_0009.jpg": {
-    "drone": true,
-    "confidence": 0.643,
-    "box": [
-      621,
-      541,
-      12,
-      12
-    ]
-  },
-  "frame_0010.jpg": {
-    "drone": true,
-    "confidence": 0.645,
-    "box": [
-      621,
-      542,
-      12,
-      12
-    ]
-  },
-  "frame_0011.jpg": {
-    "drone": true,
-    "confidence": 0.649,
-    "box": [
-      620,
-      541,
-      14,
-      14
-    ]
-  },
-  "frame_0012.jpg": {
-    "drone": true,
-    "confidence": 0.64,
-    "box": [
-      621,
-      541,
-      12,
-      13
-    ]
-  },
-  "frame_0013.jpg": {
-    "drone": true,
-    "confidence": 0.634,
-    "box": [
-      620,
-      539,
-      14,
-      14
-    ]
-  },
-  "frame_0014.jpg": {
-    "drone": true,
-    "confidence": 0.628,
-    "box": [
-      620,
-      538,
-      15,
-      14
-    ]
-  },
-  "frame_0015.jpg": {
-    "drone": true,
-    "confidence": 0.602,
-    "box": [
-      620,
-      536,
-      14,
-      14
-    ]
-  },
-  "frame_0016.jpg": {
-    "drone": true,
-    "confidence": 0.619,
-    "box": [
-      620,
-      533,
-      15,
-      14
-    ]
-  },
-  "frame_0017.jpg": {
-    "drone": true,
-    "confidence": 0.636,
-    "box": [
-      620,
-      530,
-      14,
-      14
-    ]
-  },
-  "frame_0018.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      620,
-      528,
-      14,
-      12
-    ]
-  },
-  "frame_0019.jpg": {
-    "drone": true,
-    "confidence": 0.589,
-    "box": [
-      620,
-      525,
-      13,
-      13
-    ]
-  },
-  "frame_0020.jpg": {
-    "drone": true,
-    "confidence": 0.603,
-    "box": [
-      620,
-      521,
-      13,
-      13
-    ]
-  },
-  "frame_0021.jpg": {
-    "drone": true,
-    "confidence": 0.634,
-    "box": [
-      619,
-      518,
-      13,
-      12
-    ]
-  },
-  "frame_0022.jpg": {
-    "drone": true,
-    "confidence": 0.605,
-    "box": [
-      616,
-      513,
-      14,
-      14
-    ]
-  },
-  "frame_0023.jpg": {
-    "drone": true,
-    "confidence": 0.662,
-    "box": [
-      615,
-      509,
-      15,
-      15
-    ]
-  },
-  "frame_0024.jpg": {
-    "drone": true,
-    "confidence": 0.644,
-    "box": [
-      612,
-      504,
-      17,
-      16
-    ]
-  },
-  "frame_0025.jpg": {
-    "drone": true,
-    "confidence": 0.632,
-    "box": [
-      611,
-      501,
-      17,
-      14
-    ]
-  },
-  "frame_0026.jpg": {
-    "drone": true,
-    "confidence": 0.631,
-    "box": [
-      611,
-      496,
-      17,
-      15
-    ]
-  },
-  "frame_0027.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      609,
-      489,
-      19,
-      16
-    ]
-  },
-  "frame_0028.jpg": {
-    "drone": true,
-    "confidence": 0.618,
-    "box": [
-      610,
-      484,
-      16,
-      14
-    ]
-  },
-  "frame_0029.jpg": {
-    "drone": true,
-    "confidence": 0.629,
-    "box": [
-      610,
-      478,
-      15,
-      14
-    ]
-  },
-  "frame_0030.jpg": {
-    "drone": true,
-    "confidence": 0.569,
-    "box": [
-      606,
-      470,
-      19,
-      17
-    ]
-  },
-  "frame_0031.jpg": {
-    "drone": true,
-    "confidence": 0.608,
-    "box": [
-      607,
-      465,
-      17,
-      16
-    ]
-  },
-  "frame_0032.jpg": {
-    "drone": true,
-    "confidence": 0.612,
-    "box": [
-      604,
-      456,
-      19,
-      18
-    ]
-  },
-  "frame_0033.jpg": {
-    "drone": true,
-    "confidence": 0.566,
-    "box": [
-      603,
-      453,
-      21,
-      17
-    ]
-  },
-  "frame_0034.jpg": {
-    "drone": true,
-    "confidence": 0.605,
-    "box": [
-      604,
-      447,
-      14,
-      13
-    ]
-  },
-  "frame_0035.jpg": {
-    "drone": true,
-    "confidence": 0.532,
-    "box": [
-      604,
-      442,
-      15,
-      13
-    ]
-  },
-  "frame_0036.jpg": {
-    "drone": true,
-    "confidence": 0.58,
-    "box": [
-      604,
-      435,
-      15,
-      14
-    ]
-  },
-  "frame_0037.jpg": {
-    "drone": true,
-    "confidence": 0.572,
-    "box": [
-      601,
-      428,
-      18,
-      16
-    ]
-  },
-  "frame_0038.jpg": {
-    "drone": true,
-    "confidence": 0.592,
-    "box": [
-      601,
-      423,
-      16,
-      14
-    ]
-  },
-  "frame_0039.jpg": {
-    "drone": true,
-    "confidence": 0.588,
-    "box": [
-      599,
-      417,
-      15,
-      14
-    ]
-  },
-  "frame_0040.jpg": {
-    "drone": true,
-    "confidence": 0.6,
-    "box": [
-      598,
-      410,
-      16,
-      14
-    ]
-  },
-  "frame_0041.jpg": {
-    "drone": true,
-    "confidence": 0.58,
-    "box": [
-      598,
-      403,
-      16,
-      15
-    ]
-  },
-  "frame_0042.jpg": {
-    "drone": true,
-    "confidence": 0.621,
-    "box": [
-      596,
-      394,
-      15,
-      14
-    ]
-  },
-  "frame_0043.jpg": {
-    "drone": true,
-    "confidence": 0.575,
-    "box": [
-      597,
-      387,
-      14,
-      12
-    ]
-  },
-  "frame_0044.jpg": {
-    "drone": true,
-    "confidence": 0.591,
-    "box": [
-      593,
-      379,
-      17,
-      15
-    ]
-  },
-  "frame_0045.jpg": {
-    "drone": true,
-    "confidence": 0.655,
-    "box": [
-      593,
-      371,
-      16,
-      15
-    ]
-  },
-  "frame_0046.jpg": {
-    "drone": true,
-    "confidence": 0.601,
-    "box": [
-      593,
-      365,
-      17,
-      14
-    ]
-  },
-  "frame_0047.jpg": {
-    "drone": true,
-    "confidence": 0.657,
-    "box": [
-      592,
-      360,
-      16,
-      14
-    ]
-  },
-  "frame_0048.jpg": {
-    "drone": true,
-    "confidence": 0.636,
-    "box": [
-      591,
-      355,
-      18,
-      16
-    ]
-  },
-  "frame_0049.jpg": {
-    "drone": true,
-    "confidence": 0.596,
-    "box": [
-      592,
-      351,
-      17,
-      17
-    ]
-  },
-  "frame_0050.jpg": {
-    "drone": true,
-    "confidence": 0.618,
-    "box": [
-      591,
-      351,
-      17,
-      15
-    ]
-  },
-  "frame_0051.jpg": {
-    "drone": true,
-    "confidence": 0.648,
-    "box": [
-      591,
-      348,
-      18,
-      16
-    ]
-  },
-  "frame_0052.jpg": {
-    "drone": true,
-    "confidence": 0.617,
-    "box": [
-      589,
-      346,
-      20,
-      17
-    ]
-  },
-  "frame_0053.jpg": {
-    "drone": true,
-    "confidence": 0.615,
-    "box": [
-      590,
-      347,
-      17,
-      14
-    ]
-  },
-  "frame_0054.jpg": {
-    "drone": true,
-    "confidence": 0.626,
-    "box": [
-      588,
-      344,
-      19,
-      16
-    ]
-  },
-  "frame_0055.jpg": {
-    "drone": true,
-    "confidence": 0.628,
-    "box": [
-      587,
-      341,
-      21,
-      19
-    ]
-  },
-  "frame_0056.jpg": {
-    "drone": true,
-    "confidence": 0.608,
-    "box": [
-      588,
-      341,
-      21,
-      18
-    ]
-  },
-  "frame_0057.jpg": {
-    "drone": true,
-    "confidence": 0.601,
-    "box": [
-      590,
-      340,
-      18,
-      16
-    ]
-  },
-  "frame_0058.jpg": {
-    "drone": true,
-    "confidence": 0.63,
-    "box": [
-      592,
-      339,
-      18,
-      17
-    ]
-  },
-  "frame_0059.jpg": {
-    "drone": true,
-    "confidence": 0.633,
-    "box": [
-      594,
-      339,
-      17,
-      17
-    ]
-  },
-  "frame_0060.jpg": {
-    "drone": true,
-    "confidence": 0.665,
-    "box": [
-      595,
-      337,
-      23,
-      19
-    ]
-  },
-  "frame_0061.jpg": {
-    "drone": true,
-    "confidence": 0.664,
-    "box": [
-      597,
-      336,
-      22,
-      19
-    ]
-  },
-  "frame_0062.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      599,
-      334,
-      21,
-      19
-    ]
-  },
-  "frame_0063.jpg": {
-    "drone": true,
-    "confidence": 0.628,
-    "box": [
-      601,
-      335,
-      19,
-      16
-    ]
-  },
-  "frame_0064.jpg": {
-    "drone": true,
-    "confidence": 0.628,
-    "box": [
-      597,
-      329,
-      24,
-      21
-    ]
-  },
-  "frame_0065.jpg": {
-    "drone": true,
-    "confidence": 0.652,
-    "box": [
-      601,
-      327,
-      20,
-      18
-    ]
-  },
-  "frame_0066.jpg": {
-    "drone": true,
-    "confidence": 0.671,
-    "box": [
-      603,
-      326,
-      19,
-      18
-    ]
-  },
-  "frame_0067.jpg": {
-    "drone": true,
-    "confidence": 0.647,
-    "box": [
-      601,
-      323,
-      22,
-      19
-    ]
-  },
-  "frame_0068.jpg": {
-    "drone": true,
-    "confidence": 0.643,
-    "box": [
-      603,
-      320,
-      22,
-      20
-    ]
-  },
-  "frame_0069.jpg": {
-    "drone": true,
-    "confidence": 0.666,
-    "box": [
-      603,
-      320,
-      23,
-      21
-    ]
-  },
-  "frame_0070.jpg": {
-    "drone": true,
-    "confidence": 0.664,
-    "box": [
-      604,
-      319,
-      23,
-      22
-    ]
-  },
-  "frame_0071.jpg": {
-    "drone": true,
-    "confidence": 0.664,
-    "box": [
-      604,
-      318,
-      24,
-      22
-    ]
-  },
-  "frame_0072.jpg": {
-    "drone": true,
-    "confidence": 0.676,
-    "box": [
-      605,
-      317,
-      23,
-      21
-    ]
-  },
-  "frame_0073.jpg": {
-    "drone": true,
-    "confidence": 0.697,
-    "box": [
-      604,
-      314,
-      25,
-      22
-    ]
-  },
-  "frame_0074.jpg": {
-    "drone": true,
-    "confidence": 0.666,
-    "box": [
-      604,
-      308,
-      24,
-      22
-    ]
-  },
-  "frame_0075.jpg": {
-    "drone": true,
-    "confidence": 0.672,
-    "box": [
-      605,
-      303,
-      23,
-      21
-    ]
-  },
-  "frame_0076.jpg": {
-    "drone": true,
-    "confidence": 0.67,
-    "box": [
-      603,
-      296,
-      24,
-      23
-    ]
-  },
-  "frame_0077.jpg": {
-    "drone": true,
-    "confidence": 0.659,
-    "box": [
-      603,
-      289,
-      25,
-      21
-    ]
-  },
-  "frame_0078.jpg": {
-    "drone": true,
-    "confidence": 0.667,
-    "box": [
-      603,
-      282,
-      25,
-      21
-    ]
-  },
-  "frame_0079.jpg": {
-    "drone": true,
-    "confidence": 0.663,
-    "box": [
-      605,
-      274,
-      23,
-      19
-    ]
-  },
-  "frame_0080.jpg": {
-    "drone": true,
-    "confidence": 0.632,
-    "box": [
-      603,
-      266,
-      23,
-      20
-    ]
-  },
-  "frame_0081.jpg": {
-    "drone": true,
-    "confidence": 0.644,
-    "box": [
-      601,
-      255,
-      25,
-      22
-    ]
-  },
-  "frame_0082.jpg": {
-    "drone": true,
-    "confidence": 0.639,
-    "box": [
-      600,
-      249,
-      24,
-      21
-    ]
-  },
-  "frame_0083.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      602,
-      242,
-      22,
-      19
-    ]
-  },
-  "frame_0084.jpg": {
-    "drone": true,
-    "confidence": 0.632,
-    "box": [
-      601,
-      237,
-      22,
-      17
-    ]
-  },
-  "frame_0085.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      602,
-      232,
-      19,
-      17
-    ]
-  },
-  "frame_0086.jpg": {
-    "drone": true,
-    "confidence": 0.631,
-    "box": [
-      600,
-      230,
-      21,
-      17
-    ]
-  },
-  "frame_0087.jpg": {
-    "drone": true,
-    "confidence": 0.62,
-    "box": [
-      601,
-      228,
-      21,
-      17
-    ]
-  },
-  "frame_0088.jpg": {
-    "drone": true,
-    "confidence": 0.608,
-    "box": [
-      596,
-      222,
-      26,
-      21
-    ]
-  },
-  "frame_0089.jpg": {
-    "drone": true,
-    "confidence": 0.615,
-    "box": [
-      601,
-      221,
-      20,
-      18
-    ]
-  },
-  "frame_0090.jpg": {
-    "drone": true,
-    "confidence": 0.587,
-    "box": [
-      600,
-      215,
-      21,
-      18
-    ]
-  },
-  "frame_0091.jpg": {
-    "drone": true,
-    "confidence": 0.632,
-    "box": [
-      600,
-      210,
-      19,
-      17
-    ]
-  },
-  "frame_0092.jpg": {
-    "drone": true,
-    "confidence": 0.598,
-    "box": [
-      599,
-      205,
-      22,
-      18
-    ]
-  },
-  "frame_0093.jpg": {
-    "drone": true,
-    "confidence": 0.618,
-    "box": [
-      599,
-      198,
-      20,
-      17
-    ]
-  },
-  "frame_0094.jpg": {
-    "drone": true,
-    "confidence": 0.617,
-    "box": [
-      600,
-      191,
-      19,
-      17
-    ]
-  },
-  "frame_0095.jpg": {
-    "drone": true,
-    "confidence": 0.6,
-    "box": [
-      600,
-      183,
-      19,
-      15
-    ]
-  },
-  "frame_0096.jpg": {
-    "drone": true,
-    "confidence": 0.63,
-    "box": [
-      601,
-      179,
-      16,
-      13
-    ]
-  },
-  "frame_0097.jpg": {
-    "drone": true,
-    "confidence": 0.618,
-    "box": [
-      600,
-      173,
-      17,
-      13
-    ]
-  },
-  "frame_0098.jpg": {
-    "drone": true,
-    "confidence": 0.626,
-    "box": [
-      601,
-      171,
-      16,
-      12
-    ]
-  },
-  "frame_0099.jpg": {
-    "drone": true,
-    "confidence": 0.653,
-    "box": [
-      599,
-      168,
-      17,
-      14
-    ]
-  },
-  "frame_0100.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      599,
-      165,
-      19,
-      15
-    ]
-  },
-  "frame_0101.jpg": {
-    "drone": true,
-    "confidence": 0.638,
-    "box": [
-      599,
-      164,
-      18,
-      14
-    ]
-  },
-  "frame_0102.jpg": {
-    "drone": true,
-    "confidence": 0.616,
-    "box": [
-      599,
-      162,
-      17,
-      13
-    ]
-  },
-  "frame_0103.jpg": {
-    "drone": true,
-    "confidence": 0.647,
-    "box": [
-      599,
-      159,
-      18,
-      15
-    ]
-  },
-  "frame_0104.jpg": {
-    "drone": true,
-    "confidence": 0.662,
-    "box": [
-      599,
-      157,
-      17,
-      14
-    ]
-  },
-  "frame_0105.jpg": {
-    "drone": true,
-    "confidence": 0.654,
-    "box": [
-      598,
-      153,
-      20,
-      15
-    ]
-  },
-  "frame_0106.jpg": {
-    "drone": true,
-    "confidence": 0.626,
-    "box": [
-      600,
-      150,
-      18,
-      14
-    ]
-  },
-  "frame_0107.jpg": {
-    "drone": true,
-    "confidence": 0.655,
-    "box": [
-      599,
-      147,
-      19,
-      15
-    ]
-  },
-  "frame_0108.jpg": {
-    "drone": true,
-    "confidence": 0.625,
-    "box": [
-      600,
-      143,
-      18,
-      14
-    ]
-  },
-  "frame_0109.jpg": {
-    "drone": true,
-    "confidence": 0.612,
-    "box": [
-      599,
-      140,
-      19,
-      15
-    ]
-  },
-  "frame_0110.jpg": {
-    "drone": true,
-    "confidence": 0.65,
-    "box": [
-      601,
-      136,
-      17,
-      15
-    ]
-  },
-  "frame_0111.jpg": {
-    "drone": true,
-    "confidence": 0.627,
-    "box": [
-      601,
-      134,
-      16,
-      13
-    ]
-  },
-  "frame_0112.jpg": {
-    "drone": true,
-    "confidence": 0.603,
-    "box": [
-      598,
-      129,
-      20,
-      15
-    ]
-  },
-  "frame_0113.jpg": {
-    "drone": true,
-    "confidence": 0.629,
-    "box": [
-      600,
-      127,
-      16,
-      13
-    ]
-  },
-  "frame_0114.jpg": {
-    "drone": true,
-    "confidence": 0.631,
-    "box": [
-      600,
-      124,
-      15,
-      12
-    ]
-  },
-  "frame_0115.jpg": {
-    "drone": true,
-    "confidence": 0.592,
-    "box": [
-      598,
-      118,
-      21,
-      15
-    ]
-  },
-  "frame_0116.jpg": {
-    "drone": true,
-    "confidence": 0.6,
-    "box": [
-      598,
-      116,
-      21,
-      15
-    ]
-  },
-  "frame_0117.jpg": {
-    "drone": true,
-    "confidence": 0.622,
-    "box": [
-      598,
-      112,
-      18,
-      14
-    ]
-  },
-  "frame_0118.jpg": {
-    "drone": true,
-    "confidence": 0.568,
-    "box": [
-      597,
-      109,
-      15,
-      13
-    ]
-  },
-  "frame_0119.jpg": {
-    "drone": true,
-    "confidence": 0.607,
-    "box": [
-      596,
-      104,
-      21,
-      16
-    ]
-  },
-  "frame_0120.jpg": {
-    "drone": true,
-    "confidence": 0.618,
-    "box": [
-      599,
-      102,
-      15,
-      12
-    ]
-  },
-  "frame_0121.jpg": {
-    "drone": true,
-    "confidence": 0.593,
-    "box": [
-      597,
-      95,
-      16,
-      14
-    ]
-  },
-  "frame_0122.jpg": {
-    "drone": true,
-    "confidence": 0.635,
-    "box": [
-      597,
-      92,
-      16,
-      12
-    ]
-  },
-  "frame_0123.jpg": {
-    "drone": true,
-    "confidence": 0.582,
-    "box": [
-      595,
-      87,
-      21,
-      15
-    ]
-  },
-  "frame_0124.jpg": {
-    "drone": true,
-    "confidence": 0.63,
-    "box": [
-      595,
-      81,
-      24,
-      17
-    ]
-  },
-  "frame_0125.jpg": {
-    "drone": true,
-    "confidence": 0.571,
-    "box": [
-      593,
-      77,
-      22,
-      15
-    ]
-  },
-  "frame_0126.jpg": {
-    "drone": true,
-    "confidence": 0.622,
-    "box": [
-      594,
-      72,
-      25,
-      16
-    ]
-  },
-  "frame_0127.jpg": {
-    "drone": true,
-    "confidence": 0.601,
-    "box": [
-      593,
-      69,
-      25,
-      16
-    ]
-  },
-  "frame_0128.jpg": {
-    "drone": true,
-    "confidence": 0.599,
-    "box": [
-      593,
-      64,
-      24,
-      16
-    ]
-  },
-  "frame_0129.jpg": {
-    "drone": true,
-    "confidence": 0.616,
-    "box": [
-      592,
-      60,
-      26,
-      16
-    ]
-  },
-  "frame_0130.jpg": {
-    "drone": true,
-    "confidence": 0.621,
-    "box": [
-      592,
-      54,
-      26,
-      16
-    ]
-  },
-  "frame_0131.jpg": {
-    "drone": true,
-    "confidence": 0.62,
-    "box": [
-      593,
-      50,
-      24,
-      15
-    ]
-  },
-  "frame_0132.jpg": {
-    "drone": true,
-    "confidence": 0.614,
-    "box": [
-      592,
-      45,
-      25,
-      15
-    ]
-  },
-  "frame_0133.jpg": {
-    "drone": true,
-    "confidence": 0.639,
-    "box": [
-      592,
-      39,
-      24,
-      15
-    ]
-  },
-  "frame_0134.jpg": {
-    "drone": true,
-    "confidence": 0.606,
-    "box": [
-      591,
-      34,
-      25,
-      16
-    ]
-  },
-  "frame_0135.jpg": {
-    "drone": true,
-    "confidence": 0.649,
-    "box": [
-      592,
-      29,
-      26,
-      15
-    ]
-  },
-  "frame_0136.jpg": {
-    "drone": true,
-    "confidence": 0.628,
-    "box": [
-      591,
-      25,
-      27,
-      16
-    ]
-  },
-  "frame_0137.jpg": {
-    "drone": true,
-    "confidence": 0.623,
-    "box": [
-      592,
-      17,
-      25,
-      15
-    ]
-  },
-  "frame_0138.jpg": {
-    "drone": true,
-    "confidence": 0.619,
-    "box": [
-      592,
-      14,
-      26,
-      16
-    ]
-  },
-  "frame_0139.jpg": {
-    "drone": true,
-    "confidence": 0.605,
-    "box": [
-      594,
-      9,
-      22,
-      15
-    ]
-  },
-  "frame_0140.jpg": {
-    "drone": true,
-    "confidence": 0.598,
-    "box": [
-      592,
-      4,
-      25,
-      15
-    ]
-  },
-  "frame_0141.jpg": {
-    "drone": false,
-    "confidence": 0.0,
-    "box": null
-  }
+ "frame_0000.jpg": {
+  "drone": true,
+  "confidence": 0.744,
+  "box": [
+   609,
+   486,
+   23,
+   20
+  ]
+ },
+ "frame_0001.jpg": {
+  "drone": true,
+  "confidence": 0.698,
+  "box": [
+   609,
+   483,
+   23,
+   20
+  ]
+ },
+ "frame_0002.jpg": {
+  "drone": true,
+  "confidence": 0.725,
+  "box": [
+   610,
+   482,
+   23,
+   20
+  ]
+ },
+ "frame_0003.jpg": {
+  "drone": true,
+  "confidence": 0.723,
+  "box": [
+   611,
+   481,
+   23,
+   20
+  ]
+ },
+ "frame_0004.jpg": {
+  "drone": true,
+  "confidence": 0.691,
+  "box": [
+   611,
+   483,
+   22,
+   20
+  ]
+ },
+ "frame_0005.jpg": {
+  "drone": true,
+  "confidence": 0.667,
+  "box": [
+   612,
+   485,
+   22,
+   20
+  ]
+ },
+ "frame_0006.jpg": {
+  "drone": true,
+  "confidence": 0.692,
+  "box": [
+   612,
+   488,
+   23,
+   20
+  ]
+ },
+ "frame_0007.jpg": {
+  "drone": true,
+  "confidence": 0.734,
+  "box": [
+   616,
+   494,
+   20,
+   18
+  ]
+ },
+ "frame_0008.jpg": {
+  "drone": true,
+  "confidence": 0.688,
+  "box": [
+   615,
+   501,
+   21,
+   19
+  ]
+ },
+ "frame_0009.jpg": {
+  "drone": true,
+  "confidence": 0.598,
+  "box": [
+   616,
+   506,
+   19,
+   17
+  ]
+ },
+ "frame_0010.jpg": {
+  "drone": true,
+  "confidence": 0.727,
+  "box": [
+   616,
+   510,
+   20,
+   18
+  ]
+ },
+ "frame_0011.jpg": {
+  "drone": true,
+  "confidence": 0.647,
+  "box": [
+   615,
+   516,
+   20,
+   18
+  ]
+ },
+ "frame_0012.jpg": {
+  "drone": true,
+  "confidence": 0.585,
+  "box": [
+   616,
+   519,
+   21,
+   20
+  ]
+ },
+ "frame_0013.jpg": {
+  "drone": true,
+  "confidence": 0.665,
+  "box": [
+   617,
+   524,
+   20,
+   18
+  ]
+ },
+ "frame_0014.jpg": {
+  "drone": true,
+  "confidence": 0.732,
+  "box": [
+   617,
+   527,
+   21,
+   18
+  ]
+ },
+ "frame_0015.jpg": {
+  "drone": true,
+  "confidence": 0.663,
+  "box": [
+   617,
+   531,
+   19,
+   17
+  ]
+ },
+ "frame_0016.jpg": {
+  "drone": true,
+  "confidence": 0.566,
+  "box": [
+   617,
+   535,
+   19,
+   17
+  ]
+ },
+ "frame_0017.jpg": {
+  "drone": true,
+  "confidence": 0.505,
+  "box": [
+   618,
+   536,
+   19,
+   18
+  ]
+ },
+ "frame_0018.jpg": {
+  "drone": true,
+  "confidence": 0.487,
+  "box": [
+   618,
+   538,
+   19,
+   17
+  ]
+ },
+ "frame_0019.jpg": {
+  "drone": true,
+  "confidence": 0.545,
+  "box": [
+   618,
+   539,
+   19,
+   17
+  ]
+ },
+ "frame_0020.jpg": {
+  "drone": true,
+  "confidence": 0.525,
+  "box": [
+   618,
+   540,
+   19,
+   16
+  ]
+ },
+ "frame_0021.jpg": {
+  "drone": true,
+  "confidence": 0.568,
+  "box": [
+   618,
+   539,
+   19,
+   17
+  ]
+ },
+ "frame_0022.jpg": {
+  "drone": true,
+  "confidence": 0.506,
+  "box": [
+   619,
+   538,
+   19,
+   17
+  ]
+ },
+ "frame_0023.jpg": {
+  "drone": true,
+  "confidence": 0.475,
+  "box": [
+   619,
+   536,
+   19,
+   17
+  ]
+ },
+ "frame_0024.jpg": {
+  "drone": true,
+  "confidence": 0.559,
+  "box": [
+   619,
+   534,
+   19,
+   17
+  ]
+ },
+ "frame_0025.jpg": {
+  "drone": true,
+  "confidence": 0.68,
+  "box": [
+   618,
+   531,
+   20,
+   18
+  ]
+ },
+ "frame_0026.jpg": {
+  "drone": true,
+  "confidence": 0.676,
+  "box": [
+   618,
+   528,
+   20,
+   18
+  ]
+ },
+ "frame_0027.jpg": {
+  "drone": true,
+  "confidence": 0.65,
+  "box": [
+   618,
+   526,
+   19,
+   17
+  ]
+ },
+ "frame_0028.jpg": {
+  "drone": true,
+  "confidence": 0.582,
+  "box": [
+   618,
+   523,
+   19,
+   17
+  ]
+ },
+ "frame_0029.jpg": {
+  "drone": true,
+  "confidence": 0.524,
+  "box": [
+   617,
+   519,
+   19,
+   17
+  ]
+ },
+ "frame_0030.jpg": {
+  "drone": true,
+  "confidence": 0.656,
+  "box": [
+   616,
+   515,
+   19,
+   17
+  ]
+ },
+ "frame_0031.jpg": {
+  "drone": true,
+  "confidence": 0.626,
+  "box": [
+   615,
+   512,
+   18,
+   17
+  ]
+ },
+ "frame_0032.jpg": {
+  "drone": true,
+  "confidence": 0.601,
+  "box": [
+   614,
+   508,
+   18,
+   16
+  ]
+ },
+ "frame_0033.jpg": {
+  "drone": true,
+  "confidence": 0.498,
+  "box": [
+   612,
+   504,
+   20,
+   18
+  ]
+ },
+ "frame_0034.jpg": {
+  "drone": true,
+  "confidence": 0.674,
+  "box": [
+   610,
+   498,
+   21,
+   19
+  ]
+ },
+ "frame_0035.jpg": {
+  "drone": true,
+  "confidence": 0.668,
+  "box": [
+   608,
+   493,
+   22,
+   19
+  ]
+ },
+ "frame_0036.jpg": {
+  "drone": true,
+  "confidence": 0.704,
+  "box": [
+   607,
+   487,
+   22,
+   20
+  ]
+ },
+ "frame_0037.jpg": {
+  "drone": true,
+  "confidence": 0.672,
+  "box": [
+   606,
+   481,
+   23,
+   19
+  ]
+ },
+ "frame_0038.jpg": {
+  "drone": true,
+  "confidence": 0.719,
+  "box": [
+   606,
+   476,
+   21,
+   18
+  ]
+ },
+ "frame_0039.jpg": {
+  "drone": true,
+  "confidence": 0.699,
+  "box": [
+   605,
+   470,
+   21,
+   19
+  ]
+ },
+ "frame_0040.jpg": {
+  "drone": true,
+  "confidence": 0.779,
+  "box": [
+   604,
+   463,
+   22,
+   19
+  ]
+ },
+ "frame_0041.jpg": {
+  "drone": true,
+  "confidence": 0.689,
+  "box": [
+   603,
+   456,
+   23,
+   20
+  ]
+ },
+ "frame_0042.jpg": {
+  "drone": true,
+  "confidence": 0.739,
+  "box": [
+   601,
+   451,
+   23,
+   20
+  ]
+ },
+ "frame_0043.jpg": {
+  "drone": false,
+  "confidence": 0.088,
+  "box": null
+ },
+ "frame_0044.jpg": {
+  "drone": false,
+  "confidence": 0.211,
+  "box": null
+ },
+ "frame_0045.jpg": {
+  "drone": true,
+  "confidence": 0.534,
+  "box": [
+   600,
+   433,
+   21,
+   20
+  ]
+ },
+ "frame_0046.jpg": {
+  "drone": true,
+  "confidence": 0.477,
+  "box": [
+   599,
+   427,
+   20,
+   19
+  ]
+ },
+ "frame_0047.jpg": {
+  "drone": true,
+  "confidence": 0.379,
+  "box": [
+   599,
+   422,
+   19,
+   18
+  ]
+ },
+ "frame_0048.jpg": {
+  "drone": true,
+  "confidence": 0.399,
+  "box": [
+   598,
+   416,
+   18,
+   17
+  ]
+ },
+ "frame_0049.jpg": {
+  "drone": true,
+  "confidence": 0.287,
+  "box": [
+   597,
+   409,
+   18,
+   17
+  ]
+ },
+ "frame_0050.jpg": {
+  "drone": true,
+  "confidence": 0.377,
+  "box": [
+   595,
+   401,
+   19,
+   18
+  ]
+ },
+ "frame_0051.jpg": {
+  "drone": false,
+  "confidence": 0.203,
+  "box": null
+ },
+ "frame_0052.jpg": {
+  "drone": true,
+  "confidence": 0.383,
+  "box": [
+   594,
+   385,
+   18,
+   18
+  ]
+ },
+ "frame_0053.jpg": {
+  "drone": true,
+  "confidence": 0.468,
+  "box": [
+   594,
+   378,
+   18,
+   16
+  ]
+ },
+ "frame_0054.jpg": {
+  "drone": true,
+  "confidence": 0.544,
+  "box": [
+   592,
+   371,
+   18,
+   17
+  ]
+ },
+ "frame_0055.jpg": {
+  "drone": true,
+  "confidence": 0.603,
+  "box": [
+   592,
+   365,
+   18,
+   16
+  ]
+ },
+ "frame_0056.jpg": {
+  "drone": true,
+  "confidence": 0.617,
+  "box": [
+   592,
+   358,
+   18,
+   17
+  ]
+ },
+ "frame_0057.jpg": {
+  "drone": true,
+  "confidence": 0.624,
+  "box": [
+   591,
+   355,
+   19,
+   17
+  ]
+ },
+ "frame_0058.jpg": {
+  "drone": true,
+  "confidence": 0.592,
+  "box": [
+   591,
+   352,
+   18,
+   17
+  ]
+ },
+ "frame_0059.jpg": {
+  "drone": true,
+  "confidence": 0.666,
+  "box": [
+   590,
+   349,
+   19,
+   17
+  ]
+ },
+ "frame_0060.jpg": {
+  "drone": true,
+  "confidence": 0.7,
+  "box": [
+   590,
+   347,
+   19,
+   17
+  ]
+ },
+ "frame_0061.jpg": {
+  "drone": true,
+  "confidence": 0.674,
+  "box": [
+   589,
+   346,
+   19,
+   18
+  ]
+ },
+ "frame_0062.jpg": {
+  "drone": true,
+  "confidence": 0.717,
+  "box": [
+   589,
+   345,
+   20,
+   18
+  ]
+ },
+ "frame_0063.jpg": {
+  "drone": true,
+  "confidence": 0.681,
+  "box": [
+   588,
+   343,
+   20,
+   17
+  ]
+ },
+ "frame_0064.jpg": {
+  "drone": true,
+  "confidence": 0.701,
+  "box": [
+   588,
+   342,
+   20,
+   18
+  ]
+ },
+ "frame_0065.jpg": {
+  "drone": true,
+  "confidence": 0.712,
+  "box": [
+   589,
+   341,
+   20,
+   18
+  ]
+ },
+ "frame_0066.jpg": {
+  "drone": true,
+  "confidence": 0.753,
+  "box": [
+   589,
+   340,
+   20,
+   18
+  ]
+ },
+ "frame_0067.jpg": {
+  "drone": true,
+  "confidence": 0.742,
+  "box": [
+   591,
+   340,
+   20,
+   18
+  ]
+ },
+ "frame_0068.jpg": {
+  "drone": true,
+  "confidence": 0.759,
+  "box": [
+   591,
+   338,
+   21,
+   19
+  ]
+ },
+ "frame_0069.jpg": {
+  "drone": true,
+  "confidence": 0.753,
+  "box": [
+   594,
+   338,
+   22,
+   19
+  ]
+ },
+ "frame_0070.jpg": {
+  "drone": true,
+  "confidence": 0.751,
+  "box": [
+   597,
+   337,
+   21,
+   19
+  ]
+ },
+ "frame_0071.jpg": {
+  "drone": true,
+  "confidence": 0.78,
+  "box": [
+   599,
+   335,
+   21,
+   19
+  ]
+ },
+ "frame_0072.jpg": {
+  "drone": true,
+  "confidence": 0.759,
+  "box": [
+   601,
+   333,
+   20,
+   18
+  ]
+ },
+ "frame_0073.jpg": {
+  "drone": true,
+  "confidence": 0.796,
+  "box": [
+   600,
+   330,
+   22,
+   20
+  ]
+ },
+ "frame_0074.jpg": {
+  "drone": true,
+  "confidence": 0.785,
+  "box": [
+   601,
+   329,
+   21,
+   18
+  ]
+ },
+ "frame_0075.jpg": {
+  "drone": true,
+  "confidence": 0.76,
+  "box": [
+   601,
+   325,
+   21,
+   19
+  ]
+ },
+ "frame_0076.jpg": {
+  "drone": true,
+  "confidence": 0.821,
+  "box": [
+   601,
+   322,
+   23,
+   20
+  ]
+ },
+ "frame_0077.jpg": {
+  "drone": true,
+  "confidence": 0.831,
+  "box": [
+   602,
+   320,
+   23,
+   20
+  ]
+ },
+ "frame_0078.jpg": {
+  "drone": true,
+  "confidence": 0.821,
+  "box": [
+   602,
+   320,
+   23,
+   21
+  ]
+ },
+ "frame_0079.jpg": {
+  "drone": true,
+  "confidence": 0.815,
+  "box": [
+   603,
+   320,
+   23,
+   20
+  ]
+ },
+ "frame_0080.jpg": {
+  "drone": true,
+  "confidence": 0.842,
+  "box": [
+   604,
+   319,
+   23,
+   21
+  ]
+ },
+ "frame_0081.jpg": {
+  "drone": true,
+  "confidence": 0.838,
+  "box": [
+   604,
+   317,
+   23,
+   21
+  ]
+ },
+ "frame_0082.jpg": {
+  "drone": true,
+  "confidence": 0.794,
+  "box": [
+   605,
+   315,
+   22,
+   20
+  ]
+ },
+ "frame_0083.jpg": {
+  "drone": true,
+  "confidence": 0.792,
+  "box": [
+   605,
+   309,
+   22,
+   20
+  ]
+ },
+ "frame_0084.jpg": {
+  "drone": true,
+  "confidence": 0.794,
+  "box": [
+   605,
+   305,
+   23,
+   20
+  ]
+ },
+ "frame_0085.jpg": {
+  "drone": true,
+  "confidence": 0.835,
+  "box": [
+   604,
+   297,
+   23,
+   21
+  ]
+ },
+ "frame_0086.jpg": {
+  "drone": true,
+  "confidence": 0.812,
+  "box": [
+   604,
+   290,
+   22,
+   20
+  ]
+ },
+ "frame_0087.jpg": {
+  "drone": true,
+  "confidence": 0.814,
+  "box": [
+   603,
+   282,
+   22,
+   20
+  ]
+ },
+ "frame_0088.jpg": {
+  "drone": true,
+  "confidence": 0.793,
+  "box": [
+   603,
+   274,
+   23,
+   20
+  ]
+ },
+ "frame_0089.jpg": {
+  "drone": true,
+  "confidence": 0.813,
+  "box": [
+   603,
+   266,
+   21,
+   18
+  ]
+ },
+ "frame_0090.jpg": {
+  "drone": true,
+  "confidence": 0.819,
+  "box": [
+   601,
+   256,
+   23,
+   19
+  ]
+ },
+ "frame_0091.jpg": {
+  "drone": true,
+  "confidence": 0.801,
+  "box": [
+   602,
+   251,
+   21,
+   17
+  ]
+ },
+ "frame_0092.jpg": {
+  "drone": true,
+  "confidence": 0.797,
+  "box": [
+   601,
+   244,
+   21,
+   17
+  ]
+ },
+ "frame_0093.jpg": {
+  "drone": true,
+  "confidence": 0.773,
+  "box": [
+   603,
+   238,
+   18,
+   15
+  ]
+ },
+ "frame_0094.jpg": {
+  "drone": true,
+  "confidence": 0.745,
+  "box": [
+   602,
+   234,
+   19,
+   15
+  ]
+ },
+ "frame_0095.jpg": {
+  "drone": true,
+  "confidence": 0.742,
+  "box": [
+   601,
+   231,
+   19,
+   15
+  ]
+ },
+ "frame_0096.jpg": {
+  "drone": true,
+  "confidence": 0.779,
+  "box": [
+   601,
+   228,
+   20,
+   16
+  ]
+ },
+ "frame_0097.jpg": {
+  "drone": true,
+  "confidence": 0.798,
+  "box": [
+   601,
+   225,
+   20,
+   16
+  ]
+ },
+ "frame_0098.jpg": {
+  "drone": true,
+  "confidence": 0.782,
+  "box": [
+   601,
+   222,
+   18,
+   16
+  ]
+ },
+ "frame_0099.jpg": {
+  "drone": true,
+  "confidence": 0.716,
+  "box": [
+   602,
+   217,
+   18,
+   15
+  ]
+ },
+ "frame_0100.jpg": {
+  "drone": true,
+  "confidence": 0.76,
+  "box": [
+   601,
+   211,
+   19,
+   15
+  ]
+ },
+ "frame_0101.jpg": {
+  "drone": true,
+  "confidence": 0.755,
+  "box": [
+   601,
+   206,
+   17,
+   15
+  ]
+ },
+ "frame_0102.jpg": {
+  "drone": true,
+  "confidence": 0.716,
+  "box": [
+   601,
+   199,
+   18,
+   15
+  ]
+ },
+ "frame_0103.jpg": {
+  "drone": true,
+  "confidence": 0.781,
+  "box": [
+   601,
+   191,
+   18,
+   15
+  ]
+ },
+ "frame_0104.jpg": {
+  "drone": true,
+  "confidence": 0.66,
+  "box": [
+   601,
+   184,
+   17,
+   14
+  ]
+ },
+ "frame_0105.jpg": {
+  "drone": true,
+  "confidence": 0.687,
+  "box": [
+   600,
+   179,
+   17,
+   14
+  ]
+ },
+ "frame_0106.jpg": {
+  "drone": true,
+  "confidence": 0.681,
+  "box": [
+   601,
+   174,
+   16,
+   13
+  ]
+ },
+ "frame_0107.jpg": {
+  "drone": true,
+  "confidence": 0.617,
+  "box": [
+   601,
+   171,
+   16,
+   12
+  ]
+ },
+ "frame_0108.jpg": {
+  "drone": true,
+  "confidence": 0.636,
+  "box": [
+   600,
+   168,
+   17,
+   13
+  ]
+ },
+ "frame_0109.jpg": {
+  "drone": true,
+  "confidence": 0.681,
+  "box": [
+   599,
+   166,
+   17,
+   13
+  ]
+ },
+ "frame_0110.jpg": {
+  "drone": true,
+  "confidence": 0.72,
+  "box": [
+   599,
+   163,
+   18,
+   14
+  ]
+ },
+ "frame_0111.jpg": {
+  "drone": true,
+  "confidence": 0.737,
+  "box": [
+   599,
+   161,
+   18,
+   14
+  ]
+ },
+ "frame_0112.jpg": {
+  "drone": true,
+  "confidence": 0.71,
+  "box": [
+   599,
+   159,
+   17,
+   13
+  ]
+ },
+ "frame_0113.jpg": {
+  "drone": true,
+  "confidence": 0.691,
+  "box": [
+   599,
+   157,
+   16,
+   13
+  ]
+ },
+ "frame_0114.jpg": {
+  "drone": true,
+  "confidence": 0.62,
+  "box": [
+   600,
+   154,
+   17,
+   13
+  ]
+ },
+ "frame_0115.jpg": {
+  "drone": true,
+  "confidence": 0.703,
+  "box": [
+   599,
+   150,
+   18,
+   14
+  ]
+ },
+ "frame_0116.jpg": {
+  "drone": true,
+  "confidence": 0.721,
+  "box": [
+   599,
+   147,
+   18,
+   14
+  ]
+ },
+ "frame_0117.jpg": {
+  "drone": true,
+  "confidence": 0.738,
+  "box": [
+   600,
+   143,
+   17,
+   14
+  ]
+ },
+ "frame_0118.jpg": {
+  "drone": true,
+  "confidence": 0.677,
+  "box": [
+   601,
+   141,
+   16,
+   13
+  ]
+ },
+ "frame_0119.jpg": {
+  "drone": true,
+  "confidence": 0.674,
+  "box": [
+   601,
+   137,
+   17,
+   13
+  ]
+ },
+ "frame_0120.jpg": {
+  "drone": true,
+  "confidence": 0.697,
+  "box": [
+   600,
+   133,
+   17,
+   13
+  ]
+ },
+ "frame_0121.jpg": {
+  "drone": true,
+  "confidence": 0.732,
+  "box": [
+   600,
+   129,
+   18,
+   14
+  ]
+ },
+ "frame_0122.jpg": {
+  "drone": true,
+  "confidence": 0.704,
+  "box": [
+   600,
+   126,
+   18,
+   14
+  ]
+ },
+ "frame_0123.jpg": {
+  "drone": true,
+  "confidence": 0.608,
+  "box": [
+   600,
+   123,
+   17,
+   13
+  ]
+ },
+ "frame_0124.jpg": {
+  "drone": true,
+  "confidence": 0.697,
+  "box": [
+   599,
+   118,
+   18,
+   14
+  ]
+ },
+ "frame_0125.jpg": {
+  "drone": true,
+  "confidence": 0.713,
+  "box": [
+   599,
+   116,
+   18,
+   14
+  ]
+ },
+ "frame_0126.jpg": {
+  "drone": true,
+  "confidence": 0.675,
+  "box": [
+   597,
+   112,
+   17,
+   13
+  ]
+ },
+ "frame_0127.jpg": {
+  "drone": true,
+  "confidence": 0.712,
+  "box": [
+   597,
+   107,
+   18,
+   14
+  ]
+ },
+ "frame_0128.jpg": {
+  "drone": true,
+  "confidence": 0.72,
+  "box": [
+   596,
+   104,
+   20,
+   15
+  ]
+ },
+ "frame_0129.jpg": {
+  "drone": true,
+  "confidence": 0.741,
+  "box": [
+   596,
+   99,
+   20,
+   16
+  ]
+ },
+ "frame_0130.jpg": {
+  "drone": true,
+  "confidence": 0.726,
+  "box": [
+   596,
+   94,
+   19,
+   15
+  ]
+ },
+ "frame_0131.jpg": {
+  "drone": true,
+  "confidence": 0.698,
+  "box": [
+   596,
+   90,
+   18,
+   14
+  ]
+ },
+ "frame_0132.jpg": {
+  "drone": true,
+  "confidence": 0.726,
+  "box": [
+   596,
+   86,
+   20,
+   15
+  ]
+ },
+ "frame_0133.jpg": {
+  "drone": true,
+  "confidence": 0.766,
+  "box": [
+   595,
+   81,
+   20,
+   16
+  ]
+ },
+ "frame_0134.jpg": {
+  "drone": true,
+  "confidence": 0.735,
+  "box": [
+   595,
+   77,
+   19,
+   14
+  ]
+ },
+ "frame_0135.jpg": {
+  "drone": true,
+  "confidence": 0.696,
+  "box": [
+   596,
+   73,
+   19,
+   15
+  ]
+ },
+ "frame_0136.jpg": {
+  "drone": true,
+  "confidence": 0.718,
+  "box": [
+   595,
+   69,
+   20,
+   15
+  ]
+ },
+ "frame_0137.jpg": {
+  "drone": true,
+  "confidence": 0.711,
+  "box": [
+   594,
+   64,
+   20,
+   15
+  ]
+ },
+ "frame_0138.jpg": {
+  "drone": true,
+  "confidence": 0.717,
+  "box": [
+   593,
+   59,
+   21,
+   16
+  ]
+ },
+ "frame_0139.jpg": {
+  "drone": true,
+  "confidence": 0.717,
+  "box": [
+   592,
+   53,
+   22,
+   16
+  ]
+ },
+ "frame_0140.jpg": {
+  "drone": true,
+  "confidence": 0.74,
+  "box": [
+   593,
+   49,
+   21,
+   16
+  ]
+ },
+ "frame_0141.jpg": {
+  "drone": true,
+  "confidence": 0.781,
+  "box": [
+   592,
+   44,
+   21,
+   15
+  ]
+ },
+ "frame_0142.jpg": {
+  "drone": true,
+  "confidence": 0.766,
+  "box": [
+   591,
+   38,
+   24,
+   17
+  ]
+ },
+ "frame_0143.jpg": {
+  "drone": true,
+  "confidence": 0.774,
+  "box": [
+   592,
+   33,
+   22,
+   16
+  ]
+ },
+ "frame_0144.jpg": {
+  "drone": true,
+  "confidence": 0.747,
+  "box": [
+   592,
+   28,
+   23,
+   16
+  ]
+ },
+ "frame_0145.jpg": {
+  "drone": true,
+  "confidence": 0.73,
+  "box": [
+   593,
+   23,
+   23,
+   17
+  ]
+ },
+ "frame_0146.jpg": {
+  "drone": true,
+  "confidence": 0.768,
+  "box": [
+   592,
+   17,
+   25,
+   17
+  ]
+ },
+ "frame_0147.jpg": {
+  "drone": true,
+  "confidence": 0.755,
+  "box": [
+   591,
+   12,
+   24,
+   17
+  ]
+ },
+ "frame_0148.jpg": {
+  "drone": true,
+  "confidence": 0.716,
+  "box": [
+   592,
+   7,
+   27,
+   18
+  ]
+ },
+ "frame_0149.jpg": {
+  "drone": true,
+  "confidence": 0.758,
+  "box": [
+   590,
+   2,
+   27,
+   18
+  ]
+ },
+ "frame_0150.jpg": {
+  "drone": true,
+  "confidence": 0.713,
+  "box": [
+   590,
+   0,
+   27,
+   15
+  ]
+ },
+ "frame_0151.jpg": {
+  "drone": true,
+  "confidence": 0.37,
+  "box": [
+   593,
+   0,
+   23,
+   10
+  ]
+ },
+ "frame_0152.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0153.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0154.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0155.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0156.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0157.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0158.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0159.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0160.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0161.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0162.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0163.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0164.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ },
+ "frame_0165.jpg": {
+  "drone": false,
+  "confidence": 0.0,
+  "box": null
+ }
 }
