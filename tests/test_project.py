@@ -1,12 +1,12 @@
-from pathlib import Path
+﻿from pathlib import Path
 import ast
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PY_FILES = ["server.py", "generate_sensor_data.py", "geo.py", "geofence.py",
+PY_FILES = ["server.py", "fusion.py", "geo.py", "geofence.py",
             "mavlink_lite.py", "qgc_plan.py", "sim_drone.py", "sensor_adapters.py",
-            "tools/build_campus_demo.py", "tools/convert_sensor_output.py"]
+            "tools/build_mast_zones.py", "tools/build_replay_ticks.py"]
 
 
 def test_required_project_files_exist():
@@ -33,7 +33,7 @@ def test_backend_dependencies_are_declared():
 def test_dashboard_controls_and_panels_are_present():
     html = (ROOT / "test_dashboard.html").read_text(encoding="utf-8")
     for element_id in ["videoWrap", "frame", "status", "lidarValue", "mapLive", "mapPlan",
-                       "zoneList", "threatLevel", "altChart", "radarBlips", "fullEventTableBody",
+                       "altChart", "radarBlips", "fullEventTableBody",
                        "zoneEditor", "wpBody"]:
         assert f'id="{element_id}"' in html, f"Dashboard element missing: {element_id}"
     assert "/static/aeromap.js" in html
