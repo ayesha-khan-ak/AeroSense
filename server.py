@@ -738,10 +738,7 @@ async def lifespan(app):
         lambda: MavlinkUDP(S.tel), local_addr=("0.0.0.0", MAVLINK_PORT))
     print(f"[mavlink] listening on udp 0.0.0.0:{MAVLINK_PORT}")
     tasks = [asyncio.create_task(replay_loop()), asyncio.create_task(telemetry_loop())]
-    if RUN_SIM:
-        from sim_drone import SimDrone
-        S.sim = SimDrone(MISSION_FILE, [f"127.0.0.1:{MAVLINK_PORT}"] + SIM_EXTRA_TARGETS)
-        S.sim.paused.set()
+    # sim drone is created only when user selects a route (see select_route)
     S.events.clear_session()
     S.events.add({"kind": "SYSTEM", "level": 0,
                   "message": f"AeroSense server started — {S.data_mode} mode, "
@@ -1182,13 +1179,15 @@ def _handle_mission_upload(cmd: dict, state: "State"):
 @app.websocket("/ws")
 async def stream(websocket: WebSocket):
     await websocket.accept()
+    stop_selected_mission()
+    S.replay.stop()
     q: asyncio.Queue = asyncio.Queue(maxsize=60)
     await websocket.send_text(json.dumps({
         "type": "hello",
         "site": S.site,
         "zones": [z.to_api() for z in S.zones],
         "mission": S.mission(),
-        "track": S.replay._track[-300:],
+        "track": [],
         "sensor_track": [],
         "events": S.events.recent(100),
         "sensor_states": dict(S.sensor_enabled),
