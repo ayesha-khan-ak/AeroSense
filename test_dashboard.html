@@ -65,9 +65,9 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 .view-section.active { display: flex; flex-direction: column; }
 
 /* ---------- overview layout ---------- */
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 310px); gap: 10px; flex: 1; align-items: start; }
-.main-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.feeds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 310px); gap: 10px; flex: 1; align-items: stretch; }
+.main-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; }
+.feeds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; flex: 1; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; min-width: 0; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .card-title { font-size: 11px; letter-spacing: 1.2px; color: var(--teal); font-weight: 800; text-transform: uppercase; }
@@ -76,7 +76,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 .small-tag.warn { color: var(--amber); border-color: #5a4210; }
 .small-tag.bad { color: var(--red); border-color: #5a1e24; }
 
-#videoWrap { width: 100%; height: 380px; background: #020508; border: 2px solid #152230; border-radius: 6px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s; }
+#videoWrap { width: 100%; flex: 1; min-height: 380px; background: #020508; border: 2px solid #152230; border-radius: 6px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s; }
 #videoWrap.geo-advisory { border-color: #ffa502; box-shadow: inset 0 0 20px rgba(255,165,2,0.15), 0 0 8px rgba(255,165,2,0.2); }
 #videoWrap.geo-warning  { border-color: #ff7f50; box-shadow: inset 0 0 25px rgba(255,127,80,0.2), 0 0 10px rgba(255,127,80,0.25); }
 #videoWrap.geo-breach   { border-color: #ff4757; box-shadow: inset 0 0 30px rgba(255,71,87,0.25), 0 0 14px rgba(255,71,87,0.3); animation: geoPulse 1.2s ease-in-out infinite; }
@@ -97,7 +97,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 #geoOverlayBorder { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); z-index: 3; border-radius: 6px 6px 0 0; transition: background 0.3s, height 0.3s, box-shadow 0.3s; }
 .frame-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; margin-top: 6px; font-family: monospace; }
 
-.map-box { position: relative; width: 100%; height: 380px; border: 1px solid #152230; border-radius: 6px; overflow: hidden; background: #06101a; }
+.map-box { position: relative; width: 100%; flex: 1; min-height: 380px; border: 1px solid #152230; border-radius: 6px; overflow: hidden; background: #06101a; }
 .map-ctrl { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
 .map-ctrl button, .map-btn { background: rgba(7,13,20,.88); border: 1px solid #24415a; color: var(--text); border-radius: 5px; font-size: 11px; font-weight: 700; padding: 5px 8px; cursor: pointer; min-width: 28px; }
 .map-ctrl button:hover, .map-btn:hover { border-color: var(--teal); color: var(--teal); }
@@ -139,6 +139,9 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 .sensor-toggle .slider::before { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; background: #607d94; border-radius: 50%; transition: transform .2s, background .2s; }
 .sensor-toggle input:checked + .slider { background: #0a3a4a; }
 .sensor-toggle input:checked + .slider::before { transform: translateX(16px); background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+.sensor-card.sensor-off { opacity: 0.45; border-color: #2a1215; }
+.sensor-card.sensor-off .sensor-name { color: var(--muted); }
+.sensor-card.sensor-off .sensor-icon { background: #1a0d0d; color: var(--red); }
 .master-sensor-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; background: var(--panel2); border: 1px solid #162636; border-radius: 6px; }
 .master-sensor-row .master-label { font-size: 10px; font-weight: 800; color: var(--teal); letter-spacing: .5px; }
 .master-sensor-btns { display: flex; gap: 6px; }
@@ -232,12 +235,25 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 #alertBanner { display: none; position: fixed; right: 14px; top: 14px; z-index: 100; background: var(--red); color: white; padding: 8px 14px; border-radius: 6px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 20px rgba(255, 71, 87, 0.5); letter-spacing: 0.5px; max-width: 420px; }
 #alertBanner.show { display: block; }
 #dataModeBanner { display: none; position: fixed; left: 50%; top: 0; transform: translateX(-50%); z-index: 150; background: linear-gradient(90deg, #1a3a2a, #0d2a1a); border: 1px solid #2a6a4a; border-top: none; color: var(--amber); padding: 4px 20px; border-radius: 0 0 8px 8px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 4px 15px rgba(255,165,2,0.15); }
+#sensorsBanner { display: none; position: fixed; left: 50%; top: 32px; transform: translateX(-50%); z-index: 149; background: linear-gradient(90deg, #3a1a1a, #2a0d0d); border: 1px solid #6a2a2a; border-top: none; color: var(--red); padding: 6px 24px; border-radius: 0 0 8px 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; box-shadow: 0 4px 15px rgba(255,71,87,0.25); animation: pulse 2s infinite; }
 #dataModeBanner.show { display: block; }
 #dataModeBanner .mode-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); margin-right: 6px; animation: pulse 2s infinite; }
 #toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: #0b3a4a; border: 1px solid #1a6e8a; color: var(--teal); padding: 8px 14px; border-radius: 6px; font-size: 11px; font-weight: 700; z-index: 200; display: none; }
 
+.zone-strip { display: flex; gap: 8px; padding: 4px 14px 2px; }
+.zone-box { flex: 1; display: flex; align-items: center; gap: 8px; background: #0a1a28; border: 1px solid #1a3045; border-radius: 6px; padding: 6px 10px; font-size: 10px; }
+.zone-box .zb-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.zone-box .zb-name { color: var(--text); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zone-box .zb-status { margin-left: auto; font-weight: 800; font-size: 9px; letter-spacing: .5px; white-space: nowrap; }
+.zone-box.inside { border-color: var(--red); background: rgba(255,71,87,0.08); }
+.alert-strip { display: flex; gap: 6px; padding: 2px 14px 4px; overflow-x: auto; min-height: 0; }
+.alert-strip:empty { display: none; }
+.alert-chip { display: flex; align-items: center; gap: 5px; background: #0d1e2e; border: 1px solid #1a3045; border-radius: 5px; padding: 3px 8px; font-size: 9px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+.alert-chip .ac-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.alert-chip .ac-time { color: var(--muted); font-size: 8px; }
+
 @media (max-width: 1250px) { .feeds { grid-template-columns: 1fr; } .strip { grid-template-columns: 1fr 1fr; } .strip > :last-child { grid-column: 1 / -1; } }
-@media (max-width: 900px) { .layout, .planner { grid-template-columns: 1fr; } .right-col, .plan-side { max-height: none; } .strip { grid-template-columns: 1fr; } #videoWrap, .map-box { height: 300px; } }
+@media (max-width: 900px) { .layout, .planner { grid-template-columns: 1fr; } .right-col, .plan-side { max-height: none; } .strip { grid-template-columns: 1fr; } #videoWrap, .map-box { height: 300px; } .zone-strip { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
@@ -269,13 +285,11 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
     <button class="close-drawer" onclick="toggleMenu()">✕</button>
   </div>
   <nav class="drawer-nav">
-    <div class="nav-item active" data-view="overview" onclick="switchView('overview')">Overview & Live Monitoring</div>
-    <div class="nav-item" data-view="planner" onclick="switchView('planner')">Mission & Geo-fence Planner</div>
+    <div class="nav-item active" data-view="overview" onclick="switchView('overview')">Feed Screen</div>
+    <div class="nav-item" data-view="planner" onclick="switchView('planner')">Geofencing</div>
     <div class="nav-item" data-view="sensorFusion" onclick="switchView('sensorFusion')">Sensor Fusion</div>
-    <div class="nav-item" data-view="drones" onclick="switchView('drones')">Tracked Targets</div>
     <div class="nav-item" data-view="alerts" onclick="switchView('alerts')"><span>Alerts & Events</span><span class="nav-badge" id="alertNavCount">0</span></div>
     <div class="nav-item" data-view="command" onclick="switchView('command')">Command & Control</div>
-    <div class="nav-item" data-view="analytics" onclick="switchView('analytics')">Analytics</div>
     <div class="nav-item" data-view="env3d" onclick="switchView('env3d')">3D Environment</div>
   </nav>
   <div class="drawer-footer">
@@ -293,14 +307,22 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
     </div>
     <div class="header-right">
       <div class="live-pill warn" id="linkPill"><span class="dot"></span> <span id="linkPillText">MAVLINK: WAITING</span></div>
-      <div class="live-pill" id="threatPill"><span class="dot"></span> <span id="threatPillText">THREAT: CLEAR</span></div>
     </div>
   </header>
 
-  <div id="dataModeBanner"><span class="mode-dot"></span>DATASET REPLAY — Sensor data from MMAUD dataset, not live hardware</div>
+  <div id="dataModeBanner" style="display:none"></div>
+  <div id="sensorsBanner">ALL SENSORS DISABLED — Detection pipeline inactive</div>
   <div id="alertBanner"></div>
+  <div class="zone-strip" id="zoneStrip">
+    <div class="zone-box" id="zoneBox-buffer"><span class="zb-dot" style="background:#ffa502"></span><div style="flex:1;min-width:0"><div class="zb-name">Campus Buffer</div><div style="font-size:8px;color:var(--muted)">MONITORING · 0–200m AGL</div></div><span class="zb-status" style="color:var(--muted)">—</span></div>
+    <div class="zone-box" id="zoneBox-campus"><span class="zb-dot" style="background:#ff4757"></span><div style="flex:1;min-width:0"><div class="zb-name">FAST Restricted</div><div style="font-size:8px;color:var(--muted)">RESTRICTED · 0–120m AGL</div></div><span class="zb-status" style="color:var(--muted)">—</span></div>
+    <div class="zone-box" id="zoneBox-nofly"><span class="zb-dot" style="background:#c039ff"></span><div style="flex:1;min-width:0"><div class="zb-name">NO-FLY Zone</div><div style="font-size:8px;color:var(--muted)">CRITICAL · 0–60m AGL</div></div><span class="zb-status" style="color:var(--muted)">—</span></div>
+  </div>
+  <div class="alert-strip" id="alertStrip"></div>
   <div id="toast"></div>
   <div id="status" role="status" aria-live="polite"></div>
+  <div id="log" style="display:none"></div>
+  <span id="eventCount" style="display:none"></span>
 
   <!-- VIEW 1: OVERVIEW & LIVE MONITORING -->
   <main id="view-overview" class="view-section active">
@@ -340,13 +362,16 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
             </div>
             <div class="map-box" id="mapLive">
               <div class="map-legend">
-                <div><span class="sw" style="background:#c039ff"></span>No-fly core</div>
-                <div><span class="sw" style="background:#ff4757"></span>Restricted / Radar det.</div>
+                <div><span class="sw" style="background:#c039ff"></span>No-fly zone</div>
+                <div><span class="sw" style="background:#ff4757"></span>Restricted zone</div>
                 <div><span class="sw" style="background:#ffa502"></span>Monitoring buffer</div>
-                <div><span class="sw" style="background:#39d98a"></span>Avia LiDAR det.</div>
-                <div><span class="sw" style="background:#00f2fe"></span>Mid360 LiDAR / Sensor mast</div>
+                <div style="margin-top:3px;font-weight:700;color:var(--teal)">Detection Ranges:</div>
+                <div><span class="sw" style="background:rgba(255,71,87,.4)"></span>Radar · 350m</div>
+                <div><span class="sw" style="background:rgba(0,242,254,.35)"></span>Camera · 100m</div>
+                <div><span class="sw" style="background:rgba(57,217,138,.35)"></span>LiDAR · 70m</div>
+                <div><span class="sw" style="background:rgba(255,165,2,.4)"></span>Audio · 40m</div>
+                <div style="margin-top:3px">◇ Sensor target &nbsp; ▲ Drone</div>
                 <div><span class="sw" style="background:rgba(255,255,255,.7)"></span>Mission waypoints</div>
-                <div>◇ Sensor target &nbsp; ▲ MAVLink drone</div>
               </div>
               <div class="map-ctrl">
                 <button onclick="liveMap.zoomBy(1)" title="Zoom in">+</button>
@@ -364,35 +389,17 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           </section>
         </div>
 
-        <div class="strip">
-          <div class="threat-box" id="threatBox">
-            <div class="zone-detail" style="font-size:9px;color:var(--muted);letter-spacing:.6px">THREAT ASSESSMENT</div>
-            <div class="threat-level" id="threatLevel" style="color:var(--green)">CLEAR</div>
-            <div class="threat-reason" id="threatReason">No target in protected airspace.</div>
-            <div class="threat-action" id="threatAction">Continue surveillance.</div>
-          </div>
-          <div class="card" style="padding:8px">
-            <div class="card-head"><div class="card-title">Drone Telemetry (MAVLink)</div><span class="small-tag" id="telSrc">—</span></div>
-            <div class="tel-grid">
-              <div class="tel"><div class="k">Latitude</div><div class="v" id="tLat">—</div></div>
-              <div class="tel"><div class="k">Longitude</div><div class="v" id="tLon">—</div></div>
-              <div class="tel"><div class="k">Altitude AGL</div><div class="v" id="tAlt">—</div></div>
-              <div class="tel"><div class="k">Ground speed</div><div class="v" id="tGs">—</div></div>
-              <div class="tel"><div class="k">Climb rate</div><div class="v" id="tClimb">—</div></div>
-              <div class="tel"><div class="k">Heading</div><div class="v" id="tHdg">—</div></div>
-              <div class="tel"><div class="k">Range / bearing (mast)</div><div class="v" id="tRange">—</div></div>
-              <div class="tel"><div class="k">Time to breach</div><div class="v" id="tTtb">—</div></div>
-              <div class="tel"><div class="k">GPS / battery</div><div class="v" id="tGps">—</div></div>
-            </div>
-          </div>
-          <div class="card" style="padding:8px">
-            <div class="card-head"><div class="card-title">Altitude Profile vs Zone Ceilings</div><span class="small-tag">LAST 2 MIN</span></div>
-            <canvas id="altChart"></canvas>
-          </div>
-        </div>
       </div>
 
       <aside class="right-col">
+        <div class="master-sensor-row">
+          <span class="master-label">REPLAY</span>
+          <div class="master-sensor-btns">
+            <button class="master-btn" id="btnReplayStart" onclick="sendReplayCmd('replay_start')">▶ START</button>
+            <button class="master-btn" id="btnReplayLoop" onclick="sendReplayCmd('replay_loop')">↻ LOOP</button>
+            <button class="master-btn stop" id="btnReplayStop" onclick="sendReplayCmd('replay_stop')">■ STOP</button>
+          </div>
+        </div>
         <div class="master-sensor-row">
           <span class="master-label">SENSOR CONTROL</span>
           <div class="master-sensor-btns">
@@ -400,18 +407,9 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
             <button class="master-btn stop" onclick="toggleAllSensors(false)">STOP ALL</button>
           </div>
         </div>
-        <section class="card sensor-card geofence-card" id="geofencePanel">
+        <section class="card sensor-card" id="radarCard">
           <div class="sensor-heading">
-            <div class="sensor-name"><span class="sensor-icon">⌖</span> 3D Geo-fence · Zones</div>
-            <span class="small-tag" id="zoneTag">ZONE MONITOR</span>
-          </div>
-          <div id="zoneList"><div class="zone-detail" style="font-size:10px;color:var(--muted)">Loading zones…</div></div>
-          <div class="link-line" id="linkLine">MAVLink: waiting for telemetry on UDP 14445.</div>
-        </section>
-
-        <section class="card sensor-card">
-          <div class="sensor-heading">
-            <div class="sensor-name"><span class="sensor-icon">◉</span> Radar · MMAUD</div>
+            <div class="sensor-name"><span class="sensor-icon">◉</span> Radar</div>
             <label class="sensor-toggle" title="Toggle radar"><input type="checkbox" checked id="toggleRadar" onchange="toggleSensor('radar',this.checked)"><span class="slider"></span></label>
             <span class="small-tag" id="radarTag">NO MODEL OUTPUT</span>
           </div>
@@ -444,10 +442,10 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           <div id="radarMmaudInfo" style="display:none">
             <div class="mmaud-probs" id="radarProbs"></div>
           </div>
-          <div class="sensor-note" id="radarNote">◆ green = MAVLink target. ● red = radar detections. Place frontend_demo_feed.json in data/ for MMAUD radar data.</div>
+          <div class="sensor-note" id="radarNote">◆ green = MAVLink target. ● red = radar detections.</div>
         </section>
 
-        <section class="card sensor-card">
+        <section class="card sensor-card" id="lidarCard">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">↕</span> LiDAR · Avia + Mid360</div>
             <label class="sensor-toggle" title="Toggle LiDAR"><input type="checkbox" checked id="toggleLidar" onchange="toggleSensor('lidar',this.checked)"><span class="slider"></span></label>
@@ -472,7 +470,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           </div>
         </section>
 
-        <section class="card sensor-card">
+        <section class="card sensor-card" id="audioCard">
           <div class="sensor-heading">
             <div class="sensor-name"><span class="sensor-icon">▥</span> Audio · Acoustic Classifier</div>
             <label class="sensor-toggle" title="Toggle audio"><input type="checkbox" checked id="toggleAudio" onchange="toggleSensor('audio',this.checked)"><span class="slider"></span></label>
@@ -481,36 +479,30 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           <div class="spectro-visual">
             <svg class="spectro-svg" viewBox="0 0 320 70" preserveAspectRatio="none" id="audioSvg">
               <rect width="320" height="70" fill="#060c14"/>
-              <g stroke="#142638" stroke-width="0.8"><path d="M0 18H320M0 36H320M0 54H320"/><path d="M64 0V70M128 0V70M192 0V70M256 0V70"/></g>
-              <g id="audioBars"></g>
+              <g stroke="#142638" stroke-width="0.8"><path d="M0 35H320"/><path d="M0 18H320M0 54H320" stroke-dasharray="2,3"/></g>
+              <polyline id="audioEcg" fill="none" stroke="#00f2fe" stroke-width="1.5" points=""/>
             </svg>
           </div>
-          <div class="sensor-note" id="audioNote">Audio not in MMAUD feed. Waiting for data/audio/audio_detections.json</div>
+          <div class="sensor-note" id="audioNote">Acoustic classifier active</div>
         </section>
 
-        <!-- Bayesian Fusion panel -->
-        <section class="card sensor-card" id="mmaudFusionPanel" style="display:none">
-          <div class="sensor-heading">
-            <div class="sensor-name"><span class="sensor-icon">◉</span> Bayesian Sensor Fusion</div>
-            <span class="small-tag" id="fusionTag">—</span>
-          </div>
-          <div id="fusionContent">
-            <div style="font-size:10px;color:var(--teal);margin-bottom:4px" id="fusionMethodLabel">Bayesian confusion-matrix fusion</div>
-            <div style="display:flex;gap:10px;align-items:center">
-              <span id="fusionDetected" style="font-size:13px;font-weight:800">—</span>
-              <span id="fusionSize" class="mmaud-size" style="display:none"></span>
-            </div>
-            <div class="mmaud-probs" id="fusionProbs"></div>
-            <div id="fusionSensorBreakdown" style="margin-top:6px;font-size:10px;line-height:1.6"></div>
+        <section class="card" style="padding:8px">
+          <div class="card-head"><div class="card-title">Drone Telemetry</div><span class="small-tag" id="telSrc">—</span></div>
+          <div class="tel-grid">
+            <div class="tel"><div class="k">Latitude</div><div class="v" id="tLat">—</div></div>
+            <div class="tel"><div class="k">Longitude</div><div class="v" id="tLon">—</div></div>
+            <div class="tel"><div class="k">Altitude AGL</div><div class="v" id="tAlt">—</div></div>
+            <div class="tel"><div class="k">Ground speed</div><div class="v" id="tGs">—</div></div>
+            <div class="tel"><div class="k">Climb rate</div><div class="v" id="tClimb">—</div></div>
+            <div class="tel"><div class="k">Heading</div><div class="v" id="tHdg">—</div></div>
+            <div class="tel"><div class="k">Range / bearing</div><div class="v" id="tRange">—</div></div>
+            <div class="tel"><div class="k">Time to breach</div><div class="v" id="tTtb">—</div></div>
+            <div class="tel"><div class="k">GPS / battery</div><div class="v" id="tGps">—</div></div>
           </div>
         </section>
-
-        <section class="card event-card">
-          <div class="card-head">
-            <div class="card-title">Event Log History</div>
-            <span class="small-tag" id="eventCount">0 EVENTS</span>
-          </div>
-          <div id="log"><div class="log-system">System booted. Connecting to WebSocket server stream...</div></div>
+        <section class="card" style="padding:8px">
+          <div class="card-head"><div class="card-title">Altitude Profile</div><span class="small-tag">LAST 2 MIN</span></div>
+          <canvas id="altChart"></canvas>
         </section>
       </aside>
     </div>
@@ -564,10 +556,10 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 
         <div id="paneMission" style="display:none;flex-direction:column;gap:8px">
           <div class="hint">
-            Waypoints use QGroundControl's <b>.plan</b> format (altitude = m above home). The virtual drone
-            (<code>sim_drone.py</code> / <code>server.py --sim</code>) reloads the mission automatically when
-            you save. <b>Download .plan</b> → open in QGroundControl (Plan → Open) on any PC that has it.
-            <b>Import .plan</b> → load a mission drawn in QGroundControl.
+            <b style="color:var(--teal)">Two-person workflow:</b><br>
+            <b>Person 1 (Mission Creator):</b> Design waypoints below or in QGroundControl, then <b>Save mission</b>. The system validates against NO-FLY zones.<br>
+            <b>Person 2 (Waypoint Uploader):</b> Click <b>Import .plan</b> to upload a QGroundControl <code>.plan</code> file. The server validates it — missions with waypoints inside NO-FLY zones are rejected.<br>
+            <span style="color:var(--muted)">The virtual drone reloads the mission automatically when saved. Altitude = metres above home.</span>
           </div>
           <div class="btn-row">
             <button class="btn-sm" id="addWpBtn" onclick="toggleAddWp()">+ Add waypoints (click map)</button>
@@ -594,56 +586,27 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 
   <!-- VIEW 3: SENSOR FUSION -->
   <main id="view-sensorFusion" class="view-section">
-    <div class="grid-2" style="margin-bottom:10px">
-      <div class="card">
-        <div class="card-head"><div class="card-title">Sensor Status & Health</div><span class="small-tag" id="fusionMode">—</span></div>
-        <table class="full-event-table"><thead><tr><th>Sensor</th><th>Source</th><th>Status</th><th>Latest</th></tr></thead>
-          <tbody id="fusionBody"></tbody></table>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">Classification Correlation</div><span class="small-tag" id="corrTag">—</span></div>
-        <div id="classCorrelation" style="padding:8px;font-size:11px;line-height:1.7;color:var(--text)">
-          <div style="color:var(--muted)">Waiting for sensor data…</div>
-        </div>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-bottom:10px">
-      <div class="card">
-        <div class="card-head"><div class="card-title">Sensor Position Correlation</div></div>
-        <div id="sensorPosCorr" style="padding:8px;font-size:11px;line-height:1.7;color:var(--text)">
-          <div style="color:var(--muted)">Waiting for multi-sensor position data…</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">Bayesian Fusion Pipeline</div></div>
-        <div style="font-size:11px;line-height:1.7;padding:8px;color:var(--text)">
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">1.</b> <b>Sensor detection</b> — LiDAR (avia + mid360), Radar, Camera (YOLO), and Audio produce independent detections with per-class confidence</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">2.</b> <b>Confusion-matrix likelihood</b> — each sensor's prediction is mapped through its trained 5×5 confusion matrix P to produce per-class likelihoods</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">3.</b> <b>Bayesian product</b> — likelihoods are multiplied across all contributing sensors (uniform prior), producing a joint posterior over 5 drone classes</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">4.</b> <b>Temporal smoothing</b> — exponential decay (λ=0.8) smooths the posterior across frames to reduce flicker</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">5.</b> <b>Inverse-variance position</b> — sensor positions fused using 1/σ² weighting from validated sigma values per sensor</div>
-          <div style="margin-bottom:6px"><b style="color:var(--teal)">6.</b> <b>Threat assessment</b> — fused position → 3D geofence check → max(MAVLink, sensor) threat level</div>
-          <div style="color:var(--green);font-size:10px">All fusion parameters (confusion matrices, sigma, λ, thresholds) from real MMAUD validation data.</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px" id="fusionSensorCards"></div>
+    <div class="card" id="fusionOverallCard">
+      <div class="card-head"><div class="card-title">Overall Fusion Score</div><span class="small-tag" id="fusionMode">—</span></div>
+      <div id="fusionOverallBody" style="padding:12px;font-size:12px;color:var(--text)">
+        <div style="color:var(--muted)">Waiting for sensor data…</div>
       </div>
     </div>
   </main>
 
-  <!-- VIEW 4: TRACKED TARGETS -->
-  <main id="view-drones" class="view-section">
-    <div class="card" style="flex:1">
-      <div class="card-head"><div class="card-title">Tracked Targets</div></div>
-      <table class="full-event-table"><thead><tr><th>Track</th><th>Source</th><th>Position</th><th>Alt AGL</th><th>Speed</th><th>Threat</th></tr></thead>
-        <tbody id="targetsBody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">No targets yet.</td></tr></tbody></table>
-    </div>
-  </main>
 
   <!-- VIEW 5: ALERTS & EVENTS -->
   <main id="view-alerts" class="view-section">
     <div class="card" style="flex:1">
       <div class="card-head">
         <div class="card-title">Alerts & Events (real-time from detections)</div>
-        <span class="small-tag" id="fullAlertCount">0 EVENTS</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn-sm primary" id="filterAll" onclick="filterEvents('all')" style="font-size:9px">ALL</button>
+          <button class="btn-sm" id="filterAlerts" onclick="filterEvents('alert')" style="font-size:9px;color:var(--red);border-color:#5a1e24">ALERTS ONLY</button>
+          <button class="btn-sm" id="filterActivity" onclick="filterEvents('activity')" style="font-size:9px">ACTIVITY LOG</button>
+          <span class="small-tag" id="fullAlertCount">0 EVENTS</span>
+        </div>
       </div>
       <div style="overflow:auto; flex:1; max-height: calc(100vh - 140px)">
         <table class="full-event-table">
@@ -658,57 +621,14 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 
   <!-- VIEW 6: COMMAND & CONTROL -->
   <main id="view-command" class="view-section">
-    <div class="grid-2" style="margin-bottom:12px;">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Real-time Threat Status</div>
-          <span class="small-tag" id="c2StatusBadge" style="color:var(--green)">CLEAR PERIMETER</span>
-        </div>
-        <div style="padding:12px; font-family:monospace; font-size:12px; line-height:2">
-          <div>Threat level: <span id="c2Level" style="color:var(--green)">CLEAR</span></div>
-          <div>Optical tracking: <span id="c2TargetLock" style="color:var(--muted)">NONE</span></div>
-          <div>Camera confidence: <span id="c2ConfVal" style="color:var(--muted)">0%</span></div>
-          <div>Target: <span id="c2Target" style="color:var(--muted)">—</span></div>
-          <div>Sensor classification: <span id="c2SensorClass" style="color:var(--muted)">—</span></div>
-          <div>Camera drone type: <span id="c2CamType" style="color:var(--muted)">—</span></div>
-          <div>Sensor geofence: <span id="c2SensorGeo" style="color:var(--muted)">—</span></div>
-          <div>Active sensors: <span id="c2ActiveSensors" style="color:var(--muted)">0</span></div>
-          <div>Recommended action: <span id="c2Action" style="color:var(--teal)">Continue surveillance.</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">Response Protocol by Level</div></div>
-        <table class="full-event-table"><tbody>
-          <tr><td><span class="lvl-chip" style="color:#39d98a">CLEAR</span></td><td>Continue surveillance — all sensors passive</td></tr>
-          <tr><td><span class="lvl-chip" style="color:#ffa502">ADVISORY</span></td><td>Track target, log observation, correlate sensors</td></tr>
-          <tr><td><span class="lvl-chip" style="color:#ff7f50">WARNING</span></td><td>Alert security desk, slew camera, confirm with radar + LiDAR</td></tr>
-          <tr><td><span class="lvl-chip" style="color:#ff4757">BREACH</span></td><td>Notify security, record evidence, classify drone type, locate operator</td></tr>
-          <tr><td><span class="lvl-chip" style="color:#c039ff">CRITICAL</span></td><td>Full sensor lock · recommend lockdown · clear academic block</td></tr>
-        </tbody></table>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-bottom:12px;">
-      <div class="card">
-        <div class="card-head"><div class="card-title">Operator Actions (simulated — logged for audit)</div></div>
-        <div style="padding:12px; display:flex; flex-wrap:wrap; gap:12px;">
-          <button class="action-btn teal" onclick="operatorAction('Slew PTZ camera to target bearing')">SLEW CAMERA TO TARGET</button>
-          <button class="action-btn secondary" onclick="operatorAction('Security team notified')">NOTIFY SECURITY TEAM</button>
-          <button class="action-btn secondary" onclick="operatorAction('Evidence snapshot recorded')">RECORD EVIDENCE</button>
-          <button class="action-btn" onclick="operatorAction('Lockdown recommendation issued')">ISSUE LOCKDOWN RECOMMENDATION</button>
-        </div>
-        <div class="sensor-note" style="padding:0 12px 10px">AeroSense is a detection &amp; decision-support system. It does not physically intercept or jam drones.</div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">Sensor Correlation Summary</div><span class="small-tag" id="c2CorrBadge">—</span></div>
-        <div id="c2CorrSummary" style="padding:12px;font-size:11px;line-height:1.8;color:var(--text)">
-          <div style="color:var(--muted)">Waiting for sensor data…</div>
-        </div>
-      </div>
+    <div class="unintegrated-card" style="min-height:400px">
+      <h3>Command & Control</h3>
+      <p style="color:var(--muted);font-size:14px;margin-top:12px">Will be updated in the next iteration.</p>
     </div>
   </main>
 
-  <!-- VIEW 7: ANALYTICS -->
-  <main id="view-analytics" class="view-section">
+  <!-- VIEW 7: ANALYTICS (hidden — stats IDs referenced by JS) -->
+  <main id="view-analytics" class="view-section" style="display:none!important">
     <div class="grid-3">
       <div class="metric-card"><div class="metric-lbl">Camera frames processed</div><div class="metric-val" id="statFramesProcessed">0</div></div>
       <div class="metric-card"><div class="metric-lbl">Camera drone detections</div><div class="metric-val" style="color:var(--red)" id="statDroneCount">0</div></div>
@@ -718,7 +638,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
       <div class="metric-card"><div class="metric-lbl">MAVLink packets</div><div class="metric-val" id="statPackets">0</div></div>
     </div>
     <div class="grid-3">
-      <div class="metric-card"><div class="metric-lbl">Radar detections (MMAUD)</div><div class="metric-val" style="color:var(--red)" id="statRadarDets">0</div></div>
+      <div class="metric-card"><div class="metric-lbl">Radar detections</div><div class="metric-val" style="color:var(--red)" id="statRadarDets">0</div></div>
       <div class="metric-card"><div class="metric-lbl">LiDAR detections (Avia+Mid360)</div><div class="metric-val" style="color:var(--green)" id="statLidarDets">0</div></div>
       <div class="metric-card"><div class="metric-lbl">Audio detections</div><div class="metric-val" style="color:var(--amber)" id="statAudioDets">0</div></div>
       <div class="metric-card"><div class="metric-lbl">Sensor-camera type match</div><div class="metric-val" style="color:var(--teal)" id="statTypeMatch">—</div></div>
@@ -733,7 +653,7 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
           <div class="k">MAVLink source</div><div class="v" id="statMavSrc">—</div>
           <div class="k">MAVLink rate</div><div class="v" id="statMavRate">—</div>
           <div class="k">Vehicle</div><div class="v" id="statVehicle">—</div>
-          <div class="k">MMAUD feed</div><div class="v" id="statMmaud">—</div>
+          <div class="k">Sensor feed</div><div class="v" id="statMmaud">—</div>
         </div>
       </div>
       <div class="card">
@@ -747,28 +667,9 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 
   <!-- VIEW 8: 3D ENVIRONMENT -->
   <main id="view-env3d" class="view-section">
-    <div class="grid-2" style="margin-bottom:10px">
-      <div class="card" style="min-height:380px">
-        <div class="card-head"><div class="card-title">3D Airspace Visualization</div><span class="small-tag" id="env3dTag">ISOMETRIC</span></div>
-        <canvas id="env3dCanvas" style="width:100%;height:340px;background:#030810;border-radius:6px;border:1px solid #152230"></canvas>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">3D Altitude & Zone Status</div></div>
-        <div style="padding:10px;font-size:11px;line-height:1.8;color:var(--text)">
-          <div style="margin-bottom:10px">
-            <div style="color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:4px">TARGET ALTITUDE PROFILE</div>
-            <div id="env3dAltBar" style="position:relative;height:180px;background:#060d15;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column-reverse">
-              <!-- zone bands and altitude marker rendered by JS -->
-            </div>
-          </div>
-          <div id="env3dInfo" style="font-family:monospace;font-size:11px;line-height:1.8">
-            <div>Drone altitude: <span id="env3dAlt" style="color:var(--teal)">—</span></div>
-            <div>Zone ceilings: <span id="env3dCeilings" style="color:var(--muted)">—</span></div>
-            <div>Vertical clearance: <span id="env3dClearance" style="color:var(--green)">—</span></div>
-            <div>Sensor range: <span id="env3dRange" style="color:var(--muted)">—</span></div>
-          </div>
-        </div>
-      </div>
+    <div class="unintegrated-card" style="min-height:400px">
+      <h3>3D Environment</h3>
+      <p style="color:var(--muted);font-size:14px;margin-top:12px">Will be updated in the next iteration.</p>
     </div>
   </main>
 </div>
@@ -776,7 +677,8 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 <script src="/static/aeromap.js"></script>
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
+const _dummy = document.createElement("span");
+const $ = id => document.getElementById(id) || _dummy;
 const LEVEL_NAMES = ["CLEAR", "ADVISORY", "WARNING", "BREACH", "CRITICAL"];
 const LEVEL_COLORS = ["#39d98a", "#ffa502", "#ff7f50", "#ff4757", "#c039ff"];
 const KIND_COLORS = { monitoring: "#ffa502", restricted: "#ff4757", critical: "#c039ff" };
@@ -790,6 +692,7 @@ const ST = {
   fusion: null, dataMode: "UNKNOWN",
   track: [], alt: [], sensorAlt: [], lastFrame: null, framesSeen: 0, droneCount: 0, latestConf: 0,
   prevCamDrone: null, eventCount: 0, breaches: 0, maxLevel: 0, lastLevel: 0, allEvents: [],
+  audioHistory: [], recentAlerts: [],
 };
 const PL = { tab: "zones", zones: [], editing: null, drawing: null, wps: [], addingWps: false,
              zonesDirty: false, missionDirty: false };
@@ -893,7 +796,24 @@ function drawSensorSite(ctx, map, withWedge) {
       Math.min(cam.range_m || 700, Math.max(80, tel.relative.range_m * 1.15)),
       ST.camConfirmed ? { fill: "rgba(255,71,87,.15)", stroke: "rgba(255,71,87,.8)" } : {});
   }
-  AeroDraw.circleM(ctx, map, s.lat, s.lon, cam.range_m || 700, { stroke: "rgba(0,242,254,.22)" });
+  const ranges = (ST.site && ST.site.detection_ranges) || {};
+  const rangeStyles = [
+    { sensor: "radar",  range: ranges.radar  || 350, color: "rgba(255,71,87,.18)",  stroke: "rgba(255,71,87,.4)",  label: "Radar 350m" },
+    { sensor: "camera", range: ranges.camera || 100, color: "rgba(0,242,254,.12)",  stroke: "rgba(0,242,254,.35)", label: "Camera 100m" },
+    { sensor: "lidar",  range: ranges.lidar  || 70,  color: "rgba(57,217,138,.12)", stroke: "rgba(57,217,138,.35)", label: "LiDAR 70m" },
+    { sensor: "audio",  range: ranges.audio  || 40,  color: "rgba(255,165,2,.15)",  stroke: "rgba(255,165,2,.4)",  label: "Audio 40m" },
+  ];
+  rangeStyles.forEach(rs => {
+    const enabled = ST.sensorStates[rs.sensor] !== false;
+    if (enabled) {
+      AeroDraw.circleM(ctx, map, s.lat, s.lon, rs.range, { stroke: rs.stroke, fill: rs.color, width: 1.5 });
+      if (map.zoom >= 16) {
+        const edgeLat = s.lat + (rs.range / 111320);
+        const q2 = map.project(edgeLat, s.lon);
+        AeroDraw.label(ctx, q2.x + 4, q2.y, rs.label, { color: rs.stroke.replace(/[\d.]+\)$/, "0.9)"), font: "bold 8px Segoe UI" });
+      }
+    }
+  });
   const q = map.project(s.lat, s.lon);
   ctx.fillStyle = "#00f2fe"; ctx.strokeStyle = "#031018"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.rect(q.x - 6, q.y - 6, 12, 12); ctx.fill(); ctx.stroke();
@@ -937,6 +857,23 @@ function drawSensorDetections(ctx, map) {
     });
   }
 
+  // Draw predicted intruder path (+1 to +5s)
+  if (ST.predictedPath && ST.predictedPath.length > 0 && st.length > 0) {
+    const last = st[st.length - 1];
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = "#ffa502"; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.6;
+    let prev = map.project(last[0], last[1]);
+    ST.predictedPath.forEach((pp, i) => {
+      const q = map.project(pp[0], pp[1]);
+      ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(q.x, q.y, 2, 0, Math.PI * 2); ctx.fillStyle = "#ffa502"; ctx.fill();
+      if (i === ST.predictedPath.length - 1 && map.zoom >= 15) {
+        AeroDraw.label(ctx, q.x + 8, q.y, `+${i+1}s`, { color: "#ffa502", font: "bold 8px Segoe UI" });
+      }
+      prev = q;
+    });
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+
   // MMAUD sensor blips (radar=red, avia=green, mid360=cyan)
   if (ST.mmaudAvailable && ST.mmaud) {
     const mm = ST.mmaud;
@@ -974,7 +911,7 @@ function drawTrackAndDrone(ctx, map) {
     const linkOk = _linkActive(ST.tel.link);
     const col = linkOk ? LEVEL_COLORS[lvl] : "#788d9f";
     AeroDraw.drone(ctx, q.x, q.y, d.heading, col);
-    const srcLabel = ST.tel.link === "CAM" ? "CAM" : ST.tel.link === "SIM" ? "SIM" : `UAV ${ST.tel.sysid ?? ""}`;
+    const srcLabel = ST.tel.link === "REPLAY" ? "REPLAY" : ST.tel.link === "CAM" ? "CAM" : ST.tel.link === "SIM" ? "SIM" : `UAV ${ST.tel.sysid ?? ""}`;
     AeroDraw.label(ctx, q.x + 18, q.y - 10, `${srcLabel} · ${d.alt_rel.toFixed(0)} m AGL · ${(d.groundspeed || 0).toFixed(1)} m/s`, { color: col, border: col });
   }
 
@@ -1051,6 +988,11 @@ function connectServer() {
       case "zones": ST.zones = msg.zones; if (!PL.zonesDirty) loadPlannerZones(); renderZoneList(); break;
       case "mission": ST.mission = msg.mission; if (!PL.missionDirty) loadPlannerMission(); break;
       case "sensor_state": updateSensorToggles(msg.states); break;
+      case "replay_done": addLog(`Replay finished — ${msg.stats ? msg.stats.frames : ""} ticks processed`, "system"); updateReplayBtns(false); break;
+      case "replay_started": addLog("Replay started", "system"); updateReplayBtns(true); break;
+      case "replay_stopped": addLog("Replay stopped", "system"); updateReplayBtns(false); break;
+      case "mission_updated": ST.mission = msg.mission; loadPlannerMission(); toast("Mission uploaded successfully"); addLog(`Mission uploaded — ${msg.mission.waypoints.length} waypoints`, "system"); break;
+      case "mission_error": toast(msg.error, 5000); addLog(`Mission rejected: ${msg.error}`, "warn"); break;
       case "error": setStatus(msg.message); addLog(msg.message, "warn"); break;
     }
   };
@@ -1067,8 +1009,9 @@ function onHello(msg) {
   ST.site = msg.site; ST.zones = msg.zones; ST.mission = msg.mission;
   ST.track = msg.track || [];
   ST.sensorTrack = msg.sensor_track || [];
-  ST.mmaudAvailable = !!msg.mmaud_available;
+  ST.mmaudAvailable = !!msg.mmaud_available || msg.data_mode === "REPLAY";
   ST.dataMode = msg.data_mode || "UNKNOWN";
+  if (msg.replay_status) { ST.replayStatus = msg.replay_status; updateReplayBtns(msg.replay_status.running); }
   $("siteName").textContent = ST.site.site_name;
   const rr = ((ST.site.sensors || {}).radar || {}).range_m || 1000;
   $("ringLabel").textContent = `${Math.round(rr / 2)} m`;
@@ -1077,18 +1020,8 @@ function onHello(msg) {
   ST.allEvents = [];
   (msg.events || []).slice().reverse().forEach(e => onEvent(e, false));
   addLog(`Site: ${ST.site.site_name} · ${ST.zones.length} geo-fence zones · mission ${ST.mission.file || ""}`);
-  if (ST.mmaudAvailable) addLog("MMAUD feed loaded — radar/LiDAR data active.");
+  if (ST.mmaudAvailable) addLog("Sensor feed loaded — radar/LiDAR data active.");
   if (msg.sensor_states) updateSensorToggles(msg.sensor_states);
-  // Data mode banner
-  const banner = $("dataModeBanner");
-  if (ST.dataMode === "DATASET_REPLAY") {
-    banner.classList.add("show");
-    addLog("DATA MODE: DATASET REPLAY — All sensor data from MMAUD dataset, not live hardware.", "warn");
-  } else if (ST.dataMode === "LIVE") {
-    banner.innerHTML = '<span class="mode-dot" style="background:var(--green)"></span>LIVE — Connected to real sensor hardware';
-    banner.style.borderColor = "#1c523b"; banner.style.color = "var(--green)";
-    banner.classList.add("show");
-  }
 }
 
 // ====================================================== sensor toggles ==
@@ -1097,18 +1030,40 @@ function toggleSensor(name, enabled) {
     ws.send(JSON.stringify({ type: "sensor_toggle", sensor: name, enabled: enabled }));
   }
   ST.sensorStates[name] = enabled;
+  updateSensorToggles(ST.sensorStates);
+  if (liveMap) liveMap.requestRender();
 }
 function toggleAllSensors(enabled) {
   ["radar", "lidar", "audio", "camera"].forEach(s => toggleSensor(s, enabled));
 }
+function sendReplayCmd(cmd) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({ type: cmd }));
+    addLog(`Sent: ${cmd}`, "system");
+  }
+}
+function updateReplayBtns(running) {
+  const start = $("btnReplayStart"), loop = $("btnReplayLoop"), stop = $("btnReplayStop");
+  if (start) start.disabled = running;
+  if (loop) loop.disabled = running;
+  if (stop) stop.disabled = !running;
+}
 function updateSensorToggles(states) {
   if (!states) return;
   ST.sensorStates = Object.assign(ST.sensorStates, states);
-  const map = { camera: "toggleCamera", radar: "toggleRadar", lidar: "toggleLidar", audio: "toggleAudio" };
-  for (const [sensor, id] of Object.entries(map)) {
+  const toggleMap = { camera: "toggleCamera", radar: "toggleRadar", lidar: "toggleLidar", audio: "toggleAudio" };
+  const cardMap = { radar: "radarCard", lidar: "lidarCard", audio: "audioCard" };
+  for (const [sensor, id] of Object.entries(toggleMap)) {
     const cb = $(id);
     if (cb) cb.checked = !!states[sensor];
+    const card = cardMap[sensor] && $(cardMap[sensor]);
+    if (card) {
+      if (states[sensor]) { card.classList.remove("sensor-off"); }
+      else { card.classList.add("sensor-off"); }
+    }
   }
+  const allOff = !ST.sensorStates.radar && !ST.sensorStates.lidar && !ST.sensorStates.audio && !ST.sensorStates.camera;
+  $("sensorsBanner").style.display = allOff ? "block" : "none";
 }
 
 // ====================================================== camera feed ==
@@ -1136,8 +1091,8 @@ function displayFrame(msg) {
     dto.style.display = "none";
   }
 
-  $("frameInfo").textContent = `Frame ${msg.index + 1}/${msg.total} · ${msg.drone_type || ""} · ${msg.frame_name}`;
-  const feedLabel = ST.dataMode === "DATASET_REPLAY" ? "REPLAY" : "LIVE";
+  $("frameInfo").textContent = `Frame ${msg.index + 1}/${msg.total} · ${msg.drone_type || ""} · ${msg.frame_name || ""}`;
+  const feedLabel = (ST.dataMode === "DATASET_REPLAY" || ST.dataMode === "REPLAY") ? "REPLAY" : "LIVE";
   $("feedTag").textContent = feedLabel; $("feedTag").className = "small-tag " + (ST.dataMode === "DATASET_REPLAY" ? "warn" : "ok");
   if (msg.drone === true) {
     ST.droneCount++; ST.latestConf = Math.round((msg.confidence || 0) * 100);
@@ -1185,7 +1140,7 @@ function _bestSensorPos(m) {
   return null;
 }
 
-function _linkActive(link) { return link === "OK" || link === "SIM" || link === "CAM"; }
+function _linkActive(link) { return link === "OK" || link === "SIM" || link === "CAM" || link === "REPLAY"; }
 
 function onTelemetry(m) {
   ST.tel = m;
@@ -1195,23 +1150,54 @@ function onTelemetry(m) {
   if (m.sensor_geofence) ST.sensorGeofence = m.sensor_geofence;
   if (m.fusion) ST.fusion = m.fusion;
   if (m.data_mode) ST.dataMode = m.data_mode;
+  if (m.predicted_path) ST.predictedPath = m.predicted_path;
+  if (m.replay_status) ST.replayStatus = m.replay_status;
+  if (m.offline) ST.offline = m.offline;
+  if (m.gt) ST.gt = m.gt;
+  // Build MMAUD-compatible structure from new replay sensor format for existing UI
+  if (m.link === "REPLAY" && m.sensors && !m.mmaud) {
+    ST.mmaudAvailable = true;
+    const camPred = m.camera && m.camera.drone_type;
+    ST.mmaud = {
+      drone_true: m.flight,
+      window_index: m.tick,
+      total_windows: m.total_ticks,
+    };
+    for (const s of ["radar", "lidar", "camera", "audio"]) {
+      const sd = m.sensors[s];
+      if (!sd) continue;
+      const topTypes = [];
+      if (sd.class_probs) {
+        const sorted = Object.entries(sd.class_probs).sort((a,b) => b[1]-a[1]);
+        sorted.forEach(([k,v]) => topTypes.push({type: k, prob: Math.round(v*100)}));
+      }
+      ST.mmaud[s] = {
+        detected: sd.detected,
+        score: sd.conf,
+        top_types: topTypes,
+        class_probs: sd.class_probs,
+        position: sd.position,
+      };
+    }
+    // Map lidar to avia/mid360 for existing dashboard patterns
+    if (m.sensors.lidar) {
+      ST.mmaud.avia = ST.mmaud.lidar;
+      ST.mmaud.mid360 = ST.mmaud.lidar;
+    }
+  }
   const g = m.geofence; ST.geofence = g;
   ST.camConfirmed = !!(g && g.camera_confirmed);
   const ok = _linkActive(m.link);
   const isCam = m.link === "CAM";
   const isSim = m.link === "SIM";
-  // header pills
+  const isReplay = m.link === "REPLAY";
+  // header pill (link status only — threat pill removed)
   const lp = $("linkPill");
-  lp.className = "live-pill " + (ok ? (isCam ? "warn" : isSim ? "warn" : "") : (m.link === "LOST" ? "bad" : "warn"));
-  $("linkPillText").textContent = ok ? (isCam ? `CAM TRACK · ${m.rate_hz} Hz` : isSim ? `SIM PATH · ${m.rate_hz} Hz` : `MAVLINK: ${m.autopilot || "VEHICLE"} ${m.rate_hz} Hz`) : `LINK: ${m.link}`;
+  lp.className = "live-pill " + (ok ? (isReplay ? "warn" : isCam ? "warn" : isSim ? "warn" : "") : (m.link === "LOST" ? "bad" : "warn"));
+  $("linkPillText").textContent = ok ? (isReplay ? "REPLAY ACTIVE" : isCam ? `CAM TRACK · ${m.rate_hz} Hz` : isSim ? `SIM PATH · ${m.rate_hz} Hz` : `MAVLINK: ${m.autopilot || "VEHICLE"} ${m.rate_hz} Hz`) : `LINK: ${m.link}`;
   const lvl = g ? g.level : 0;
-  // Sensor geofence level (independent of MAVLink)
   const sLvl = ST.sensorGeofence ? ST.sensorGeofence.level : 0;
-  // Effective threat = max of MAVLink geofence and sensor geofence
   const effLvl = Math.max(lvl, sLvl);
-  const tp = $("threatPill");
-  tp.className = "live-pill " + (effLvl >= 3 ? "bad" : effLvl >= 1 ? "warn" : "");
-  $("threatPillText").textContent = `THREAT: ${LEVEL_NAMES[effLvl]}`;
 
   const d = m.drone;
   if (d) {
@@ -1240,7 +1226,7 @@ function onTelemetry(m) {
   // Map tag: show sensor status even without MAVLink
   const hasSensorDet = sLvl > 0;
   if (ok) {
-    $("mapTag").textContent = `${isCam ? "CAM TRACK" : isSim ? "SIM" : "LIVE"} · ${LEVEL_NAMES[effLvl]}`;
+    $("mapTag").textContent = `${isReplay ? "REPLAY" : isCam ? "CAM TRACK" : isSim ? "SIM" : "LIVE"} · ${LEVEL_NAMES[effLvl]}`;
     $("mapTag").className = "small-tag " + (effLvl >= 3 ? "bad" : effLvl ? "warn" : "ok");
   } else if (hasSensorDet) {
     $("mapTag").textContent = `SENSOR · ${LEVEL_NAMES[sLvl]}`;
@@ -1249,11 +1235,11 @@ function onTelemetry(m) {
     $("mapTag").textContent = m.link === "LOST" ? "LINK LOST" : "NO TELEMETRY";
     $("mapTag").className = "small-tag warn";
   }
-  $("mapInfo").textContent = ok ? (isCam ? `Camera projection · drone tracked via YOLO bounding box` : isSim ? `Simulated flight path · synced to camera feed` : `MAVLink ${m.source} · sysid ${m.sysid} · ${m.packets} pkts`) : (hasSensorDet ? "Sensor detection active (no MAVLink)" : "Waiting for camera detection or MAVLink on UDP 14445");
+  $("mapInfo").textContent = ok ? (isReplay ? `Replay · ${m.flight || ""} · tick ${(m.tick||0)+1}/${m.total_ticks||""}` : isCam ? `Camera projection · drone tracked via YOLO bounding box` : isSim ? `Simulated flight path · synced to camera feed` : `MAVLink ${m.source} · sysid ${m.sysid} · ${m.packets} pkts`) : (hasSensorDet ? "Sensor detection active (no MAVLink)" : "Waiting for camera detection or MAVLink on UDP 14445");
   $("trackCount").textContent = (ST.track.length || ST.sensorTrack.length) ? `${ST.track.length + ST.sensorTrack.length} track pts` : "";
 
   // telemetry strip
-  $("telSrc").textContent = ok ? (isCam ? `CAM TRACK · ${m.camera && m.camera.drone_type || "detecting"}` : isSim ? `SIM PATH · ACTIVE` : `${m.autopilot || ""} · ${m.armed ? "ARMED" : "DISARMED"}`) : m.link;
+  $("telSrc").textContent = ok ? (isReplay ? `REPLAY · ${m.flight || ""} · tick ${(m.tick||0)+1}/${m.total_ticks||""}` : isCam ? `CAM TRACK · ${m.camera && m.camera.drone_type || "detecting"}` : isSim ? `SIM PATH · ACTIVE` : `${m.autopilot || ""} · ${m.armed ? "ARMED" : "DISARMED"}`) : m.link;
   $("tLat").textContent = d ? d.lat.toFixed(6) : "—";
   $("tLon").textContent = d ? d.lon.toFixed(6) : "—";
   $("tAlt").textContent = d ? `${d.alt_rel.toFixed(1)} m` : "—";
@@ -1264,37 +1250,8 @@ function onTelemetry(m) {
   $("tTtb").textContent = g && g.time_to_breach_s ? `${g.time_to_breach_s.toFixed(0)} s` : "—";
   $("tGps").textContent = m.gps_fix ? `${m.gps_fix >= 3 ? "3D" : "2D"} ${m.sats ?? ""}sat · ${m.battery ?? "—"}%` : "—";
 
-  // threat box — uses fused geofence (MAVLink + sensor combined)
-  const effCol = LEVEL_COLORS[effLvl];
-  const sGeo = ST.sensorGeofence;
-  if (ok || effLvl > 0) {
-    $("threatLevel").textContent = LEVEL_NAMES[effLvl];
-    $("threatLevel").style.color = effCol;
-  } else {
-    $("threatLevel").textContent = "NO LINK";
-    $("threatLevel").style.color = "var(--muted)";
-  }
-  $("threatBox").style.borderColor = effLvl ? effCol : "#162636";
-  // Reasons: combine MAVLink + sensor reasons
-  let reasons = [];
-  if (g && g.reasons && g.reasons.length) reasons = reasons.concat(g.reasons);
-  if (sGeo && sGeo.reasons && sGeo.reasons.length) reasons = reasons.concat(sGeo.reasons.map(r => `[Sensor] ${r}`));
-  if (reasons.length) {
-    $("threatReason").textContent = reasons.slice(0, 3).join(" · ");
-  } else if (!ok && !hasSensorDet) {
-    $("threatReason").textContent = "No telemetry — waiting for MAVLink or sensor data.";
-  } else {
-    $("threatReason").textContent = "No target in protected airspace.";
-  }
-  const bestGeo = g || sGeo;
-  $("threatAction").textContent = bestGeo ? (bestGeo.recommended_action + (bestGeo.camera_confirmed ? "  ✔ camera-confirmed" : "")) : "Continue surveillance.";
 
-  // C2 view
-  $("c2Level").textContent = LEVEL_NAMES[effLvl]; $("c2Level").style.color = effCol;
-  $("c2StatusBadge").textContent = effLvl >= 3 ? "INTRUSION ALERT" : effLvl ? "TARGET UNDER WATCH" : "CLEAR PERIMETER";
-  $("c2StatusBadge").style.color = effCol;
-  $("c2Target").textContent = d ? `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)} · ${d.alt_rel.toFixed(0)} m AGL` : (sGeo && sGeo.level > 0 ? "Sensor-detected target (no MAVLink position)" : "—");
-  $("c2Action").textContent = bestGeo ? bestGeo.recommended_action : "Continue surveillance.";
+  // C2 view (placeholder — elements removed)
 
   // analytics
   ST.maxLevel = Math.max(ST.maxLevel, effLvl);
@@ -1304,7 +1261,8 @@ function onTelemetry(m) {
   $("statMavRate").textContent = ok ? (isCam ? `${m.rate_hz} Hz (cam)` : `${m.rate_hz} msg/s`) : m.link;
   $("statVehicle").textContent = m.sysid ? `sysid ${m.sysid} · ${m.autopilot} · ${m.armed ? "armed" : "disarmed"}` : "—";
   const mmStat = m.mmaud_status || {};
-  $("statMmaud").textContent = ST.mmaudAvailable ? `ACTIVE · ${mmStat.windows || 0} real windows · ${ST.dataMode || ""}` : "NOT LOADED";
+  const isReplayMode2 = ST.dataMode === "REPLAY" || ST.dataMode === "DATASET_REPLAY";
+  $("statMmaud").textContent = isReplayMode2 ? `REPLAY · tick ${(m.tick||0)+1}/${m.total_ticks||""} · ${m.flight||""}` : (ST.mmaudAvailable ? `ACTIVE · ${mmStat.windows || 0} windows · ${ST.dataMode || ""}` : "WAITING");
   // Fusion status display
   const fusionEl = $("fusionMode");
   if (fusionEl && ST.fusion && ST.fusion.detected) {
@@ -1318,7 +1276,7 @@ function onTelemetry(m) {
   if (effLvl < 3 && ST.lastLevel >= 3) $("alertBanner").classList.remove("show");
   ST.lastLevel = effLvl;
 
-  renderZoneList(); renderRadar(); renderLidarAudio(); renderMmaud(); renderAltChart(); renderFusion(); renderTargets(); renderC2Extra(); renderAnalyticsExtra(); renderEnv3d(); renderSensorCorrelation(); updateGeoOverlay();
+  renderZoneList(); renderRadar(); renderLidarAudio(); renderMmaud(); renderAltChart(); renderFusion(); renderC2Extra(); renderAnalyticsExtra(); renderEnv3d(); renderSensorCorrelation(); renderEvalStrip(); renderReliabilityStrip(); updateGeoOverlay();
   liveMap && liveMap.requestRender();
 }
 
@@ -1400,46 +1358,47 @@ function updateGeoOverlay() {
 }
 
 function renderZoneList() {
-  // Merge zone statuses from MAVLink geofence AND sensor geofence
   const mavRows = ST.geofence ? ST.geofence.zones : null;
   const senRows = ST.sensorGeofence ? ST.sensorGeofence.zones : null;
-  $("zoneList").innerHTML = ST.zones.map(z => {
+  const idMap = { buffer: "zoneBox-buffer", campus: "zoneBox-campus", nofly: "zoneBox-nofly" };
+  ST.zones.forEach(z => {
+    const boxId = idMap[z.id];
+    if (!boxId) return;
+    const box = $(boxId);
+    if (!box) return;
     const mr = mavRows && mavRows.find(x => x.id === z.id);
     const sr = senRows && senRows.find(x => x.id === z.id);
-    // Use whichever shows the drone inside, or fallback to MAVLink, then sensor
     const r = (mr && mr.inside) ? mr : (sr && sr.inside) ? sr : mr || sr;
     const col = z.color || KIND_COLORS[z.kind];
-    let state = "—", sc = "var(--muted)", src = "";
+    const statusEl = box.querySelector(".zb-status");
     if (r) {
       if (r.inside) {
-        state = "INSIDE";
-        sc = col;
-        src = (sr && sr.inside && !(mr && mr.inside)) ? " [sensor]" : "";
+        statusEl.textContent = "INSIDE";
+        statusEl.style.color = col;
+        box.classList.add("inside");
+        box.style.borderColor = col;
+      } else if (r.vertical === "ABOVE") {
+        statusEl.textContent = `ABOVE +${r.ceiling_margin_m.toFixed(0)}m`;
+        statusEl.style.color = "var(--amber)";
+        box.classList.remove("inside");
+        box.style.borderColor = "#1a3045";
+      } else {
+        statusEl.textContent = `${r.distance_m.toFixed(0)}m OUT`;
+        statusEl.style.color = "var(--green)";
+        box.classList.remove("inside");
+        box.style.borderColor = "#1a3045";
       }
-      else if (r.vertical === "ABOVE") { state = `ABOVE +${r.ceiling_margin_m.toFixed(0)} m`; sc = "var(--amber)"; }
-      else { state = `${r.distance_m.toFixed(0)} m OUT`; sc = "var(--green)"; }
+    } else {
+      statusEl.textContent = "—";
+      statusEl.style.color = "var(--muted)";
+      box.classList.remove("inside");
+      box.style.borderColor = "#1a3045";
     }
-    return `<div class="zone-row ${r && r.inside ? "in" : ""}"><span class="sw" style="background:${col};width:8px;height:26px"></span>
-      <div><div class="zn">${esc(z.name)}</div><div class="zd">${z.kind.toUpperCase()} · ${z.min_alt.toFixed(0)}–${z.max_alt.toFixed(0)} m AGL</div></div>
-      <div class="zs" style="color:${sc}">${state}${src}</div></div>`;
-  }).join("");
-  const t = ST.tel;
-  const sensorActive = ST.sensorGeofence && ST.sensorGeofence.level > 0;
-  if (t && _linkActive(t.link)) {
-    const srcTxt = t.link === "CAM" ? `Camera projection · ${t.camera && t.camera.drone_type || "?"} · ${t.rate_hz} Hz` : t.link === "SIM" ? `Sim flight path · ${t.rate_hz} Hz` : `MAVLink ${t.source} · ${t.rate_hz} msg/s · ${t.autopilot || ""} sysid ${t.sysid}`;
-    $("linkLine").textContent = srcTxt + (sensorActive ? " + sensor fusion active" : "");
-  } else if (sensorActive) {
-    $("linkLine").textContent = "Sensor detection active — geofence running on radar/LiDAR positions.";
-  } else {
-    $("linkLine").textContent = "MAVLink: waiting for telemetry on UDP 14445.";
-  }
-  const inside = (mavRows && mavRows.some(r => r.inside)) || (senRows && senRows.some(r => r.inside));
-  $("zoneTag").textContent = inside ? "TARGET INSIDE" : (sensorActive ? "SENSOR ACTIVE" : "ZONE MONITOR");
-  $("zoneTag").className = "small-tag " + (inside ? "bad" : sensorActive ? "warn" : "");
+  });
 }
 
 function renderRadar() {
-  const R = ((ST.site && ST.site.sensors || {}).radar || {}).range_m || 1000;
+  const R = ((ST.site && ST.site.sensors || {}).radar || {}).range_m || 40;
   const toXY = (rangeM, az, el) => { const g = rangeM * Math.cos((el || 0) * Math.PI / 180); const r = Math.min(1, g / R) * 92; return [100 + r * Math.sin(az * Math.PI / 180), 100 - r * Math.cos(az * Math.PI / 180)]; };
   let html = "";
   const rad = ST.sensors.radar;
@@ -1451,18 +1410,24 @@ function renderRadar() {
   }
   $("radarBlips").innerHTML = html;
   const tag = $("radarTag");
-  if (rad && rad.available) { tag.textContent = `LIVE · ${rad.detections.length} DET`; tag.className = "small-tag ok"; }
+  if (rad && (rad.available || rad.detected)) { tag.textContent = rad.detected ? `DETECTED · ${(rad.detections||[]).length} DET` : `SCANNING`; tag.className = "small-tag " + (rad.detected ? "ok" : "warn"); }
   else { tag.textContent = "NO MODEL OUTPUT"; tag.className = "small-tag warn"; $("radarNote").title = rad ? rad.message : ""; }
 }
 
 function renderLidarAudio() {
   const li = ST.sensors.lidar;
-  if (li && li.available) {
-    $("lidarTag").textContent = "LIVE"; $("lidarTag").className = "small-tag ok";
+  if (li && (li.available || li.detected)) {
+    $("lidarTag").textContent = li.detected ? "DETECTED" : "SCANNING"; $("lidarTag").className = "small-tag " + (li.detected ? "ok" : "warn");
     const near = (li.detections || []).reduce((m, d) => (!m || d.range < m.range) ? d : m, null);
     $("lidarValue").innerHTML = near ? `${near.range.toFixed(1)}<small>m</small>` : `—<small>m</small>`;
+    // Use real class_probs for bars instead of random
     const bars = $("lidarBars").children;
-    for (let i = 0; i < bars.length; i++) bars[i].style.height = near ? `${6 + Math.random() * 20}px` : "6px";
+    const probs = li.class_probs ? Object.values(li.class_probs) : [];
+    for (let i = 0; i < bars.length; i++) {
+      const p = probs[i % probs.length] || 0;
+      bars[i].style.height = near ? `${6 + p * 20}px` : "6px";
+      bars[i].style.background = li.detected ? "#00f2fe" : "#145366";
+    }
   } else {
     $("lidarTag").textContent = "NO MODEL OUTPUT"; $("lidarTag").className = "small-tag warn";
     $("lidarValue").innerHTML = `—<small>m</small>`;
@@ -1471,24 +1436,59 @@ function renderLidarAudio() {
   $("lidarSub").textContent = rel ? `LiDAR range · MAVLink slant ${rel.range_m.toFixed(0)} m` : "LiDAR measured range";
 
   const au = ST.sensors.audio;
-  let bars = "";
-  if (au && au.available) {
-    const det = (au.detections || []).find(d => d.drone);
-    $("audioTag").textContent = det ? `DRONE ${Math.round(det.confidence * 100)}%` : "LISTENING";
+  const isAudioOn = ST.sensorStates.audio !== false;
+  if (!window._ecgPhase) window._ecgPhase = 0;
+
+  if (isAudioOn && au && (au.available || au.detected)) {
+    const det = au.detected ? au : (au.detections || []).find(d => d.drone);
+    const conf = det ? (det.conf || det.confidence || 0) : 0;
+    $("audioTag").textContent = det ? `DRONE ${Math.round(conf * 100)}%` : "LISTENING";
     $("audioTag").className = "small-tag " + (det ? "bad" : "ok");
-    $("audioNote").textContent = det ? `Acoustic signature: ${det.label || "drone"}` : "No drone signature in current window.";
-    for (let i = 0; i < 40; i++) { const h = det ? 10 + Math.random() * 50 * det.confidence : 3 + Math.random() * 8; bars += `<rect x="${i * 8 + 1}" y="${70 - h}" width="6" height="${h}" fill="${det ? "#ff4757" : "#0a4358"}"/>`; }
+    const predType = au.pred || (det && det.label) || "";
+    $("audioNote").textContent = det ? `Acoustic signature: ${predType || "drone"} (${Math.round(conf*100)}%)` : "No drone signature in current window.";
+    for (let s = 0; s < 4; s++) {
+      window._ecgPhase = (window._ecgPhase + 1) % 20;
+      const ph = window._ecgPhase;
+      let v = 0;
+      if (conf > 0.05) {
+        if (ph === 3) v = conf * 0.3;
+        else if (ph === 7) v = -conf * 0.15;
+        else if (ph === 8) v = conf * 1.0;
+        else if (ph === 9) v = -conf * 0.25;
+        else if (ph === 13) v = conf * 0.2;
+      } else {
+        if (ph === 8) v = 0.04;
+        else if (ph === 9) v = -0.015;
+      }
+      v += (Math.random() - 0.5) * 0.008;
+      ST.audioHistory.push(v);
+    }
   } else {
-    $("audioTag").textContent = "NO MODEL OUTPUT"; $("audioTag").className = "small-tag warn";
-    $("audioNote").textContent = au ? au.message : "Audio not in MMAUD feed. Waiting for data/audio/audio_detections.json";
+    $("audioTag").textContent = isAudioOn ? "NO MODEL OUTPUT" : "OFF";
+    $("audioTag").className = "small-tag warn";
+    $("audioNote").textContent = !isAudioOn ? "Audio sensor disabled" : (au ? (au.message || "Audio no detection") : "Acoustic classifier active");
+    for (let s = 0; s < 4; s++) ST.audioHistory.push(0);
   }
-  $("audioBars").innerHTML = bars;
+  while (ST.audioHistory.length > 160) ST.audioHistory.shift();
+  const ecgEl = $("audioEcg");
+  if (ecgEl) {
+    const W = 320, H = 70, mid = H / 2, amp = mid - 4;
+    const hist = ST.audioHistory;
+    const pts = [];
+    const step = W / Math.max(hist.length - 1, 1);
+    for (let i = 0; i < hist.length; i++) {
+      pts.push(`${(i * step).toFixed(1)},${Math.max(2, Math.min(H - 2, mid - hist[i] * amp)).toFixed(1)}`);
+    }
+    ecgEl.setAttribute("points", pts.join(" "));
+    const lastAbs = hist.length > 0 ? Math.abs(hist[hist.length - 1]) : 0;
+    ecgEl.setAttribute("stroke", lastAbs > 0.03 ? "#ff4757" : "#00f2fe");
+    ecgEl.setAttribute("stroke-width", lastAbs > 0.03 ? "2" : "1.5");
+  }
 }
 
 function renderMmaud() {
   const mm = ST.mmaud;
   if (!mm) {
-    $("mmaudFusionPanel").style.display = "none";
     $("radarMmaudInfo").style.display = "none";
     $("lidarMmaudInfo").style.display = "none";
     return;
@@ -1506,7 +1506,6 @@ function renderMmaud() {
     $("radarProbs").innerHTML = "";
   }
 
-  // Show current drone type being replayed
   const droneTrue = mm.drone_true;
   if (droneTrue) {
     $("radarNote").textContent = `[${droneTrue}] ` + $("radarNote").textContent;
@@ -1526,40 +1525,6 @@ function renderMmaud() {
     renderProbBars("lidarProbs", lidarForProbs.class_probs);
   } else {
     $("lidarProbs").innerHTML = "";
-  }
-
-  // Bayesian Fusion panel (uses server-side fusion result)
-  const fus = ST.fusion;
-  $("mmaudFusionPanel").style.display = "block";
-  if (fus && fus.detected) {
-    $("fusionDetected").textContent = "DRONE DETECTED";
-    $("fusionDetected").style.color = "var(--red)";
-    $("fusionTag").textContent = `${fus.sensor_count} SENSORS`; $("fusionTag").className = "small-tag bad";
-    $("fusionMethodLabel").textContent = `${(fus.fusion_method || "bayesian").replace(/_/g, " ")} · λ=${fus.temporal_lambda || 0.8}`;
-    $("fusionSize").style.display = "none";
-    // Show Bayesian class posterior as probability bars
-    if (fus.class_posterior) {
-      renderProbBars("fusionProbs", fus.class_posterior);
-    }
-    // Show per-sensor breakdown
-    let bhtml = "";
-    if (fus.sensor_details) {
-      bhtml += `<div style="color:var(--teal);font-weight:700;margin-bottom:3px">Per-sensor contributions:</div>`;
-      for (const [sName, sd] of Object.entries(fus.sensor_details)) {
-        const acc = sd.val_acc != null ? ` · val_acc=${(sd.val_acc*100).toFixed(1)}%` : "";
-        bhtml += `<div style="color:var(--text)"><span style="color:var(--green)">●</span> <b>${sName}</b>: predicted <b style="color:#fff">${sd.predicted || "?"}</b> (${(sd.confidence*100).toFixed(0)}%) · σ=${sd.sigma}${acc}</div>`;
-      }
-    }
-    bhtml += `<div style="color:var(--muted);margin-top:3px">Contributing: ${fus.contributing_sensors.join(" + ")}</div>`;
-    $("fusionSensorBreakdown").innerHTML = bhtml;
-  } else {
-    $("fusionDetected").textContent = "NO DETECTION";
-    $("fusionDetected").style.color = "var(--muted)";
-    $("fusionTag").textContent = "CLEAR"; $("fusionTag").className = "small-tag";
-    $("fusionSize").style.display = "none";
-    $("fusionProbs").innerHTML = "";
-    $("fusionSensorBreakdown").innerHTML = "";
-    $("fusionMethodLabel").textContent = "Bayesian confusion-matrix fusion";
   }
 }
 
@@ -1598,222 +1563,87 @@ function renderAltChart() {
 }
 
 function renderFusion() {
-  const t = ST.tel || {}, s = ST.sensors || {};
-  const row = (name, src, status, ok, latest) => `<tr><td>${name}</td><td>${src}</td><td style="color:${ok ? "var(--green)" : "var(--amber)"}">${status}</td><td>${latest}</td></tr>`;
-
-  let sensorRows = "";
-  if (ST.mmaudAvailable && ST.mmaud) {
-    // MMAUD mode: show per-sensor status from MMAUD data
-    const mm = ST.mmaud;
-    const dtLabel = mm.drone_true ? ` [${mm.drone_true}]` : "";
-    const rScore = mm.radar && mm.radar.score != null ? ` ${(mm.radar.score*100).toFixed(0)}%` : "";
-    const aScore = mm.avia && mm.avia.score != null ? ` ${(mm.avia.score*100).toFixed(0)}%` : "";
-    const mScore = mm.mid360 && mm.mid360.score != null ? ` ${(mm.mid360.score*100).toFixed(0)}%` : "";
-    sensorRows =
-      row("RADAR", `MMAUD${dtLabel}`, mm.radar && mm.radar.detected ? `DETECTED${rScore}` : "SCANNING", !!(mm.radar && mm.radar.detected),
-        mm.radar && mm.radar.detected ? mm.radar.top_types.map(t => `${t.type} ${t.prob}%`).join(", ") : "—") +
-      row("AVIA (LiDAR↑)", `MMAUD${dtLabel}`, mm.avia && mm.avia.detected ? `DETECTED${aScore}` : "SCANNING", !!(mm.avia && mm.avia.detected),
-        mm.avia && mm.avia.detected ? (mm.avia.top_types || []).map(t => `${t.type} ${t.prob}%`).join(", ") || "detected" : "—") +
-      row("MID360 (LiDAR 360°)", `MMAUD${dtLabel}`, mm.mid360 && mm.mid360.detected ? `DETECTED${mScore}` : "SCANNING", !!(mm.mid360 && mm.mid360.detected),
-        mm.mid360 && mm.mid360.detected ? (mm.mid360.top_types || []).map(t => `${t.type} ${t.prob}%`).join(", ") || "detected" : "—") +
-      (function() { const au = s.audio; return au ? row("AUDIO (Acoustic)", au.available ? "real data" : "—", au.available ? `ACTIVE · ${au.detections ? au.detections.length : 0} det(s)` : "NO DATA", au.available, au.message || "—") : row("AUDIO", "—", "NO DATA", false, "—"); })() +
-      (ST.fusion && ST.fusion.detected ?
-        row("BAYESIAN FUSION", `${ST.fusion.sensor_count} sensors · ${(ST.fusion.fusion_method || "").replace(/_/g," ")}`, "TRACKING", true,
-          `<b>${ST.fusion.drone_type || "?"}</b> ${(ST.fusion.confidence * 100).toFixed(1)}% · [${ST.fusion.contributing_sensors.join("+")}]`) :
-        row("BAYESIAN FUSION", "confusion matrix engine", "NO TARGET", false, "—"));
-  } else {
-    // Legacy mode
-    const sens = n => s[n] ? row(n.toUpperCase(), `data/${n}/…json`, s[n].available ? "REPLAYING" : "NO MODEL OUTPUT", s[n].available, esc(s[n].message)) : "";
-    sensorRows = sens("radar") + sens("lidar") + sens("audio");
-  }
-
-  // Geofence status row
-  const sGeo = ST.sensorGeofence;
-  const geoRow = row("GEOFENCE", "zones + fusion",
-    sGeo ? `${sGeo.level_name} (sensor)` : (ST.geofence ? ST.geofence.level_name : "WAITING"),
-    !!(ST.geofence || sGeo),
-    sGeo && sGeo.reasons && sGeo.reasons.length ? sGeo.reasons[0] : (ST.geofence && ST.geofence.reasons && ST.geofence.reasons.length ? ST.geofence.reasons[0] : "—"));
-
-  $("fusionBody").innerHTML =
-    row("CAMERA (YOLO)", "detections JSON", ST.framesSeen ? "STREAMING" : "WAITING", !!ST.framesSeen, ST.prevCamDrone ? `drone ${ST.latestConf}%` : "no drone") +
-    row("POSITION", t.source || "udp :14445", t.link || "WAITING", _linkActive(t.link), t.drone ? `${t.drone.alt_rel.toFixed(0)} m AGL` : "—") +
-    sensorRows +
-    geoRow;
-
-  const nSources = 1 + (_linkActive(t.link) ? 1 : 0) +
-    (ST.mmaudAvailable ? (ST.mmaud ? [ST.mmaud.radar, ST.mmaud.avia, ST.mmaud.mid360].filter(s => s && s.detected).length : 0) :
-      ["radar", "lidar", "audio"].filter(k => s[k] && s[k].available).length);
-  $("fusionMode").textContent = ST.mmaudAvailable ? `MMAUD · ${nSources} SOURCES` : `${nSources} SOURCE${nSources > 1 ? "S" : ""} ACTIVE`;
-}
-
-function renderTargets() {
-  const t = ST.tel || {};
-  let rows = "";
-
-  // MAVLink target row
-  if (t.drone) {
-    const d = t.drone, lvl = ST.geofence ? ST.geofence.level : 0;
-    rows += `<tr><td>UAV-${t.sysid ?? "?"}</td><td>MAVLink</td><td>${d.lat.toFixed(6)}, ${d.lon.toFixed(6)}</td><td>${d.alt_rel.toFixed(1)} m</td><td>${d.groundspeed.toFixed(1)} m/s</td><td><span class="lvl-chip" style="color:${LEVEL_COLORS[lvl]}">${LEVEL_NAMES[lvl]}</span></td></tr>`;
-  }
-
-  // Legacy sensor detections (radar/lidar models)
-  ["radar", "lidar"].forEach(n => (ST.sensors[n] && ST.sensors[n].detections || []).forEach((x, i) => {
-    const sLvl = ST.sensorGeofence ? ST.sensorGeofence.level : 0;
-    rows += `<tr><td>${n.toUpperCase()}-${x.track_id ?? i + 1}</td><td>${n} model</td><td>${x.lat.toFixed(6)}, ${x.lon.toFixed(6)}</td><td>${x.alt.toFixed(1)} m</td><td>—</td><td><span class="lvl-chip" style="color:${LEVEL_COLORS[sLvl]}">${LEVEL_NAMES[sLvl]}</span> conf ${(x.confidence * 100).toFixed(0)}%</td></tr>`;
-  }));
-
-  // MMAUD sensor-detected targets
-  if (ST.mmaudAvailable && ST.mmaud) {
-    const mm = ST.mmaud;
-    const sLvl = ST.sensorGeofence ? ST.sensorGeofence.level : 0;
-    const sLvlChip = `<span class="lvl-chip" style="color:${LEVEL_COLORS[sLvl]}">${LEVEL_NAMES[sLvl]}</span>`;
-    if (mm.radar && mm.radar.detected && mm.radar.position) {
-      const p = mm.radar.position;
-      rows += `<tr><td>RADAR-MMAUD</td><td>MMAUD radar</td><td>${p.lat ? p.lat.toFixed(6) : "—"}, ${p.lon ? p.lon.toFixed(6) : "—"}</td><td>${p.alt ? p.alt.toFixed(1) : "?"} m</td><td>${p.range ? p.range.toFixed(0) + " m range" : "—"}</td><td>${sLvlChip} ${mm.radar.top_types ? mm.radar.top_types[0].type : ""}</td></tr>`;
-    }
-    if (mm.avia && mm.avia.detected && mm.avia.position) {
-      const p = mm.avia.position;
-      rows += `<tr><td>AVIA-MMAUD</td><td>MMAUD avia</td><td>${p.lat ? p.lat.toFixed(6) : "—"}, ${p.lon ? p.lon.toFixed(6) : "—"}</td><td>${p.alt ? p.alt.toFixed(1) : "?"} m</td><td>${p.range ? p.range.toFixed(0) + " m range" : "—"}</td><td>${sLvlChip}</td></tr>`;
-    }
-    if (mm.mid360 && mm.mid360.detected && mm.mid360.position) {
-      const p = mm.mid360.position;
-      rows += `<tr><td>MID360-MMAUD</td><td>MMAUD mid360</td><td>${p.lat ? p.lat.toFixed(6) : "—"}, ${p.lon ? p.lon.toFixed(6) : "—"}</td><td>${p.alt ? p.alt.toFixed(1) : "?"} m</td><td>${p.range ? p.range.toFixed(0) + " m range" : "—"}</td><td>${sLvlChip}</td></tr>`;
-    }
-  }
-
-  // Multi-sensor fusion target (server-side fusion engine)
+  const s = ST.sensors || {};
   const fus = ST.fusion;
-  if (fus && fus.detected && fus.position) {
-    const fp = fus.position;
-    const sLvl = ST.sensorGeofence ? ST.sensorGeofence.level : 0;
-    rows += `<tr style="background:#0a1e2e"><td style="color:var(--green);font-weight:800">FUSED-TRK-${fus.track_id}</td><td style="color:var(--green)">${fus.contributing_sensors.join("+")}</td><td>${fp.lat.toFixed(6)}, ${fp.lon.toFixed(6)}</td><td>${fp.alt.toFixed(1)} m</td><td>—</td><td><span class="lvl-chip" style="color:${LEVEL_COLORS[sLvl]}">${LEVEL_NAMES[sLvl]}</span> <b>${fus.drone_type || "?"}</b> ${(fus.confidence * 100).toFixed(0)}%</td></tr>`;
+  const sensorDefs = [
+    { key: "camera", label: "Camera" },
+    { key: "audio",  label: "Audio" },
+    { key: "lidar",  label: "LiDAR" },
+    { key: "radar",  label: "Radar" }
+  ];
+  const allOff = sensorDefs.every(d => ST.sensorStates && ST.sensorStates[d.key] === false);
+  const container = $("fusionSensorCards");
+  if (!container) return;
+
+  let cardsHtml = "";
+  sensorDefs.forEach(def => {
+    const sd = s[def.key];
+    const isOn = !ST.sensorStates || ST.sensorStates[def.key] !== false;
+    const detected = sd && sd.detected;
+    const score = sd && sd.conf != null ? (sd.conf * 100).toFixed(0) + "%" : "—";
+    const contributing = fus && fus.contributing_sensors && fus.contributing_sensors.includes(def.key);
+    const statusColor = !isOn ? "var(--muted)" : detected ? "var(--green)" : "var(--amber)";
+    const statusText = !isOn ? "OFF" : detected ? "DETECTED" : "SCANNING";
+    const contribText = !isOn ? "NOT CONTRIBUTING" : contributing ? "CONTRIBUTING" : "NOT CONTRIBUTING";
+    const contribColor = contributing && isOn ? "var(--green)" : "var(--muted)";
+    const cardOpacity = isOn ? "1" : "0.45";
+
+    cardsHtml += `<div class="card" style="opacity:${cardOpacity}">
+      <div class="card-head">
+        <div class="card-title">${def.label}</div>
+        <span class="small-tag ${isOn ? (detected ? 'ok' : '') : 'warn'}">${isOn ? "ON" : "OFF"}</span>
+      </div>
+      <div style="padding:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.5px">DETECTION STATUS</span>
+          <span style="font-size:12px;font-weight:700;color:${statusColor}">${statusText}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.5px">DETECTION SCORE</span>
+          <span style="font-size:16px;font-weight:800;font-family:monospace;color:${detected && isOn ? 'var(--teal)' : 'var(--muted)'}">${isOn ? score : "—"}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.5px">CONTRIBUTION</span>
+          <span style="font-size:10px;font-weight:700;color:${contribColor}">${contribText}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = cardsHtml;
+
+  const overallEl = $("fusionOverallBody");
+  const modeTag = $("fusionMode");
+  if (allOff) {
+    overallEl.innerHTML = '<div style="color:var(--amber);font-weight:700;text-align:center;padding:16px">ALL SENSORS DISABLED — No fusion score available</div>';
+    if (modeTag) modeTag.textContent = "DISABLED";
+    return;
   }
-
-  if (!rows) rows = `<tr><td colspan="6" style="text-align:center;color:var(--dim)">No targets detected</td></tr>`;
-  $("targetsBody").innerHTML = rows;
-}
-
-// ============================================ sensor correlation (Sensor Fusion screen) ==
-function renderSensorCorrelation() {
-  const mm = ST.mmaud;
-  const camType = ST.lastFrame ? ST.lastFrame.drone_type : null;
-
-  // Classification Correlation
-  const corrEl = $("classCorrelation");
-  const corrTag = $("corrTag");
-  if (mm && camType) {
-    const sensors = [];
-    if (mm.radar && mm.radar.detected && mm.radar.top_types) sensors.push({ name: "Radar", types: mm.radar.top_types, probs: mm.radar.class_probs, score: mm.radar.score });
-    if (mm.avia && mm.avia.detected && mm.avia.top_types) sensors.push({ name: "Avia LiDAR", types: mm.avia.top_types, probs: mm.avia.class_probs, score: mm.avia.score });
-    if (mm.mid360 && mm.mid360.detected && mm.mid360.top_types) sensors.push({ name: "Mid360 LiDAR", types: mm.mid360.top_types, probs: mm.mid360.class_probs, score: mm.mid360.score });
-    // Audio from sensor data
-    const audioSens = ST.sensors && ST.sensors.audio;
-    if (audioSens && audioSens.available && audioSens.detections && audioSens.detections.length) {
-      const ad = audioSens.detections[0];
-      if (ad.label) sensors.push({ name: "Audio", types: [{type: ad.label, prob: Math.round((ad.confidence||0)*100)}], probs: {}, score: ad.confidence });
-    }
-    // Bayesian fusion posterior
-    const fus2 = ST.fusion;
-    if (fus2 && fus2.detected && fus2.class_posterior) {
-      const sorted = Object.entries(fus2.class_posterior).sort((a,b) => b[1]-a[1]);
-      const topTypes = sorted.map(([k,v]) => ({type: k, prob: Math.round(v*100)}));
-      sensors.push({ name: "Bayesian Fusion", types: topTypes, probs: fus2.class_posterior, isFused: true });
-    }
-
-    const cameraToMm = { Avata: "Avata", M300: "M300", Mavic_2: "Mavic2", Mavic_3: "Mavic3", Phantom_4: "Pham4" };
-    const expectedMm = cameraToMm[camType] || camType;
-    const droneTrue = mm.drone_true || expectedMm;
-
-    let html = `<div style="margin-bottom:8px"><b style="color:var(--teal)">Camera feed:</b> <span style="color:#fff;font-weight:700">${esc(camType)}</span> <span style="color:var(--muted)">· MMAUD ground truth: <b style="color:var(--green)">${esc(droneTrue)}</b> · win ${mm.window_index != null ? mm.window_index : "?"}/${mm.total_windows || "?"}</span></div>`;
-    let matchCount = 0, totalSensors = 0;
-    sensors.forEach(s => {
-      const topType = s.types[0];
-      const isMatch = topType && topType.type === expectedMm;
-      if (!s.isFused && isMatch) matchCount++;
-      if (!s.isFused) totalSensors++;
-      const matchCol = isMatch ? "var(--green)" : "var(--red)";
-      const matchIcon = isMatch ? "✔" : "✘";
-      const fusedStyle = s.isFused ? "font-weight:800;border-top:1px solid rgba(0,242,254,0.2);padding-top:4px;margin-top:4px;" : "";
-      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;${fusedStyle}">
-        <span style="width:100px;color:${s.isFused ? "var(--teal)" : "var(--muted)"}">${s.name}:</span>
-        <span style="color:${matchCol};font-weight:700">${matchIcon} ${topType ? topType.type : "—"} ${topType ? topType.prob + "%" : ""}</span>
-        ${s.types.length > 1 ? `<span style="color:var(--muted);font-size:10px">(2nd: ${s.types[1].type} ${s.types[1].prob}%)</span>` : ""}
+  if (fus && fus.detected) {
+    const conf = (fus.confidence * 100).toFixed(1);
+    const confColor = fus.confidence > 0.7 ? "var(--green)" : fus.confidence > 0.4 ? "var(--amber)" : "var(--red)";
+    overallEl.innerHTML = `
+      <div style="text-align:center;margin-bottom:10px">
+        <div style="font-size:36px;font-weight:900;font-family:monospace;color:${confColor}">${conf}%</div>
+        <div style="font-size:11px;color:var(--muted)">Fusion Confidence</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:16px;font-size:11px">
+        <div><span style="color:var(--muted)">Type:</span> <b style="color:#fff">${fus.drone_type || "unknown"}</b></div>
+        <div><span style="color:var(--muted)">Sensors:</span> <b style="color:var(--teal)">${fus.contributing_sensors ? fus.contributing_sensors.join(" + ") : "—"}</b></div>
+        <div><span style="color:var(--muted)">Track:</span> <b style="color:var(--green)">#${fus.track_id || "—"}</b></div>
       </div>`;
-    });
-    if (totalSensors) {
-      const accuracy = Math.round(matchCount / totalSensors * 100);
-      html += `<div style="margin-top:8px;padding:6px 10px;background:rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.1);border:1px solid rgba(${accuracy > 60 ? "57,217,138" : "255,71,87"},0.3);border-radius:4px;font-weight:700;color:${accuracy > 60 ? "var(--green)" : "var(--red)"}">Classification agreement: ${matchCount}/${totalSensors} sensors match ground truth (${accuracy}%)</div>`;
-      corrTag.textContent = `${accuracy}% MATCH`;
-      corrTag.className = "small-tag " + (accuracy > 60 ? "ok" : "warn");
-    }
-    corrEl.innerHTML = html;
-  } else if (camType) {
-    corrEl.innerHTML = `<div>Camera: <b style="color:#fff">${esc(camType)}</b></div><div style="color:var(--muted);margin-top:4px">Waiting for MMAUD sensor classifications…</div>`;
-    corrTag.textContent = "WAITING"; corrTag.className = "small-tag";
-  }
-
-  // Sensor Position Correlation
-  const posEl = $("sensorPosCorr");
-  if (mm) {
-    let html = "";
-    const positions = [];
-    if (mm.radar && mm.radar.detected && mm.radar.position && mm.radar.position.lat) positions.push({ name: "Radar", ...mm.radar.position });
-    if (mm.avia && mm.avia.detected && mm.avia.position && mm.avia.position.lat) positions.push({ name: "Avia", ...mm.avia.position });
-    if (mm.mid360 && mm.mid360.detected && mm.mid360.position && mm.mid360.position.lat) positions.push({ name: "Mid360", ...mm.mid360.position });
-    if (mm.fusion && mm.fusion.detected && mm.fusion.position && mm.fusion.position.lat) positions.push({ name: "MMAUD Fusion", ...mm.fusion.position });
-
-    // Add Bayesian inverse-variance fusion position
-    const fus = ST.fusion;
-    if (fus && fus.detected && fus.position) {
-      positions.push({ name: "Bayesian (1/σ² fused)", ...fus.position, isFused: true });
-    }
-
-    if (positions.length >= 2) {
-      html += `<table class="full-event-table" style="margin-bottom:8px"><thead><tr><th>Sensor</th><th>Lat</th><th>Lon</th><th>Alt m</th><th>Range m</th></tr></thead><tbody>`;
-      positions.forEach(p => {
-        const style = p.isFused ? 'color:var(--green);font-weight:800' : 'color:var(--teal)';
-        html += `<tr><td style="${style}">${p.name}</td><td>${p.lat.toFixed(6)}</td><td>${p.lon.toFixed(6)}</td><td>${(p.alt || 0).toFixed(1)}</td><td>${p.range ? p.range.toFixed(0) : "—"}</td></tr>`;
-      });
-      html += `</tbody></table>`;
-      const rawPos = positions.filter(p => !p.isFused);
-      if (rawPos.length >= 2) {
-        const lats = rawPos.map(p => p.lat), lons = rawPos.map(p => p.lon);
-        const latSpread = (Math.max(...lats) - Math.min(...lats)) * 111320;
-        const lonSpread = (Math.max(...lons) - Math.min(...lons)) * 111320 * Math.cos(lats[0] * Math.PI / 180);
-        const spread = Math.sqrt(latSpread * latSpread + lonSpread * lonSpread);
-        const tight = spread < 50;
-        html += `<div style="color:${tight ? "var(--green)" : "var(--amber)"};font-weight:700">Position spread: ${spread.toFixed(1)} m ${tight ? "· TIGHT CORRELATION" : "· MODERATE SPREAD"}</div>`;
-      }
-    } else if (positions.length === 1) {
-      html = `<div>Only <b>${positions[0].name}</b> reporting position: ${positions[0].lat.toFixed(6)}, ${positions[0].lon.toFixed(6)} at ${(positions[0].alt || 0).toFixed(1)} m</div>`;
-    } else {
-      html = `<div style="color:var(--muted)">No sensor positions available in current window.</div>`;
-    }
-
-    // Bayesian fusion engine summary
-    if (fus && fus.detected) {
-      html += `<div style="margin-top:8px;padding:8px 10px;background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.2);border-radius:4px">`;
-      html += `<div style="font-weight:800;color:var(--teal);margin-bottom:4px">Bayesian Confusion-Matrix Fusion</div>`;
-      html += `<div style="font-size:11px">Track #${fus.track_id} · <b style="color:#fff;font-size:12px">${fus.drone_type || "unknown"}</b> · ${(fus.confidence * 100).toFixed(1)}% posterior confidence</div>`;
-      html += `<div style="font-size:10px;color:var(--muted)">Method: ${(fus.fusion_method||"").replace(/_/g," ")} · λ=${fus.temporal_lambda||0.8}</div>`;
-      // Per-sensor contribution breakdown
-      if (fus.sensor_details) {
-        html += `<div style="margin-top:6px;font-size:10px">`;
-        for (const [sName, sd] of Object.entries(fus.sensor_details)) {
-          const accStr = sd.val_acc != null ? ` · validated ${(sd.val_acc*100).toFixed(1)}%` : "";
-          html += `<div style="margin-bottom:2px"><span style="color:var(--green)">■</span> <b>${sName}</b>: → <span style="color:#fff">${sd.predicted||"?"}</span> (${(sd.confidence*100).toFixed(0)}%) · σ=${sd.sigma}m${accStr}</div>`;
-        }
-        html += `</div>`;
-      }
-      // Posterior distribution
-      if (fus.class_posterior) {
-        html += `<div style="margin-top:6px;font-size:9px;color:var(--muted)">Posterior: ${Object.entries(fus.class_posterior).map(([k,v]) => `${k}: ${(v*100).toFixed(1)}%`).join(" · ")}</div>`;
-      }
-      html += `</div>`;
-    }
-    posEl.innerHTML = html;
+    if (modeTag) { modeTag.textContent = "TRACKING"; modeTag.className = "small-tag ok"; }
+  } else {
+    overallEl.innerHTML = '<div style="color:var(--muted);text-align:center;padding:16px">No target detected — awaiting sensor data</div>';
+    if (modeTag) { modeTag.textContent = "SCANNING"; modeTag.className = "small-tag"; }
   }
 }
+
+function renderEvalStrip() { }
+
+function renderReliabilityStrip() { }
+
+// ============================================ sensor correlation (removed) ==
+function renderSensorCorrelation() { }
 
 // ============================================ C2 extra fields ==
 function renderC2Extra() {
@@ -1857,10 +1687,10 @@ function renderC2Extra() {
   if (mm && camType) {
     const cameraToMm = { Avata: "Avata", M300: "M300", Mavic_2: "Mavic2", Mavic_3: "Mavic3", Phantom_4: "Pham4" };
     const expectedMm = cameraToMm[camType] || camType;
-    const radarMatch = mm.radar && mm.radar.detected && mm.radar.top_types && mm.radar.top_types[0].type === expectedMm;
+    const radarMatch = mm.radar && mm.radar.detected && mm.radar.top_types && mm.radar.top_types[0] && mm.radar.top_types[0].type === expectedMm;
     const sensorPos = _bestSensorPos({ mmaud: mm });
     let html = `<div>Camera → <b style="color:#fff">${esc(camType)}</b></div>`;
-    html += `<div>Radar class → <span style="color:${radarMatch ? "var(--green)" : "var(--red)"}">${radarMatch ? "✔ MATCH" : "✘ MISMATCH"} (${mm.radar && mm.radar.top_types ? mm.radar.top_types[0].type : "?"})</span></div>`;
+    html += `<div>Radar class → <span style="color:${radarMatch ? "var(--green)" : "var(--red)"}">${radarMatch ? "✔ MATCH" : "✘ MISMATCH"} (${mm.radar && mm.radar.top_types && mm.radar.top_types[0] ? mm.radar.top_types[0].type : "?"})</span></div>`;
     html += `<div>Sensor position → ${sensorPos ? `<span style="color:var(--green)">TRACKING (${sensorPos[2].toFixed(0)} m AGL)</span>` : '<span style="color:var(--muted)">NO FIX</span>'}</div>`;
     html += `<div>Geofence sources → MAVLink ${ST.geofence ? "✔" : "✘"} · Sensor ${sGeo && sGeo.level > 0 ? "✔" : "✘"}</div>`;
     corrEl.innerHTML = html;
@@ -1914,155 +1744,26 @@ function renderAnalyticsExtra() {
   }
 }
 
-// ============================================ 3D environment view ==
 function renderEnv3d() {
-  const cv = $("env3dCanvas"); if (!cv || !cv.offsetWidth) return;
-  const dpr = window.devicePixelRatio || 1, W = cv.offsetWidth, H = cv.offsetHeight;
-  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-
-  // Isometric projection helpers
-  const maxAlt = 200;
-  const cx = W / 2, cy = H * 0.75;
-  const scale = Math.min(W, H) / 500;
-  const iso = (x, y, z) => {
-    const sx = (x - y) * 0.866 * scale;
-    const sy = (x + y) * 0.5 * scale - z * scale * 1.5;
-    return [cx + sx, cy + sy];
-  };
-
-  // Draw ground grid
-  ctx.strokeStyle = "#0a1a28"; ctx.lineWidth = 0.5;
-  for (let i = -4; i <= 4; i++) {
-    let [x1, y1] = iso(i * 30, -120, 0); let [x2, y2] = iso(i * 30, 120, 0);
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    [x1, y1] = iso(-120, i * 30, 0); [x2, y2] = iso(120, i * 30, 0);
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  }
-
-  // Draw zone volumes (extruded)
-  const zoneData = [
-    { name: "Buffer", col: "#ffa502", min: 0, max: 120, r: 100 },
-    { name: "Restricted", col: "#ff4757", min: 0, max: 120, r: 60 },
-    { name: "Critical", col: "#c039ff", min: 0, max: 80, r: 30 }
-  ];
-  // Use actual zone data if available
-  if (ST.zones.length >= 3) {
-    ST.zones.forEach((z, i) => {
-      if (i < zoneData.length) {
-        zoneData[i].name = z.name.split(" ")[0];
-        zoneData[i].col = z.color || KIND_COLORS[z.kind];
-        zoneData[i].min = z.min_alt;
-        zoneData[i].max = z.max_alt;
-      }
-    });
-  }
-
-  zoneData.forEach(z => {
-    const hMin = z.min / maxAlt * 80, hMax = z.max / maxAlt * 80;
-    const corners = [[-z.r, -z.r], [z.r, -z.r], [z.r, z.r], [-z.r, z.r]];
-    // Draw floor
-    ctx.beginPath();
-    corners.forEach((c, i) => { const [px, py] = iso(c[0], c[1], hMin); i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
-    ctx.closePath(); ctx.fillStyle = z.col + "08"; ctx.fill(); ctx.strokeStyle = z.col + "40"; ctx.lineWidth = 1; ctx.stroke();
-    // Draw ceiling
-    ctx.beginPath();
-    corners.forEach((c, i) => { const [px, py] = iso(c[0], c[1], hMax); i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
-    ctx.closePath(); ctx.fillStyle = z.col + "12"; ctx.fill(); ctx.strokeStyle = z.col + "60"; ctx.lineWidth = 1; ctx.stroke();
-    // Draw vertical edges
-    ctx.setLineDash([3, 3]); ctx.strokeStyle = z.col + "30";
-    corners.forEach(c => {
-      const [bx, by] = iso(c[0], c[1], hMin); const [tx, ty] = iso(c[0], c[1], hMax);
-      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx, ty); ctx.stroke();
-    });
-    ctx.setLineDash([]);
-    // Label
-    const [lx, ly] = iso(z.r + 5, -z.r, hMax);
-    ctx.fillStyle = z.col; ctx.font = "bold 9px Segoe UI"; ctx.fillText(`${z.name} (${z.max}m)`, lx, ly);
-  });
-
-  // Draw sensor mast
-  const [mx, my] = iso(0, 0, 0); const [mtx, mty] = iso(0, 0, 10);
-  ctx.strokeStyle = "#00f2fe"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mtx, mty); ctx.stroke();
-  ctx.fillStyle = "#00f2fe"; ctx.beginPath(); ctx.arc(mtx, mty, 4, 0, Math.PI * 2); ctx.fill();
-
-  // Draw drone if we have sensor position
-  const sensorPos = ST.sensorTrack.length ? ST.sensorTrack[ST.sensorTrack.length - 1] : null;
-  const sLvl = ST.sensorGeofence ? ST.sensorGeofence.level : 0;
-  if (sensorPos) {
-    // Convert lat/lon offset to approximate meters from mast
-    const mastLat = ST.site && ST.site.sensor_site ? ST.site.sensor_site.lat : 33.6555;
-    const mastLon = ST.site && ST.site.sensor_site ? ST.site.sensor_site.lon : 73.0174;
-    const dx = (sensorPos[1] - mastLon) * 111320 * Math.cos(mastLat * Math.PI / 180);
-    const dy = (sensorPos[0] - mastLat) * 111320;
-    const dz = sensorPos[2] / maxAlt * 80;
-    const clampedX = Math.max(-110, Math.min(110, dx / 3));
-    const clampedY = Math.max(-110, Math.min(110, dy / 3));
-    const [drx, dry] = iso(clampedX, clampedY, dz);
-    const col = LEVEL_COLORS[sLvl];
-    // Vertical line to ground
-    const [grx, gry] = iso(clampedX, clampedY, 0);
-    ctx.setLineDash([2, 2]); ctx.strokeStyle = col + "60"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(grx, gry); ctx.lineTo(drx, dry); ctx.stroke(); ctx.setLineDash([]);
-    // Drone icon
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(drx, dry - 8); ctx.lineTo(drx + 7, dry); ctx.lineTo(drx, dry + 4); ctx.lineTo(drx - 7, dry); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
-    // Label
-    ctx.fillStyle = col; ctx.font = "bold 10px Segoe UI";
-    const droneLabel = ST.lastFrame && ST.lastFrame.drone_type ? ST.lastFrame.drone_type : "TARGET";
-    ctx.fillText(`${droneLabel} · ${sensorPos[2].toFixed(0)}m AGL`, drx + 12, dry - 4);
-    ctx.fillStyle = "#fff"; ctx.font = "9px Segoe UI";
-    ctx.fillText(`${LEVEL_NAMES[sLvl]}`, drx + 12, dry + 8);
-  }
-
-  // Altitude bar (right panel)
-  const barEl = $("env3dAltBar");
-  if (barEl) {
-    const droneAlt = sensorPos ? sensorPos[2] : (ST.tel && ST.tel.drone ? ST.tel.drone.alt_rel : null);
-    const barMax = Math.max(150, ...ST.zones.map(z => z.max_alt));
-    let barHtml = "";
-    // Zone bands
-    ST.zones.forEach(z => {
-      const col = z.color || KIND_COLORS[z.kind];
-      const bottom = z.min_alt / barMax * 100;
-      const height = (z.max_alt - z.min_alt) / barMax * 100;
-      barHtml += `<div style="position:absolute;bottom:${bottom}%;height:${height}%;left:0;right:0;background:${col}10;border-top:1px solid ${col}60;border-bottom:1px solid ${col}30" title="${z.name}">
-        <span style="position:absolute;right:4px;top:2px;font-size:8px;color:${col}">${z.name.split(" ")[0]} ${z.max_alt}m</span></div>`;
-    });
-    // Drone altitude marker
-    if (droneAlt !== null && droneAlt !== undefined) {
-      const pct = droneAlt / barMax * 100;
-      barHtml += `<div style="position:absolute;bottom:${pct}%;left:0;right:0;height:2px;background:${LEVEL_COLORS[sLvl]};box-shadow:0 0 8px ${LEVEL_COLORS[sLvl]}"></div>`;
-      barHtml += `<div style="position:absolute;bottom:${pct}%;left:4px;font-size:10px;font-weight:700;color:${LEVEL_COLORS[sLvl]};transform:translateY(50%)">▶ ${droneAlt.toFixed(0)}m</div>`;
-    }
-    barEl.innerHTML = barHtml;
-
-    // Info text
-    $("env3dAlt").textContent = droneAlt !== null && droneAlt !== undefined ? `${droneAlt.toFixed(1)} m AGL` : "—";
-    $("env3dCeilings").textContent = ST.zones.map(z => `${z.name.split(" ")[0]}: ${z.max_alt}m`).join(" · ") || "—";
-    if (droneAlt !== null && droneAlt !== undefined && ST.zones.length) {
-      const insideZone = ST.zones.find(z => droneAlt >= z.min_alt && droneAlt <= z.max_alt);
-      if (insideZone) {
-        $("env3dClearance").textContent = `INSIDE ${insideZone.name} (${(insideZone.max_alt - droneAlt).toFixed(0)}m to ceiling)`;
-        $("env3dClearance").style.color = LEVEL_COLORS[sLvl];
-      } else {
-        const nearest = ST.zones.reduce((best, z) => {
-          const d = droneAlt < z.min_alt ? z.min_alt - droneAlt : droneAlt - z.max_alt;
-          return !best || d < best.d ? { d, z } : best;
-        }, null);
-        $("env3dClearance").textContent = nearest ? `${nearest.d.toFixed(0)}m ${droneAlt > nearest.z.max_alt ? "above" : "below"} ${nearest.z.name}` : "—";
-        $("env3dClearance").style.color = "var(--green)";
-      }
-    }
-    const sensorRange = sensorPos && ST.site && ST.site.sensor_site ?
-      Math.sqrt(Math.pow((sensorPos[0] - ST.site.sensor_site.lat) * 111320, 2) + Math.pow((sensorPos[1] - ST.site.sensor_site.lon) * 111320 * Math.cos(ST.site.sensor_site.lat * Math.PI / 180), 2)).toFixed(0) : null;
-    $("env3dRange").textContent = sensorRange ? `${sensorRange} m from mast` : "—";
-  }
+  // 3D view is a placeholder — no rendering needed
 }
 
 // ========================================================== events ==
+const ALERT_KINDS = new Set(["ZONE_ENTER", "ZONE_EXIT", "LEVEL_CHANGE", "DETECTION", "TRACK_LOST"]);
+let eventFilter = "all";
+
+function filterEvents(mode) {
+  eventFilter = mode;
+  $("filterAll").className = "btn-sm" + (mode === "all" ? " primary" : "");
+  $("filterAlerts").className = "btn-sm" + (mode === "alert" ? " primary" : "");
+  $("filterActivity").className = "btn-sm" + (mode === "activity" ? " primary" : "");
+  const rows = $("fullEventTableBody").querySelectorAll("tr[data-category]");
+  rows.forEach(r => {
+    if (mode === "all") r.style.display = "";
+    else r.style.display = r.dataset.category === mode ? "" : "none";
+  });
+}
+
 function onEvent(e, live) {
   ST.allEvents.unshift(e);
   if (ST.allEvents.length > 500) ST.allEvents.pop();
@@ -2072,13 +1773,19 @@ function onEvent(e, live) {
   const tbody = $("fullEventTableBody");
   if (ST.allEvents.length === 1) tbody.innerHTML = "";
   const row = document.createElement("tr");
+  const category = e.category || (ALERT_KINDS.has(e.kind) ? "alert" : "activity");
+  row.dataset.category = category;
+  if (eventFilter !== "all" && category !== eventFilter) row.style.display = "none";
   const when = new Date((e.ts || Date.now() / 1000) * 1000).toLocaleTimeString();
   const droneType = e.drone_type || "";
   const conf = e.confidence != null ? `${(e.confidence * 100).toFixed(0)}%` : "";
   const sensors = (e.contributing_sensors || "").split(",").filter(Boolean).join(", ") || (e.source || "").toUpperCase();
   const loc = (e.lat != null && e.lon != null) ? `${e.lat.toFixed(5)}, ${e.lon.toFixed(5)}` : "";
   const altStr = e.alt != null ? ` · ${e.alt.toFixed(0)}m` : "";
-  row.innerHTML = `<td>${when}</td><td style="color:var(--teal)">${esc((e.source || "").toUpperCase())}</td><td>${esc(e.kind)}</td>
+  const catBadge = category === "alert"
+    ? `<span style="color:var(--red);font-size:8px;font-weight:800;margin-left:4px">ALERT</span>`
+    : `<span style="color:var(--muted);font-size:8px;margin-left:4px">activity</span>`;
+  row.innerHTML = `<td>${when}</td><td style="color:var(--teal)">${esc((e.source || "").toUpperCase())}</td><td>${esc(e.kind)}${catBadge}</td>
     <td style="color:var(--teal);font-weight:700">${esc(droneType)}</td>
     <td style="font-weight:700;color:${conf && parseFloat(conf)>=70 ? 'var(--green)' : conf ? 'var(--amber)' : 'var(--muted)'}">${conf || "—"}</td>
     <td><span class="lvl-chip" style="color:${LEVEL_COLORS[lvl]}">${esc(e.level_name || LEVEL_NAMES[lvl])}</span></td>
@@ -2087,12 +1794,19 @@ function onEvent(e, live) {
     <td style="font-family:inherit">${esc(e.message)}</td>`;
   tbody.insertBefore(row, tbody.firstChild);
   while (tbody.children.length > 500) tbody.removeChild(tbody.lastChild);
-  const alerts = ST.allEvents.filter(x => (x.level || 0) >= 2).length;
-  $("alertNavCount").textContent = alerts;
-  $("fullAlertCount").textContent = `${ST.allEvents.length} EVENTS · ${alerts} ALERTS`;
+  const alertCount = ST.allEvents.filter(x => ALERT_KINDS.has(x.kind)).length;
+  const activityCount = ST.allEvents.length - alertCount;
+  $("alertNavCount").textContent = alertCount;
+  $("fullAlertCount").textContent = `${alertCount} ALERTS · ${activityCount} ACTIVITY`;
+  // Update horizontal alert strip with recent real alerts (runs for both live and historical)
+  if (ALERT_KINDS.has(e.kind)) {
+    ST.recentAlerts.unshift(e);
+    if (ST.recentAlerts.length > 8) ST.recentAlerts.pop();
+    renderAlertStrip();
+  }
   if (!live) return;
   const logMsg = droneType ? `[${droneType}] ${e.message}` : e.message;
-  addLog(logMsg, lvl >= 3 ? "drone" : lvl === 2 ? "warn" : (e.kind === "ZONE_EXIT" || e.kind === "TRACK_LOST" ? "clear" : "system"));
+  addLog(logMsg, lvl >= 3 ? "drone" : lvl === 2 ? "warn" : (e.kind === "ZONE_EXIT" || e.kind === "TRACK_LOST" ? "clear" : (e.kind === "REPLAY_DONE" || e.kind === "REPLAY_START" || e.kind === "REPLAY_STOP" ? "system" : "system")));
   if ((e.kind === "ZONE_ENTER" || e.kind === "LEVEL_CHANGE") && lvl >= 3) {
     const bannerText = droneType ? `${LEVEL_NAMES[lvl]} · ${droneType} · ${e.message}` : `${LEVEL_NAMES[lvl]} · ${e.message}`;
     $("alertBanner").textContent = bannerText;
@@ -2103,6 +1817,17 @@ function onEvent(e, live) {
   if (e.kind === "DETECTION" && live) {
     toast(`New detection: ${droneType || "drone"} by ${sensors} (${conf || "?"})`);
   }
+}
+function renderAlertStrip() {
+  const strip = $("alertStrip");
+  if (!strip) return;
+  strip.innerHTML = ST.recentAlerts.map(e => {
+    const lvl = e.level || 0;
+    const col = LEVEL_COLORS[lvl] || "var(--muted)";
+    const when = new Date((e.ts || Date.now() / 1000) * 1000).toLocaleTimeString();
+    const droneType = e.drone_type ? ` · ${e.drone_type}` : "";
+    return `<div class="alert-chip" style="border-color:${col}"><span class="ac-dot" style="background:${col}"></span><span>${esc(e.kind)}${droneType}</span><span class="ac-time">${when}</span></div>`;
+  }).join("");
 }
 async function operatorAction(action) {
   try { await api("POST", "/api/operator-action", { action }); toast(`Logged: ${action}`); }
@@ -2196,8 +1921,15 @@ function importPlan(input) {
   const f = input.files[0]; if (!f) return;
   f.text().then(async txt => {
     let plan; try { plan = JSON.parse(txt); } catch (_) { toast("Not a valid JSON .plan file"); return; }
-    try { const r = await api("PUT", "/api/mission", plan); ST.mission = r.mission; loadPlannerMission(); toast(`Imported ${f.name}`); }
-    catch (e) { toast(`Import failed: ${e.message}`, 4000); }
+    // Send via WebSocket for no-fly zone validation
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: "upload_mission", plan: plan }));
+      toast(`Validating mission from ${f.name}…`);
+    } else {
+      // Fallback to REST API
+      try { const r = await api("PUT", "/api/mission", plan); ST.mission = r.mission; loadPlannerMission(); toast(`Imported ${f.name}`); }
+      catch (e) { toast(`Import failed: ${e.message}`, 4000); }
+    }
     input.value = "";
   });
 }
