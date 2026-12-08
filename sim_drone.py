@@ -55,7 +55,9 @@ class SimDrone:
         self.max_climb = max_climb
         self.enc = MavlinkEncoder(sysid=sysid, compid=1)
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.sock.bind(("0.0.0.0", 0))
         self._stop = threading.Event()
+        self.paused = threading.Event()
         self._plan_mtime = 0.0
         self.state = {}
         self._load_plan()
@@ -77,22 +79,34 @@ class SimDrone:
         self.lat, self.lon = self.wps[0]["lat"], self.wps[0]["lon"]
         self.alt = 0.0
         self.target_idx = 0
+        self.arrived = False
         self.ve = self.vn = self.vu = 0.0
         self.heading = 0.0
+        self._publish_snapshot()
+
+    def _publish_snapshot(self):
+        self.snapshot = {"lat": self.lat, "lon": self.lon, "alt_rel": self.alt, "heading": self.heading, "groundspeed": math.hypot(self.ve,self.vn), "arrived": self.arrived, "waypoint_index": self.target_idx}
 
     def stop(self):
         self._stop.set()
 
     # ------------------------------------------------------------ physics --
     def _step(self, dt: float):
+        if self.arrived or self.paused.is_set():
+            self.ve = self.vn = self.vu = 0.0
+            return
         wp = self.wps[self.target_idx]
         e, n, u = geo.geodetic_to_enu(wp["lat"], wp["lon"], wp["alt"], self.lat, self.lon, self.alt)
         dist_h = math.hypot(e, n)
         if dist_h < 2.0 and abs(u) < 1.5:
+            self.lat, self.lon, self.alt = wp["lat"], wp["lon"], wp["alt"]
+            self.ve = self.vn = self.vu = 0.0
             self.target_idx += 1
             if self.target_idx >= len(self.wps):
                 if not self.loop:
                     self.target_idx = len(self.wps) - 1
+                    self.lat, self.lon, self.alt = wp["lat"], wp["lon"], wp["alt"]
+                    self.arrived = True
                     self.ve = self.vn = self.vu = 0.0
                     return
                 self.target_idx = 1           # skip the ground start point when looping
@@ -164,6 +178,7 @@ class SimDrone:
                 except (OSError, ValueError) as e:
                     print("[sim_drone] could not reload mission:", e)
             self._step(dt)
+            self._publish_snapshot()
             slow = now - last_slow >= 1.0
             if slow:
                 last_slow = now
