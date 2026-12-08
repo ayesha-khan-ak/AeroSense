@@ -256,12 +256,15 @@ h1 { font-size: 18px; letter-spacing: .2px; font-weight: 800; color: #fff; }
 @media (max-width: 900px) { .layout, .planner { grid-template-columns: 1fr; } .right-col, .plan-side { max-height: none; } .strip { grid-template-columns: 1fr; } #videoWrap, .map-box { height: 300px; } .zone-strip { flex-wrap: wrap; } }
 
 .sensor-detected { border-color:#ff4757 !important; box-shadow:inset 0 0 18px #ff475733,0 0 9px #ff475744 !important; background-color:#30151c !important; }
-#activeSensorAlerts { display:flex; flex-wrap:wrap; gap:6px; }
-.sensor-alert-live { color:#ff808a; border:1px solid #ff4757; background:#30151c; padding:5px 9px; border-radius:4px; font-weight:700; }
+#activeSensorAlerts { display:flex; flex-wrap:wrap; gap:4px; }
+body:not([data-dashboard-view="overview"]) #activeSensorAlerts, body:not([data-dashboard-view="overview"]) #sensorsBanner, body:not([data-dashboard-view="overview"]) #dataModeBanner { display:none !important; }
+body:not([data-dashboard-view="overview"]):not([data-dashboard-view="planner"]) #zoneStrip { display:none !important; }
+#geoOverlay, #geoOverlayBorder { display:none !important; }
+.sensor-alert-live { color:#ff808a; border:1px solid #ff4757; background:#30151c; padding:3px 6px; border-radius:4px; font-size:10px; line-height:1.2; font-weight:700; }
 #audioHeatmap { width:100%; height:90px; image-rendering:auto; }
 </style>
 </head>
-<body>
+<body data-dashboard-view="overview">
 
 <div id="loginOverlay">
   <div class="login-card">
@@ -764,22 +767,13 @@ function renderProbBars(containerId, classProbs) {
 function drawZones(ctx, map, zones, highlightId) {
   const order = { monitoring: 0, restricted: 1, critical: 2 };
   [...zones].sort((a, b) => order[a.kind] - order[b.kind]).forEach(z => {
-    const col = z.color || KIND_COLORS[z.kind];
+    const col = z.kind === "critical" ? "#c039ff" : (z.color || KIND_COLORS[z.kind]);
     const inside = ST.geofence && ST.geofence.zones.find(r => r.id === z.id && r.inside);
     AeroDraw.polygon(ctx, map, z.polygon, {
-      stroke: col, width: z.id === highlightId ? 3 : 2, fill: col + (z.kind === "monitoring" ? (inside ? "22" : "10") : (inside ? "55" : "26")),
+      stroke: col, width: z.id === highlightId ? 3 : 2, fill: z.kind === "critical" ? col : col + (z.kind === "monitoring" ? (inside ? "22" : "10") : (inside ? "55" : "26")),
       dash: z.kind === "monitoring" ? [6, 5] : [],
     });
-    if (map.zoom >= 14.5) {
-      const c = centroid(z.polygon);
-      const lbl = `${z.name} · ${Math.round(z.min_alt)}–${Math.round(z.max_alt)} m`;
-      let q = map.project(c[0], c[1]);
-      if (z.kind !== "critical") {
-        const top = Math.min(...z.polygon.map(p => map.project(p[0], p[1]).y));
-        q = { x: q.x, y: top + 12 };
-      }
-      AeroDraw.label(ctx, q.x, q.y, lbl, { color: col, align: "center", font: "bold 9px Segoe UI" });
-    }
+
   });
 }
 function drawMission(ctx, map, wps, opts = {}) {
@@ -1013,7 +1007,7 @@ function applySelectedMission(m) {
   const changed = !ST.mission || ST.mission.generation !== m.generation || ST.mission.selected_route !== m.selected_route;
   ST.mission = m;
   $("missionSelect").value = m.selected_route || "";
-  if (changed) { resetSensorVisuals(); ++pollToken; selectedPosition = null; selectedTrail = []; if(m.selected_route) startSelectedPolling(); ST.tel = null; ST.sensorGeofence = null; ST.sensors = {}; ST.gt = null; ST.track = []; ST.sensorTrack = []; ST.fusion = null; ST.mmaud = null; ST.predictedPath = []; if (liveMap) { fitScenario(liveMap); liveMap.requestRender(); } if (planMap) planMap.requestRender(); }
+  if (changed) { $("alertBanner").classList.remove("show"); ST.geofence = null; resetSensorVisuals(); ++pollToken; selectedPosition = null; selectedTrail = []; if(m.selected_route) startSelectedPolling(); ST.tel = null; ST.sensorGeofence = null; ST.sensors = {}; ST.gt = null; ST.track = []; ST.sensorTrack = []; ST.fusion = null; ST.mmaud = null; ST.predictedPath = []; if (liveMap) { fitScenario(liveMap); liveMap.requestRender(); } if (planMap) planMap.requestRender(); }
 }
 let selectedPosition = null, selectedTrail = [], pollToken = 0;
 async function refreshMissionOptions() {
@@ -1135,7 +1129,7 @@ function updateSensorToggles(states) {
 // ====================================================== camera feed ==
 function drawBox(box, img) {
   const el = $("box");
-  if (!box || !img.naturalWidth || !img.naturalHeight) { el.style.display = "none"; return; }
+  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] <= 0 || !img.naturalWidth || !img.naturalHeight) { el.style.display = "none"; return; }
   const scale = Math.min(img.clientWidth / img.naturalWidth, img.clientHeight / img.naturalHeight);
   const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
   const ox = img.offsetLeft + (img.clientWidth - dw) / 2, oy = img.offsetTop + (img.clientHeight - dh) / 2;
@@ -1144,9 +1138,10 @@ function drawBox(box, img) {
 }
 function displayFrame(msg) {
   if ((ST.mission || {}).selected_route && msg.mission_generation !== ST.mission.generation) return;
-  ST.lastFrame = msg; ST.framesSeen++;
   const img = $("frame");
-  img.onload = () => { if (ST.lastFrame === msg && msg.drone === true && msg.box && msg.box_verified === true) drawBox(msg.box, img); else if (ST.lastFrame === msg) $("box").style.display = "none"; };
+  if (msg.camera_mode === "surveillance" && ST.lastFrame?.camera_mode === "surveillance" && ST.lastFrame.mission_generation === msg.mission_generation && ST.lastFrame.frame_name === msg.frame_name && img.getAttribute("src") === msg.image && img.style.display !== "none") return;
+  ST.lastFrame = msg; ST.framesSeen++;
+  img.onload = () => { if (ST.lastFrame === msg && msg.drone === true && msg.box) drawBox(msg.box, img); else if (ST.lastFrame === msg) $("box").style.display = "none"; };
   $("box").style.display = "none"; img.src = msg.image; img.style.display = "block"; $("placeholder").style.display = "none";
 
   // Show drone type overlay on camera feed
@@ -1159,7 +1154,7 @@ function displayFrame(msg) {
   }
 
   $("frameInfo").textContent = `Frame ${msg.index + 1}/${msg.total} · ${msg.drone_type || ""} · ${msg.frame_name || ""}`;
-  const feedLabel = (ST.dataMode === "DATASET_REPLAY" || ST.dataMode === "REPLAY" || ST.dataMode === "MISSION_REPLAY") ? "REPLAY" : "LIVE";
+  const feedLabel = msg.camera_mode === "surveillance" ? "SURVEILLANCE REPLAY" : msg.camera_mode === "detection" ? "DETECTION REPLAY" : (ST.dataMode === "DATASET_REPLAY" || ST.dataMode === "REPLAY" || ST.dataMode === "MISSION_REPLAY") ? "REPLAY" : "LIVE";
   $("feedTag").textContent = feedLabel; $("feedTag").className = "small-tag " + (ST.dataMode === "DATASET_REPLAY" ? "warn" : "ok");
   if (msg.drone === true) {
     ST.droneCount++; ST.latestConf = Math.round((msg.confidence || 0) * 100);
@@ -1170,7 +1165,7 @@ function displayFrame(msg) {
     if (ST.camLogged !== true) { addLog(`Camera — DRONE DETECTED (${ST.latestConf}%) · type: ${msg.drone_type || "unknown"}`, "drone"); ST.camLogged = true; }
     ST.camMiss = 0;
   } else {
-    $("box").style.display = "none"; $("camConf").textContent = `YOLO: no drone · ${msg.drone_type || ""}`;
+    $("box").style.display = "none"; $("camConf").textContent = msg.camera_mode === "surveillance" ? "Surveillance replay · no recorded detection" : `YOLO: no drone · ${msg.drone_type || ""}`;
     $("c2TargetLock").textContent = "NONE"; $("c2TargetLock").style.color = "var(--muted)"; $("c2ConfVal").textContent = "0%";
     ST.camMiss = (ST.camMiss || 0) + 1;
     if (ST.camLogged === true && ST.camMiss >= 10) { addLog("Camera — target lost", "clear"); ST.camLogged = false; }
@@ -1214,10 +1209,10 @@ function onTelemetry(m) {
   ST.tel = m;
   if (m.data_mode === "MISSION_REPLAY") {
     updateReplayBtns(!m.mission_paused);
-    if (!m.sensors?.camera?.available) {
+    if (!m.camera_frame_available) {
       ST.lastFrame = null; $("frame").style.display = "none"; $("box").style.display = "none";
       $("placeholder").style.display = "block"; $("droneTypeOverlay").style.display = "none";
-      $("camConf").textContent = "Camera standby"; $("feedTag").textContent = "STANDBY";
+      $("camConf").textContent = m.camera_mode === "disabled" ? "Camera disabled" : "Camera footage unavailable"; $("feedTag").textContent = "STANDBY";
       $("c2TargetLock").textContent = "NONE"; $("c2ConfVal").textContent = "0%";
     }
   }
@@ -1350,7 +1345,18 @@ function onTelemetry(m) {
     fusionEl.className = "small-tag";
   }
 
-  if (effLvl < 3 && ST.lastLevel >= 3) $("alertBanner").classList.remove("show");
+  const banner = $("alertBanner");
+  const zoneLevels = {monitoring:1, restricted:3, critical:4};
+  const zoneTitles = {monitoring:"MONITORING ZONE", restricted:"RESTRICTED ZONE", critical:"NO-FLY ZONE"};
+  const activeZones = [...(g?.zones || []), ...(ST.sensorGeofence?.zones || [])].filter(z => z.inside && zoneLevels[z.kind]);
+  activeZones.sort((a,b) => zoneLevels[b.kind] - zoneLevels[a.kind]);
+  const zone = activeZones[0];
+  if (effLvl > 0) {
+    banner.textContent = zone && zoneLevels[zone.kind] === effLvl ? `${zoneTitles[zone.kind]} · Drone inside ${zone.name}` : `${LEVEL_NAMES[effLvl]} · ${((lvl >= sLvl ? g : ST.sensorGeofence)?.reasons || [])[0] || "Geofence advisory"}`;
+    banner.style.background = LEVEL_COLORS[effLvl];
+    banner.style.color = effLvl <= 2 ? "#111827" : "white";
+    banner.classList.add("show");
+  } else banner.classList.remove("show");
   ST.lastLevel = effLvl;
 
   renderZoneList(); renderRadar(); renderLidarAudio(); renderMmaud(); renderAltChart(); renderFusion(); renderC2Extra(); renderAnalyticsExtra(); renderEnv3d(); renderSensorCorrelation(); renderEvalStrip(); renderReliabilityStrip(); updateGeoOverlay();
@@ -1368,13 +1374,9 @@ function updateGeoOverlay() {
   $("geoOverlayLevel").style.color = col;
   $("geoOverlayBorder").style.background = col;
 
-  // Video wrap border glow — aligns geofence state with the feed visually
+  // Clear legacy geofence styling; camera card highlight is sensor-driven only.
   const vw = $("videoWrap");
   vw.classList.remove("geo-advisory", "geo-warning", "geo-breach", "geo-critical");
-  if (effLvl >= 4) vw.classList.add("geo-critical");
-  else if (effLvl >= 3) vw.classList.add("geo-breach");
-  else if (effLvl >= 2) vw.classList.add("geo-warning");
-  else if (effLvl >= 1) vw.classList.add("geo-advisory");
 
   // Overlay border matches threat level
   $("geoOverlay").style.borderColor = effLvl > 0 ? col : "#162636";
@@ -1889,10 +1891,11 @@ function onEvent(e, live) {
   if (!live) return;
   const logMsg = droneType ? `[${droneType}] ${e.message}` : e.message;
   addLog(logMsg, lvl >= 3 ? "drone" : lvl === 2 ? "warn" : (e.kind === "ZONE_EXIT" || e.kind === "TRACK_LOST" ? "clear" : (e.kind === "REPLAY_DONE" || e.kind === "REPLAY_START" || e.kind === "REPLAY_STOP" ? "system" : "system")));
-  if ((e.kind === "ZONE_ENTER" || e.kind === "LEVEL_CHANGE") && lvl >= 3) {
+  if ((e.kind === "ZONE_ENTER" || e.kind === "LEVEL_CHANGE") && lvl >= 1) {
     const bannerText = droneType ? `${LEVEL_NAMES[lvl]} · ${droneType} · ${e.message}` : `${LEVEL_NAMES[lvl]} · ${e.message}`;
     $("alertBanner").textContent = bannerText;
     $("alertBanner").style.background = LEVEL_COLORS[lvl];
+    $("alertBanner").style.color = lvl <= 2 ? "#111827" : "white";
     $("alertBanner").classList.add("show");
     beep();
   }
@@ -2084,13 +2087,14 @@ function logout() {
 }
 function toggleMenu() { $("drawer").classList.toggle("open"); $("drawerOverlay").classList.toggle("open"); }
 function switchView(viewId) {
+  document.body.dataset.dashboardView = viewId;
   document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
   const v = $(`view-${viewId}`); if (v) v.classList.add("active");
   document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === viewId));
   if ($("drawer").classList.contains("open")) toggleMenu();
   if (viewId === "planner" && planMap) setTimeout(() => { if ((ST.mission || {}).selected_route) { const pts = ST.mission.waypoints.map(w => [w.lat,w.lon]); planMap.fitBounds(pts, 45); } planMap.requestRender(); }, 100);
 }
-window.addEventListener("resize", () => { if (ST.lastFrame && ST.lastFrame.drone && ST.lastFrame.box) drawBox(ST.lastFrame.box, $("frame")); renderAltChart(); });
+window.addEventListener("resize", () => { if (ST.lastFrame && ST.lastFrame.drone && ST.lastFrame.box && $("frame").complete && $("frame").getAttribute("src") === ST.lastFrame.image) drawBox(ST.lastFrame.box, $("frame")); renderAltChart(); });
 window.addEventListener("beforeunload", e => { if (PL.zonesDirty || PL.missionDirty) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
