@@ -15,21 +15,38 @@
   "sensors": {
     "camera": {
       "fov_deg": 60,
-      "range_m": 700
+      "range_m": 40
     },
     "radar": {
       "heading_deg": 0.0,
-      "range_m": 1000,
+      "range_m": 40,
       "file": "data/radar/radar_tracks.json"
     },
     "lidar": {
       "heading_deg": 0.0,
-      "range_m": 300,
+      "range_m": 40,
       "file": "data/lidar/lidar_tracks.json"
     },
     "audio": {
       "file": "data/audio/audio_detections.json"
     }
+  },
+  "detection_ranges": {
+    "radar": 350,
+    "camera": 100,
+    "lidar": 70,
+    "audio": 40
+  },
+  "replay": {
+    "scene_heading_deg": 0.0,
+    "file": "data/replay_ticks.json",
+    "zones_file": "data/geofence/fast_campus_zones.json"
+  },
+  "geofence": {
+    "warn_distance_m": 3.0,
+    "warn_time_s": 5.0,
+    "confirm_samples": 2,
+    "vertical_margin_m": 5.0
   },
   "note": "Campus polygon is approximate. Adjust it in the dashboard planner over satellite imagery."
 }
