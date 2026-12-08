@@ -101,10 +101,10 @@ def parse_plan(plan: dict) -> dict:
             alt = float(p[6] if p[6] is not None else item.get("Altitude", 50))
             if lat == 0 and lon == 0:            # takeoff items sometimes carry 0,0
                 continue
-            waypoints.append({"lat": lat, "lon": lon, "alt": alt, "command": cmd})
+            waypoints.append({"lat": lat, "lon": lon, "alt": alt, "command": cmd, "name": item.get("aerosenseName", "")})
         elif cmd == CMD_RTL:
             waypoints.append({"lat": float(home[0]), "lon": float(home[1]),
-                              "alt": waypoints[-1]["alt"] if waypoints else 30.0, "command": cmd})
+                              "alt": waypoints[-1]["alt"] if waypoints else 30.0, "command": cmd, "name": item.get("aerosenseName", "")})
 
     fence = plan.get("geoFence", {}) or {}
     polygons = [{"inclusion": bool(p.get("inclusion", True)), "polygon": p.get("polygon", [])}
