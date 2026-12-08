@@ -291,7 +291,7 @@ class ReplayEngine:
             "stats": self._stats,
         }
 
-    def process_tick(self, state, mission_ranges=None) -> dict | None:
+    def process_tick(self, state, mission_ranges=None, camera_tick=None) -> dict | None:
         """Process one tick. Returns message dict or None when done."""
         if not self.running or not self.ticks:
             return None
@@ -306,6 +306,8 @@ class ReplayEngine:
                 return None
 
         t = self.ticks[self.current_tick]
+        if camera_tick is not None:
+            t = {**t, "camera": camera_tick["camera"]}
         site = state.site["sensor_site"]
         heading = state.site.get("replay", {}).get("scene_heading_deg", 0.0)
 
@@ -896,14 +898,63 @@ def mission_ranges(pos):
     return result
 
 
+def mission_camera_frame(ranges, paused):
+    """Independent Avata camera replay; never invent a detection."""
+    mode = ("disabled" if not ranges["camera"]["enabled"] else
+            "detection" if ranges["camera"]["in_range"] else "surveillance")
+    if getattr(S, "camera_sequence_generation", None) != S.mission_generation:
+        S.camera_sequence_generation = S.mission_generation
+        S.camera_sequences = {"surveillance": [], "detection": []}
+        root = HERE / S.replay.meta.get("frame_root", "data/test_frames")
+        for t in S.replay.ticks:
+            if t.get("flight") != "Avata" or not (root / t["frame"]).is_file():
+                continue
+            cam = t["camera"]
+            if cam.get("det"):
+                S.camera_sequences["detection"].append(t)
+            elif not S.camera_sequences["detection"]:
+                S.camera_sequences["surveillance"].append(t)
+        S.camera_sequence_mode = None
+    if S.camera_sequence_mode != mode:
+        S.camera_sequence_mode = mode
+        S.camera_sequence_index = 0
+    seq = S.camera_sequences.get(mode, [])
+    if not seq:
+        return mode, None
+    t = seq[0] if mode == "surveillance" else seq[S.camera_sequence_index % len(seq)]
+    if not paused and mode == "detection":
+        S.camera_sequence_index += 1
+    return mode, t
+
+
+def send_mission_camera(t, mode, camera):
+    if t is None or not S.hub.clients:
+        return
+    path = HERE / S.replay.meta.get("frame_root", "data/test_frames") / t["frame"]
+    try:
+        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+        S.hub.broadcast({"type": "frame", "mission_generation": S.mission_generation,
+                         "index": t["tick"], "total": len(S.replay.ticks),
+                         "frame_name": t["frame"], "camera_mode": mode,
+                         "image": f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii"),
+                         **camera})
+    except OSError as exc:
+        print(f"[mission camera] {exc}")
+
+
 def mission_sensor_tick(ranges):
     active = any(v["enabled"] and v["in_range"] for v in ranges.values())
     paused = S.sim.paused.is_set()
+    mode, camera_tick = mission_camera_frame(ranges, paused)
+    camera_status = {"camera_mode": mode, "camera_frame_available": camera_tick is not None}
+    empty_camera = {"drone": False, "confidence": 0, "drone_type": "", "box": None}
+    if mode == "surveillance" and not paused:
+        send_mission_camera(camera_tick, mode, empty_camera)
     if active and not paused and S.replay.loaded:
         if not S.mission_replay_active or S.replay.current_tick >= len(S.replay.ticks):
             S.replay.start()
         S.mission_replay_active = True
-        recorded = S.replay.process_tick(S, ranges)
+        recorded = S.replay.process_tick(S, ranges, camera_tick if mode == "detection" and camera_tick else {"camera": {"pos": None, "pred": None, "conf": 0, "det": False, "box": None}})
         if recorded:
             sensors = recorded["sensors"]
             for name, sd in sensors.items():
@@ -915,19 +966,15 @@ def mission_sensor_tick(ranges):
                 ev = {"kind":"DETECTION","level":0,"message":f"{name.upper()} recorded detection (mission demo)","drone_type":sd.get("pred"),"confidence":sd.get("conf"),"contributing_sensors":name}
                 S.hub.broadcast({"type":"event","event":S.events.add(ev,sd.get("position"),"recorded_replay")})
             S.mission_detected = detected
-            if sensors["camera"]["available"]:
-                t = S.replay.ticks[recorded["tick"]]
-                path = HERE / S.replay.meta.get("frame_root","data/test_frames") / t["frame"]
-                if path.is_file() and S.hub.clients:
-                    mime = "image/png" if path.suffix.lower()==".png" else "image/jpeg"
-                    S.hub.broadcast({"type":"frame","mission_generation":S.mission_generation,"index":recorded["tick"],"total":len(S.replay.ticks),"frame_name":t["frame"],"image":f"data:{mime};base64,"+base64.b64encode(path.read_bytes()).decode("ascii"),**recorded["camera"]})
-            return {k:recorded[k] for k in ("sensors","fusion","camera","tick","total_ticks","flight","replay_status")} | {"data_mode":"MISSION_REPLAY"}
+            if mode == "detection":
+                send_mission_camera(camera_tick, mode, recorded["camera"])
+            return {k:recorded[k] for k in ("sensors","fusion","camera","tick","total_ticks","flight","replay_status")} | {"data_mode":"MISSION_REPLAY"} | camera_status
     if not active:
         S.mission_replay_active = False
         S.replay.stop()
         S.mission_detected.clear()
         if S.replay.fusion: S.replay.fusion.reset()
-    return {"data_mode":"MISSION_REPLAY","sensors":{n:{**v,"available":False,"detected":False,"detections":[],"message":"Paused" if paused else "Standby / no recorded feed"} for n,v in ranges.items()},"fusion":None,"camera":{"drone":False,"confidence":0,"drone_type":""}}
+    return {"data_mode":"MISSION_REPLAY","sensors":{n:{**v,"available":False,"detected":False,"detections":[],"message":"Paused" if paused else "Standby / no recorded feed"} for n,v in ranges.items()},"fusion":None,"camera":empty_camera} | camera_status
 
 
 @app.get("/api/mission/position")
