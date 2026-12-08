@@ -48,13 +48,12 @@ jobs:
       - name: Create release bundle
         run: |
           mkdir -p dist
-          # Collect application files
           tar czf dist/aerosense-$(git describe --tags --always).tar.gz \
-            server.py geo.py geofence.py mavlink_lite.py \
+            server.py fusion.py geo.py geofence.py mavlink_lite.py \
             sensor_adapters.py qgc_plan.py sim_drone.py \
-            generate_sensor_data.py convert_mmaud_feed.py \
             requirements.txt \
             test_dashboard.html \
+            static/ \
             data/ \
             tests/ \
             tools/
