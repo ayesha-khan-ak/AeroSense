@@ -696,13 +696,27 @@ async def telemetry_loop():
         if S.selected_route and S.sim:
             msg["mission_generation"] = S.mission_generation
             msg["link"] = "SIM"
-            ranges = mission_ranges(p)
-            msg.update(mission_sensor_tick(ranges))
-            msg["mission_generation"] = S.mission_generation
             msg["mission_paused"] = S.sim.paused.is_set()
-            if S.sim.arrived and not S.arrival_logged:
-                S.arrival_logged = True
-                S.hub.broadcast({"type":"event","event":S.events.add({"kind":"MISSION_ARRIVED","level":0,"message":"Mission arrived at FAST University"},p,"mission")})
+            if S.sim.arrived:
+                if not S.arrival_logged:
+                    S.arrival_logged = True
+                    S.replay.stop()
+                    S.mission_replay_active = False
+                    if S.replay.fusion:
+                        S.replay.fusion.reset()
+                    S.hub.broadcast({"type":"event","event":S.events.add({"kind":"MISSION_ARRIVED","level":0,"message":"Drone arrived at destination — sensors stopped"},p,"mission")})
+                    S.hub.broadcast({"type": "replay_done", "stats": S.replay._stats})
+                    S.hub.broadcast({"type": "replay_stopped"})
+                msg["data_mode"] = "MISSION_REPLAY"
+                msg["sensors"] = {n: {"enabled": False, "in_range": False, "available": False,
+                                      "detected": False, "detections": [], "message": "Mission complete"}
+                                  for n in ("radar", "lidar", "audio", "camera")}
+                msg["fusion"] = None
+                msg["camera"] = {"drone": False, "confidence": 0, "drone_type": "", "box": None}
+                msg["arrived"] = True
+            else:
+                ranges = mission_ranges(p)
+                msg.update(mission_sensor_tick(ranges))
         sample = TrackSample(time.time(), p["lat"], p["lon"], p["alt_rel"],
                              tel.groundspeed, tel.climb, p.get("heading") or 0.0)
         status, events = S.monitor.update(sample, False)
@@ -727,8 +741,7 @@ async def lifespan(app):
     if RUN_SIM:
         from sim_drone import SimDrone
         S.sim = SimDrone(MISSION_FILE, [f"127.0.0.1:{MAVLINK_PORT}"] + SIM_EXTRA_TARGETS)
-        S.sim_thread = threading.Thread(target=S.sim.run, daemon=True)
-        S.sim_thread.start()
+        S.sim.paused.set()
     S.events.clear_session()
     S.events.add({"kind": "SYSTEM", "level": 0,
                   "message": f"AeroSense server started — {S.data_mode} mode, "
