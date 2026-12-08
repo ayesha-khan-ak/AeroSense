@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
 
       - name: Bandit security scan
-        run: bandit -r server.py geo.py geofence.py mavlink_lite.py sensor_adapters.py qgc_plan.py sim_drone.py -s B101,B104,B110,B311 -f txt
+        run: bandit -r server.py fusion.py geo.py geofence.py mavlink_lite.py sensor_adapters.py qgc_plan.py sim_drone.py -s B101,B104,B110,B311 -f txt
 
   # ── Job 2: Tests ───────────────────────────────────────────────
   test:
@@ -58,10 +58,10 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install pytest pytest-cov httpx pymavlink
+          pip install pytest pytest-cov httpx
 
       - name: Check Python syntax (all .py files)
-        run: python -m compileall -q server.py geo.py geofence.py mavlink_lite.py qgc_plan.py sim_drone.py sensor_adapters.py convert_mmaud_feed.py generate_sensor_data.py tools/
+        run: python -m compileall -q server.py fusion.py geo.py geofence.py mavlink_lite.py qgc_plan.py sim_drone.py sensor_adapters.py tools/
 
       - name: Run tests with coverage
         run: python -m pytest -v --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml
@@ -95,6 +95,7 @@ jobs:
 
       - name: Verify all modules import cleanly
         run: |
+          python -c "import fusion; print('fusion.py OK')"
           python -c "import geo; print('geo.py OK')"
           python -c "import geofence; print('geofence.py OK')"
           python -c "import mavlink_lite; print('mavlink_lite.py OK')"
