@@ -229,6 +229,8 @@ class MavlinkUDP(asyncio.DatagramProtocol):
         self.parsers: dict = {}
 
     def datagram_received(self, data, addr):
+        if S and S.selected_route and S.sim and addr != ("127.0.0.1", S.sim.sock.getsockname()[1]):
+            return
         p = self.parsers.setdefault(addr, MavlinkParser())
         for msg in p.feed(data):
             self.t.handle(msg, addr)
@@ -289,7 +291,7 @@ class ReplayEngine:
             "stats": self._stats,
         }
 
-    def process_tick(self, state) -> dict | None:
+    def process_tick(self, state, mission_ranges=None) -> dict | None:
         """Process one tick. Returns message dict or None when done."""
         if not self.running or not self.ticks:
             return None
@@ -329,9 +331,11 @@ class ReplayEngine:
                 sensor_in_range[s] = dist <= det_ranges[s]
             else:
                 sensor_in_range[s] = True
+            if mission_ranges is not None:
+                sensor_in_range[s] = mission_ranges[s]["in_range"]
             if enabled and sensor_in_range.get(s, True):
-                pos[s] = raw_pos
-                p = sd.get("pred")
+                pos[s] = raw_pos if mission_ranges is None or s != "camera" or sd.get("det") else None
+                p = sd.get("pred") if mission_ranges is None or s != "camera" or sd.get("det") else None
                 pred[s] = CLASSES.index(p) if (p and p in CLASSES) else -1
             else:
                 pos[s] = None
@@ -377,7 +381,7 @@ class ReplayEngine:
         # Geofence check on fused position
         geofence_status = None
         geofence_events = []
-        if fused_map:
+        if fused_map and mission_ranges is None:
             sample = TrackSample(
                 time.time(), fused_map["lat"], fused_map["lon"],
                 fused_map["alt_rel"], fused_map.get("groundspeed", 0),
@@ -395,7 +399,7 @@ class ReplayEngine:
             state.hub.broadcast({"type": "event", "event": state.events.add(ev, fused_map)})
 
         # Build track history
-        if fused_map:
+        if fused_map and mission_ranges is None:
             lvl = geofence_status["level"] if geofence_status else 0
             self._track.append([fused_map["lat"], fused_map["lon"], fused_map["alt_rel"], lvl])
             if len(self._track) > 600:
@@ -424,8 +428,8 @@ class ReplayEngine:
             sd = t[s]
             enabled = state.sensor_enabled.get(s, True)
             in_range = sensor_in_range.get(s, True)
-            detected = enabled and in_range and (sd["pos"] is not None or (s == "camera" and sd.get("det")))
-            sm = sensor_map.get(s) if (enabled and in_range) else None
+            detected = enabled and in_range and (bool(sd.get("det")) if s == "camera" and mission_ranges is not None else (sd["pos"] is not None or (s == "camera" and sd.get("det"))))
+            sm = sensor_map.get(s) if (enabled and in_range and (mission_ranges is None or detected)) else None
             if not enabled:
                 msg = f"{s} · DISABLED BY OPERATOR"
             elif not in_range:
@@ -449,7 +453,7 @@ class ReplayEngine:
                     "lat": sm["lat"], "lon": sm["lon"], "alt": sm["alt_rel"],
                     "range": sm["range_m"], "azimuth": sm["azimuth_deg"],
                     "elevation": sm["elevation_deg"],
-                    "confidence": sd.get("conf") or 0.5,
+                    "confidence": sd.get("conf") if mission_ranges is not None else (sd.get("conf") or 0.5),
                     "track_id": 1, "label": "drone",
                 }] if sm else [],
             }
@@ -480,7 +484,7 @@ class ReplayEngine:
             }
 
         # Camera info for dashboard header
-        cam_drone = t["camera"].get("det", False)
+        cam_drone = cam_on and t["camera"].get("det", False)
         cam_pred = t["camera"].get("pred")
         cam_conf = t["camera"].get("conf") or 0.0
         cam_type = MMAUD_TO_CAMERA.get(cam_pred, t["flight"]) if cam_pred else t["flight"]
@@ -505,9 +509,9 @@ class ReplayEngine:
             "t_rel": t["t_rel"],
             "camera": {
                 "drone": cam_drone,
-                "confidence": cam_conf,
-                "drone_type": cam_type,
-                "box": t["camera"].get("box"),
+                "confidence": cam_conf if cam_on else 0,
+                "drone_type": cam_type if cam_on else "",
+                "box": t["camera"].get("box") if cam_on else None,
             },
             "sensors": sensors_msg,
             "fusion": fusion_msg,
@@ -539,6 +543,12 @@ class State:
         self.tel = Telemetry()
         self.link_was_ok = False
         self.sim = None
+        self.selected_route = None
+        self.mission_generation = 0
+        self.sim_thread = None
+        self.arrival_logged = False
+        self.mission_detected = set()
+        self.mission_replay_active = False
         self.sensor_enabled = {"radar": True, "lidar": True, "audio": True, "camera": True}
         self.data_mode = "REPLAY"
         self.replay = ReplayEngine()
@@ -577,10 +587,13 @@ class State:
 
     def mission(self) -> dict:
         try:
-            p = parse_plan(json.loads(MISSION_FILE.read_text(encoding="utf-8")))
+            path = mission_catalog()[self.selected_route] if self.selected_route else MISSION_FILE
+            p = parse_plan(json.loads(path.read_text(encoding="utf-8")))
         except Exception as e:
             return {"error": str(e), "waypoints": [], "home": None}
-        p["file"] = MISSION_FILE.name
+        p["file"] = path.name
+        p["generation"] = self.mission_generation
+        p["selected_route"] = self.selected_route
         return p
 
 
@@ -594,7 +607,7 @@ async def replay_loop():
     period = 1.0 / TELEMETRY_HZ
     frame_root = HERE / S.replay.meta.get("frame_root", "data/test_frames")
     while True:
-        if not S.replay.running:
+        if S.selected_route or not S.replay.running:
             await asyncio.sleep(0.1)
             continue
 
@@ -643,7 +656,7 @@ async def telemetry_loop():
     period = 1.0 / TELEMETRY_HZ
     while True:
         await asyncio.sleep(period)
-        if S.replay.running:
+        if S.replay.running and not S.selected_route:
             continue
         tel = S.tel
         ok = tel.link_ok()
@@ -656,6 +669,8 @@ async def telemetry_loop():
             S.link_was_ok = ok
 
         if not ok:
+            continue
+        if S.selected_route and S.sim and tel.source != f"udp 127.0.0.1:{S.sim.sock.getsockname()[1]}":
             continue
 
         p = tel.pos
@@ -676,6 +691,16 @@ async def telemetry_loop():
             "camera": {"drone": False, "confidence": 0, "drone_type": ""},
         }
 
+        if S.selected_route and S.sim:
+            msg["mission_generation"] = S.mission_generation
+            msg["link"] = "SIM"
+            ranges = mission_ranges(p)
+            msg.update(mission_sensor_tick(ranges))
+            msg["mission_generation"] = S.mission_generation
+            msg["mission_paused"] = S.sim.paused.is_set()
+            if S.sim.arrived and not S.arrival_logged:
+                S.arrival_logged = True
+                S.hub.broadcast({"type":"event","event":S.events.add({"kind":"MISSION_ARRIVED","level":0,"message":"Mission arrived at FAST University"},p,"mission")})
         sample = TrackSample(time.time(), p["lat"], p["lon"], p["alt_rel"],
                              tel.groundspeed, tel.climb, p.get("heading") or 0.0)
         status, events = S.monitor.update(sample, False)
@@ -700,7 +725,8 @@ async def lifespan(app):
     if RUN_SIM:
         from sim_drone import SimDrone
         S.sim = SimDrone(MISSION_FILE, [f"127.0.0.1:{MAVLINK_PORT}"] + SIM_EXTRA_TARGETS)
-        threading.Thread(target=S.sim.run, daemon=True).start()
+        S.sim_thread = threading.Thread(target=S.sim.run, daemon=True)
+        S.sim_thread.start()
     S.events.clear_session()
     S.events.add({"kind": "SYSTEM", "level": 0,
                   "message": f"AeroSense server started — {S.data_mode} mode, "
@@ -758,6 +784,9 @@ def info():
 def api_replay_start():
     if not S.replay.loaded:
         return JSONResponse({"error": "no replay data loaded"}, status_code=400)
+    if S.selected_route:
+        S.sim.paused.clear()
+        return {"ok":True,"status":S.replay.status()}
     S.replay.start()
     S.events.add({"kind": "REPLAY_START", "level": 0,
                   "message": f"Replay started — {len(S.replay.ticks)} ticks"}, source="system")
@@ -766,7 +795,8 @@ def api_replay_start():
 
 @app.post("/api/replay/stop")
 def api_replay_stop():
-    S.replay.stop()
+    if S.selected_route: S.sim.paused.set()
+    else: S.replay.stop()
     S.events.add({"kind": "REPLAY_STOP", "level": 0, "message": "Replay stopped"}, source="system")
     return {"ok": True, "status": S.replay.status()}
 
@@ -837,6 +867,122 @@ async def api_put_zones(request: Request):
 @app.get("/api/mission")
 def api_mission():
     return S.mission()
+
+
+def mission_catalog():
+    return {p.stem: p for p in sorted(MISSION_FILE.parent.glob("*.plan")) if p.is_file()}
+
+@app.get("/api/missions")
+def list_missions():
+    result = []
+    for key, path in mission_catalog().items():
+        try:
+            m = parse_plan(json.loads(path.read_text(encoding="utf-8")))
+            if len(m["waypoints"]) < 2: continue
+            label = {"G10_to_FAST_Mission": "G-10 to FAST University", "I14_to_FAST_Mission": "I-14 to FAST University", "G11_to_FAST_Mission": "G-11 to FAST University"}.get(key, key.replace("_", " "))
+            result.append({"id": key, "label": label})
+        except (OSError, ValueError, KeyError, TypeError): continue
+    return {"missions": result, "selected": S.selected_route}
+
+def mission_ranges(pos):
+    result = {}
+    for name, default in {"radar":350,"camera":100,"lidar":70,"audio":40}.items():
+        cfg = S.site.get("sensors", {}).get(name, {})
+        site = cfg if "lat" in cfg and "lon" in cfg else S.site["sensor_site"]
+        limit = S.site.get("detection_ranges", {}).get(name, default)
+        e,n,u = geo.geodetic_to_enu(pos["lat"],pos["lon"],pos["alt_rel"],site["lat"],site["lon"],site.get("height_agl",0))
+        distance = math.sqrt(e*e+n*n+u*u)
+        result[name] = {"enabled":S.sensor_enabled.get(name,True),"in_range":distance <= limit,"distance_m":round(distance,1),"limit_m":limit}
+    return result
+
+
+def mission_sensor_tick(ranges):
+    active = any(v["enabled"] and v["in_range"] for v in ranges.values())
+    paused = S.sim.paused.is_set()
+    if active and not paused and S.replay.loaded:
+        if not S.mission_replay_active or S.replay.current_tick >= len(S.replay.ticks):
+            S.replay.start()
+        S.mission_replay_active = True
+        recorded = S.replay.process_tick(S, ranges)
+        if recorded:
+            sensors = recorded["sensors"]
+            for name, sd in sensors.items():
+                sd.update(ranges[name])
+                sd["message"] = "Recorded replay: " + sd["message"]
+            detected = {n for n,v in sensors.items() if v["detected"]}
+            for name in detected - S.mission_detected:
+                sd = sensors[name]
+                ev = {"kind":"DETECTION","level":0,"message":f"{name.upper()} recorded detection (mission demo)","drone_type":sd.get("pred"),"confidence":sd.get("conf"),"contributing_sensors":name}
+                S.hub.broadcast({"type":"event","event":S.events.add(ev,sd.get("position"),"recorded_replay")})
+            S.mission_detected = detected
+            if sensors["camera"]["available"]:
+                t = S.replay.ticks[recorded["tick"]]
+                path = HERE / S.replay.meta.get("frame_root","data/test_frames") / t["frame"]
+                if path.is_file() and S.hub.clients:
+                    mime = "image/png" if path.suffix.lower()==".png" else "image/jpeg"
+                    S.hub.broadcast({"type":"frame","mission_generation":S.mission_generation,"index":recorded["tick"],"total":len(S.replay.ticks),"frame_name":t["frame"],"image":f"data:{mime};base64,"+base64.b64encode(path.read_bytes()).decode("ascii"),**recorded["camera"]})
+            return {k:recorded[k] for k in ("sensors","fusion","camera","tick","total_ticks","flight","replay_status")} | {"data_mode":"MISSION_REPLAY"}
+    if not active:
+        S.mission_replay_active = False
+        S.replay.stop()
+        S.mission_detected.clear()
+        if S.replay.fusion: S.replay.fusion.reset()
+    return {"data_mode":"MISSION_REPLAY","sensors":{n:{**v,"available":False,"detected":False,"detections":[],"message":"Paused" if paused else "Standby / no recorded feed"} for n,v in ranges.items()},"fusion":None,"camera":{"drone":False,"confidence":0,"drone_type":""}}
+
+
+@app.get("/api/mission/position")
+async def mission_position():
+    sim = S.sim
+    if not S.selected_route or sim is None: return {"active":False}
+    pos = sim.snapshot
+    return {"active":True,"generation":S.mission_generation,"drone":pos,"sensors":mission_ranges(pos),"arrived":pos["arrived"],"paused":sim.paused.is_set()}
+
+
+def stop_selected_mission():
+    if not S.selected_route:
+        return
+    S.sim.stop()
+    if S.sim_thread:
+        S.sim_thread.join(timeout=2)
+    S.sim = None
+    S.selected_route = None
+    S.tel.__init__()
+    S.data_mode = "REPLAY"
+    S.hub.broadcast({"type": "mission", "mission": S.mission()})
+
+
+@app.post("/api/mission/select/{route}")
+async def select_route(route: str):
+    catalog = mission_catalog()
+    if route not in catalog:
+        return JSONResponse({"error": "Unknown route"}, status_code=404)
+    try:
+        plan = json.loads((catalog[route]).read_text(encoding="utf-8"))
+        parsed = parse_plan(plan)
+        if len(parsed["waypoints"]) < 2:
+            raise ValueError("Mission needs two waypoints")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+    S.replay.stop()
+    if S.sim:
+        S.sim.stop()
+        if S.sim_thread: S.sim_thread.join(timeout=2)
+    from sim_drone import SimDrone
+    S.sim = SimDrone(catalog[route], [f"127.0.0.1:{MAVLINK_PORT}"], loop=False)
+    S.mission_generation += 1
+    S.selected_route = route
+    S.arrival_logged = False
+    S.mission_detected.clear()
+    S.mission_replay_active = False
+    S.tel.__init__()
+    S.data_mode = "MISSION_REPLAY"
+    S.link_was_ok = False
+    S.monitor.set_zones(S.zones)
+    S.sim_thread = threading.Thread(target=S.sim.run, daemon=True)
+    S.sim_thread.start()
+    S.hub.broadcast({"type": "mission", "mission": S.mission()})
+    S.hub.broadcast({"type": "replay_started"})
+    return {"ok": True, "mission": S.mission()}
 
 
 @app.put("/api/mission")
@@ -1010,19 +1156,22 @@ async def stream(websocket: WebSocket):
                 _handle_sensor_toggle(sensor, enabled if isinstance(enabled, bool) else None)
             elif ctype == "replay_start":
                 if S.replay.loaded:
-                    S.replay.start()
+                    if S.selected_route: S.sim.paused.clear()
+                    else: S.replay.start()
                     S.hub.broadcast({"type": "replay_started"})
                     S.events.add({"kind": "REPLAY_START", "level": 0,
                                   "message": f"Replay started — {len(S.replay.ticks)} ticks"}, source="system")
             elif ctype == "replay_stop":
-                S.replay.stop()
+                if S.selected_route: S.sim.paused.set()
+                else: S.replay.stop()
                 S.hub.broadcast({"type": "replay_stopped"})
                 S.events.add({"kind": "REPLAY_STOP", "level": 0, "message": "Replay stopped"}, source="system")
             elif ctype == "replay_loop":
                 S.replay.looping = bool(cmd.get("loop", not S.replay.looping))
             elif ctype == "replay_restart":
                 if S.replay.loaded:
-                    S.replay.start()
+                    if S.selected_route: await select_route(S.selected_route)
+                    else: S.replay.start()
                     S.hub.broadcast({"type": "replay_started"})
             elif ctype == "upload_mission":
                 _handle_mission_upload(cmd, S)
