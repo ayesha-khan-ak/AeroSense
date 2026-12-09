@@ -14,7 +14,7 @@
     "items": [
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -27,14 +27,14 @@
           null,
           33.67752690857769,
           73.01436392114282,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "G-10"
       },
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -47,14 +47,14 @@
           null,
           33.66869,
           73.01234,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "G-10/1"
       },
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -67,7 +67,7 @@
           null,
           33.653591,
           73.008787,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "H-11"
