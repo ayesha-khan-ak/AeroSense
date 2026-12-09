@@ -14,7 +14,7 @@
     "items": [
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -27,14 +27,14 @@
           null,
           33.61161,
           72.96745,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "I-14"
       },
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -47,14 +47,14 @@
           null,
           33.645042,
           72.990806,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "NUST H-12"
       },
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -67,7 +67,7 @@
           null,
           33.653591,
           73.008787,
-          60
+          20
         ],
         "type": "SimpleItem",
         "aerosenseName": "H-11"
