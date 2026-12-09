@@ -14,7 +14,7 @@
     "items": [
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -27,13 +27,13 @@
           null,
           33.67752690857769,
           73.01436392114282,
-          60
+          20
         ],
         "type": "SimpleItem"
       },
       {
         "AMSLAltAboveTerrain": null,
-        "Altitude": 60,
+        "Altitude": 20,
         "AltitudeMode": 1,
         "autoContinue": true,
         "command": 16,
@@ -46,7 +46,7 @@
           null,
           33.65786003704932,
           73.01662049871788,
-          60
+          20
         ],
         "type": "SimpleItem"
       }
