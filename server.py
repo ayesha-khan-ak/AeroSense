@@ -55,7 +55,10 @@ MMAUD_TO_CAMERA = {"Avata": "Avata", "M300": "M300", "Mavic2": "Mavic_2",
 
 
 def load_site():
-    return json.loads(SITE_FILE.read_text(encoding="utf-8"))
+    site = json.loads(SITE_FILE.read_text(encoding="utf-8"))
+    site.setdefault("detection_ranges", {})["lidar"] = 300
+    site.setdefault("sensors", {}).setdefault("lidar", {})["range_m"] = 300
+    return site
 
 
 # ======================================================== coordinate conversion ====
@@ -696,27 +699,14 @@ async def telemetry_loop():
         if S.selected_route and S.sim:
             msg["mission_generation"] = S.mission_generation
             msg["link"] = "SIM"
+            ranges = mission_ranges(p)
+            msg.update(mission_sensor_tick(ranges))
+            msg["mission_generation"] = S.mission_generation
             msg["mission_paused"] = S.sim.paused.is_set()
-            if S.sim.arrived:
-                if not S.arrival_logged:
-                    S.arrival_logged = True
-                    S.replay.stop()
-                    S.mission_replay_active = False
-                    if S.replay.fusion:
-                        S.replay.fusion.reset()
-                    S.hub.broadcast({"type":"event","event":S.events.add({"kind":"MISSION_ARRIVED","level":0,"message":"Drone arrived at destination — sensors stopped"},p,"mission")})
-                    S.hub.broadcast({"type": "replay_done", "stats": S.replay._stats})
-                    S.hub.broadcast({"type": "replay_stopped"})
-                msg["data_mode"] = "MISSION_REPLAY"
-                msg["sensors"] = {n: {"enabled": False, "in_range": False, "available": False,
-                                      "detected": False, "detections": [], "message": "Mission complete"}
-                                  for n in ("radar", "lidar", "audio", "camera")}
-                msg["fusion"] = None
-                msg["camera"] = {"drone": False, "confidence": 0, "drone_type": "", "box": None}
-                msg["arrived"] = True
-            else:
-                ranges = mission_ranges(p)
-                msg.update(mission_sensor_tick(ranges))
+            msg["mission_arrived"] = S.sim.arrived
+            if S.sim.arrived and not S.arrival_logged:
+                S.arrival_logged = True
+                S.hub.broadcast({"type":"event","event":S.events.add({"kind":"MISSION_ARRIVED","level":0,"message":"Mission arrived at FAST University"},p,"mission")})
         sample = TrackSample(time.time(), p["lat"], p["lon"], p["alt_rel"],
                              tel.groundspeed, tel.climb, p.get("heading") or 0.0)
         status, events = S.monitor.update(sample, False)
@@ -738,7 +728,7 @@ async def lifespan(app):
         lambda: MavlinkUDP(S.tel), local_addr=("0.0.0.0", MAVLINK_PORT))
     print(f"[mavlink] listening on udp 0.0.0.0:{MAVLINK_PORT}")
     tasks = [asyncio.create_task(replay_loop()), asyncio.create_task(telemetry_loop())]
-    # sim drone is created only when user selects a route (see select_route)
+    # Drone only flies when user selects a route (see select_route)
     S.events.clear_session()
     S.events.add({"kind": "SYSTEM", "level": 0,
                   "message": f"AeroSense server started — {S.data_mode} mode, "
@@ -898,20 +888,22 @@ def list_missions():
 
 def mission_ranges(pos):
     result = {}
-    for name, default in {"radar":350,"camera":100,"lidar":70,"audio":40}.items():
+    backend_detect = {"lidar": 600}
+    for name, default in {"radar":350,"camera":100,"lidar":300,"audio":40}.items():
         cfg = S.site.get("sensors", {}).get(name, {})
         site = cfg if "lat" in cfg and "lon" in cfg else S.site["sensor_site"]
         limit = S.site.get("detection_ranges", {}).get(name, default)
+        detect_limit = backend_detect.get(name, limit)
         e,n,u = geo.geodetic_to_enu(pos["lat"],pos["lon"],pos["alt_rel"],site["lat"],site["lon"],site.get("height_agl",0))
         distance = math.sqrt(e*e+n*n+u*u)
-        result[name] = {"enabled":S.sensor_enabled.get(name,True),"in_range":distance <= limit,"distance_m":round(distance,1),"limit_m":limit}
+        result[name] = {"enabled":S.sensor_enabled.get(name,True),"in_range":distance <= detect_limit,"distance_m":round(distance,1),"limit_m":limit}
     return result
 
 
 def mission_camera_frame(ranges, paused):
     """Independent Avata camera replay; never invent a detection."""
     mode = ("disabled" if not ranges["camera"]["enabled"] else
-            "detection" if ranges["camera"]["in_range"] else "surveillance")
+            "detection" if ranges["camera"]["in_range"] and not S.sim.arrived else "surveillance")
     if getattr(S, "camera_sequence_generation", None) != S.mission_generation:
         S.camera_sequence_generation = S.mission_generation
         S.camera_sequences = {"surveillance": [], "detection": []}
@@ -953,12 +945,13 @@ def send_mission_camera(t, mode, camera):
 
 
 def mission_sensor_tick(ranges):
-    active = any(v["enabled"] and v["in_range"] for v in ranges.values())
+    arrived = S.sim.arrived
+    active = not arrived and any(v["enabled"] and v["in_range"] for v in ranges.values())
     paused = S.sim.paused.is_set()
     mode, camera_tick = mission_camera_frame(ranges, paused)
     camera_status = {"camera_mode": mode, "camera_frame_available": camera_tick is not None}
     empty_camera = {"drone": False, "confidence": 0, "drone_type": "", "box": None}
-    if mode == "surveillance" and not paused:
+    if mode == "surveillance" and (not paused or arrived):
         send_mission_camera(camera_tick, mode, empty_camera)
     if active and not paused and S.replay.loaded:
         if not S.mission_replay_active or S.replay.current_tick >= len(S.replay.ticks):
@@ -984,7 +977,7 @@ def mission_sensor_tick(ranges):
         S.replay.stop()
         S.mission_detected.clear()
         if S.replay.fusion: S.replay.fusion.reset()
-    return {"data_mode":"MISSION_REPLAY","sensors":{n:{**v,"available":False,"detected":False,"detections":[],"message":"Paused" if paused else "Standby / no recorded feed"} for n,v in ranges.items()},"fusion":None,"camera":empty_camera} | camera_status
+    return {"data_mode":"MISSION_REPLAY","sensors":{n:{**v,"available":bool(v["enabled"] and not paused or v["enabled"] and arrived),"detected":False,"detections":[],"message":"Mission complete / monitoring ready" if arrived else "Paused" if paused else "Monitoring ready / no eligible recorded detection"} for n,v in ranges.items()},"fusion":None,"camera":empty_camera} | camera_status
 
 
 @app.get("/api/mission/position")
